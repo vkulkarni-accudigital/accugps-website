@@ -22,7 +22,6 @@
 import { cart } from 'wix-stores-frontend';
 import { customPurchaseFlow } from 'wix-pricing-plans-frontend';
 import wixWindow from 'wix-window';
-import wixLocation from 'wix-location';
 
 const AIO_CAMERA_PRODUCT_ID = '04f6bd52-a9ca-1d5e-8144-5a39b4ff74ae';
 const AIO_CAMERA_PLAN_ID = '743ebe94-2ce8-422a-a8a5-25cde638540f';
@@ -36,9 +35,13 @@ $w.onReady(function () {
         await cart.addProducts([{ productId: AIO_CAMERA_PRODUCT_ID, quantity: data.quantity || 1 }]);
         console.log('Added to cart successfully');
         wixWindow.trackEvent('AddToCart', { id: AIO_CAMERA_PRODUCT_ID, name: 'AccuGPS All-In-One Camera', price: '187', currency: 'USD', quantity: data.quantity || 1 });
-        if (wixWindow.formFactor === 'Mobile') {
-          wixLocation.to('/cart');
-        } else {
+        // Mobile: don't try to navigate or open the mini-cart here. Both are async,
+        // outside the original tap's gesture context, and unreliable on mobile
+        // (mini-cart renders off-screen; a forced navigation can also race the
+        // addProducts() call above and abort it mid-flight). The item IS in the
+        // cart at this point; the site header's own cart icon reflects it, and
+        // the shopper can tap that themselves with a fresh gesture.
+        if (wixWindow.formFactor !== 'Mobile') {
           cart.showMiniCart();
         }
       } catch (err) {
@@ -47,13 +50,14 @@ $w.onReady(function () {
     }
 
     if (data.action === 'buyNow') {
+      // Mobile never reaches here: accugps_aio_camera.html navigates straight to
+      // /pricing-plans on mobile, synchronously within the tap, because mobile
+      // browsers block a navigation this async handler would otherwise trigger
+      // (the original tap's gesture context is gone by the time this runs).
       try {
         await customPurchaseFlow.navigateToCheckout({ planId: AIO_CAMERA_PLAN_ID });
       } catch (err) {
         console.error('Buy now failed:', err);
-        if (wixWindow.formFactor === 'Mobile') {
-          wixLocation.to('/cart');
-        }
       }
     }
 
