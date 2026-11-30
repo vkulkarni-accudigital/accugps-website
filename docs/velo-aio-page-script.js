@@ -1,29 +1,22 @@
 /**
- * TEMPORARY DEBUG BUILD — 2026-11-30.
+ * Velo page code for the All-In-One Camera page in Wix Studio.
  *
- * Same as the normal All-In-One Camera Velo bridge, but every step posts a
- * message back into the iframe so it shows up in the on-screen debug log
- * (accugps_aio_camera.html has a visible panel + listener for this).
- * This lets us see exactly where the mobile Buy Now / Add to Cart flow
- * actually breaks, without needing DevTools or a cable on a real phone.
- *
- * Also: Buy Now no longer has any mobile-specific branch here — it runs the
- * exact same customPurchaseFlow.navigateToCheckout() path as desktop, on
- * purpose, so we can observe what really happens on mobile instead of
- * routing around it.
+ * Same pattern as docs/velo-obd-page-script.js (confirmed working 2026-11-11
+ * for the OBD II Tracker). Copy this onto the camera's own Wix page.
  *
  * HOW TO USE:
- * 1. In Wix Studio Editor, open the page that embeds accugps_aio_camera.html.
- * 2. {} Dev Mode -> that page's own Page Code tab.
- * 3. Paste this file in, replacing what's there now. HTML Component must
- *    have element ID "html1" (check Properties panel).
- * 4. Save and Preview/publish. Test Add to Cart and Buy Now on an actual
- *    phone and read what the on-screen log says.
- *
- * Once we have what we need from this, revert to a clean (non-debug)
- * version of this file — this one is intentionally noisy.
+ * 1. In Wix Studio Editor, open the page that embeds accugps_aio_camera.html
+ *    as an HTML Component (same approach as the OBD page, not a fresh
+ *    native rebuild in the Product Page module, see docs/decisions.md).
+ * 2. Click the {} Dev Mode toggle to open the Velo code panel.
+ * 3. Open that page's own "Page Code" tab (not a site-level file).
+ * 4. Paste this file in. The HTML Component on the page must have element
+ *    ID "html1" (set it in the Properties panel if different).
+ * 5. Save and Preview. Confirm "Added to cart successfully" in the Dev
+ *    Console and that the mini-cart opens with the All-In-One Camera.
  *
  * All-In-One Camera product ID: 04f6bd52-a9ca-1d5e-8144-5a39b4ff74ae
+ * (from Wix Stores Catalog V1, confirmed via ExecuteWixAPI query-products, 2026-11-12)
  */
 
 import { cart } from 'wix-stores-frontend';
@@ -33,46 +26,38 @@ import wixWindow from 'wix-window';
 const AIO_CAMERA_PRODUCT_ID = '04f6bd52-a9ca-1d5e-8144-5a39b4ff74ae';
 const AIO_CAMERA_PLAN_ID = '743ebe94-2ce8-422a-a8a5-25cde638540f';
 
-function dbg(text) {
-  try {
-    $w('#html1').postMessage({ action: 'debugLog', text: String(text) });
-  } catch (e) {
-    // the component may not be ready yet; nothing useful to do here
-  }
-}
-
 $w.onReady(function () {
   $w('#html1').onMessage(async (event) => {
     const data = event.data;
 
     if (data.action === 'addToCart') {
-      dbg('addToCart received, formFactor=' + wixWindow.formFactor);
       try {
-        dbg('calling cart.addProducts...');
         await cart.addProducts([{ productId: AIO_CAMERA_PRODUCT_ID, quantity: data.quantity || 1 }]);
-        dbg('addProducts resolved OK');
+        console.log('Added to cart successfully');
         wixWindow.trackEvent('AddToCart', { id: AIO_CAMERA_PRODUCT_ID, name: 'AccuGPS All-In-One Camera', price: '187', currency: 'USD', quantity: data.quantity || 1 });
-        dbg('trackEvent fired');
-        if (wixWindow.formFactor === 'Mobile') {
-          dbg('mobile: not calling showMiniCart (previously confirmed to render off-screen)');
-        } else {
-          dbg('calling cart.showMiniCart()');
+        // Mobile: don't try to navigate or open the mini-cart here. Both are async,
+        // outside the original tap's gesture context, and unreliable on mobile
+        // (mini-cart renders off-screen; a forced navigation can also race the
+        // addProducts() call above and abort it mid-flight). The item IS in the
+        // cart at this point; the site header's own cart icon reflects it, and
+        // the shopper can tap that themselves with a fresh gesture.
+        if (wixWindow.formFactor !== 'Mobile') {
           cart.showMiniCart();
-          dbg('showMiniCart() called, no error thrown');
         }
       } catch (err) {
-        dbg('addProducts/trackEvent THREW: ' + (err && err.message ? err.message : err));
+        console.error('Add to cart failed:', err);
       }
     }
 
     if (data.action === 'buyNow') {
-      dbg('buyNow received, formFactor=' + wixWindow.formFactor);
+      // Mobile never reaches here: accugps_aio_camera.html navigates straight to
+      // /pricing-plans on mobile, synchronously within the tap, because mobile
+      // browsers block a navigation this async handler would otherwise trigger
+      // (the original tap's gesture context is gone by the time this runs).
       try {
-        dbg('calling customPurchaseFlow.navigateToCheckout...');
         await customPurchaseFlow.navigateToCheckout({ planId: AIO_CAMERA_PLAN_ID });
-        dbg('navigateToCheckout resolved without navigating away (unexpected if it worked)');
       } catch (err) {
-        dbg('navigateToCheckout THREW: ' + (err && err.message ? err.message : err));
+        console.error('Buy now failed:', err);
       }
     }
 
@@ -80,7 +65,7 @@ $w.onReady(function () {
       try {
         wixWindow.scrollTo(0, data.top);
       } catch (err) {
-        dbg('scrollTo THREW: ' + (err && err.message ? err.message : err));
+        console.error('scrollTo failed:', err);
       }
     }
 

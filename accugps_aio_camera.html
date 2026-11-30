@@ -30,7 +30,6 @@
 </style>
 </head>
 <body>
-<div id="dbg-log" style="position:fixed;left:8px;right:8px;bottom:8px;max-height:38vh;overflow:auto;background:rgba(10,15,12,.95);color:#8f8;font:10px/1.45 monospace;padding:10px;border-radius:8px;z-index:99999;white-space:pre-wrap;box-shadow:0 0 0 1px #0f03"></div>
 <a class="skip" href="#main">Skip to product</a>
 <div class="bf-banner" aria-label="Black Friday offer"><div class="bf-inner"><span class="bf-seg">Black Friday · All-In-One AI Camera · 15% off · $187 (was $220) · $27/month subscription · Black Friday · All-In-One AI Camera · 15% off · $187 (was $220) · $27/month subscription · </span><span class="bf-seg" aria-hidden="true">Black Friday · All-In-One AI Camera · 15% off · $187 (was $220) · $27/month subscription · Black Friday · All-In-One AI Camera · 15% off · $187 (was $220) · $27/month subscription ·</span></div></div>
 <main id="main">
@@ -53,19 +52,6 @@
 <dialog id="image-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><span id="dialog-title">AccuGPS All-In-One Camera</span><button id="close-dialog" type="button">Close ✕</button></div><img class="dialog-image" id="dialog-image" src="./images/aio-pdp-10-side.png" alt="Enlarged AccuGPS All-In-One Camera"></dialog>
 <script>
 (()=>{
- var __dbgEl=document.getElementById('dbg-log');
- function __dlog(msg){
-   if(!__dbgEl)return;
-   var t=new Date().toISOString().split('T')[1].split('.')[0];
-   __dbgEl.textContent+='['+t+'] '+msg+'
-';
-   __dbgEl.scrollTop=__dbgEl.scrollHeight;
- }
- window.addEventListener('message',function(e){
-   if(e.data&&e.data.action==='debugLog'){__dlog('[velo] '+e.data.text)}
- });
- window.addEventListener('error',function(e){__dlog('[page error] '+e.message)});
- __dlog('debug ready. in iframe: '+(window.parent!==window)+' UA: '+navigator.userAgent.slice(0,60));
  var slides=[...document.querySelectorAll('.carousel-slide')];
  var dots=[...document.querySelectorAll('.carousel-dot')];
  var dialog=document.getElementById('image-dialog');
@@ -88,24 +74,9 @@
  document.getElementById('qty-plus').addEventListener('click',function(){qty++;qtyDisplay.textContent=qty});
  var ctaBuy=document.getElementById('cta-buy');
  var ctaBuyNow=document.getElementById('cta-buy-now');
- if(ctaBuy){ctaBuy.addEventListener('click',function(){
-   __dlog('tap: Add to Cart');
-   if(window.parent!==window){
-     try{window.parent.postMessage({action:'addToCart',quantity:qty},'*');__dlog('postMessage(addToCart) sent')}catch(err){__dlog('postMessage(addToCart) THREW: '+err.message)}
-   }else{
-     __dlog('not embedded, direct nav fallback');
-     window.top.location.href='https://www.accugps.com/product-page/accugps-all-in-one-camera'
-   }
- })}
- if(ctaBuyNow){ctaBuyNow.addEventListener('click',function(){
-   __dlog('tap: Buy Now');
-   if(window.parent!==window){
-     try{window.parent.postMessage({action:'buyNow',quantity:qty},'*');__dlog('postMessage(buyNow) sent')}catch(err){__dlog('postMessage(buyNow) THREW: '+err.message)}
-   }else{
-     __dlog('not embedded, direct nav fallback');
-     window.top.location.href='https://www.accugps.com/pricing-plans'
-   }
- })}
+ var isMobile=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+ if(ctaBuy){ctaBuy.addEventListener('click',function(){if(window.parent!==window){window.parent.postMessage({action:'addToCart',quantity:qty},'*')}else{window.top.location.href='https://www.accugps.com/product-page/accugps-all-in-one-camera'}})}
+ if(ctaBuyNow){ctaBuyNow.addEventListener('click',function(){if(window.parent!==window){if(isMobile){window.top.location.href='https://www.accugps.com/pricing-plans'}else{window.parent.postMessage({action:'buyNow',quantity:qty},'*')}}else{window.top.location.href='https://www.accugps.com/pricing-plans'}})}
  function reportHeight(){if(window.parent!==window){window.parent.postMessage({action:'setHeight',height:document.documentElement.scrollHeight},'*')}}
  window.addEventListener('load',reportHeight);
  new ResizeObserver(reportHeight).observe(document.documentElement);
