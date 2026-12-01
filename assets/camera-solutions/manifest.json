@@ -1,0 +1,80 @@
+[
+  {
+    "file": "aio-hero.png",
+    "source": "videos/AccuGPS-AIO-Product-Images-v2.zip!/accugps-aio-01-angled.png",
+    "bytes": 1546003,
+    "sha256": "61a719a65b04b695dcc44621bb1a5355233557c2c2f74c205577a8489707bae4",
+    "edited": "2026-11-29: corner AccuGPS watermark (top-left, not the on-device label) removed by pasting an adjacent background patch over it, same method used on the tracking-solutions page assets 2026-11-28. Checksum/size reflect the edited file; original is still in its videos/ source path."
+  },
+  {
+    "file": "aio-full.png",
+    "source": "videos/AccuGPS-AIO-Product-Images-v2.zip!/accugps-aio-04-full-camera.png",
+    "bytes": 1298101,
+    "sha256": "57caac6423db25f5fece8e5a9dd9add29caba7b6c928b23e49fa5a4b71747a18",
+    "edited": "2026-11-29: corner AccuGPS watermark (top-left, not the on-device label) removed by pasting an adjacent background patch over it, same method used on the tracking-solutions page assets 2026-11-28. Checksum/size reflect the edited file; original is still in its videos/ source path."
+  },
+  {
+    "file": "mdvr-system.png",
+    "source": "videos/AccuGPS-MDVR-Camera-Product-Images.zip!/accugps-07-system-overview.png",
+    "bytes": 1447200,
+    "sha256": "cb5233d152bf6de75522dbce08561a40c08160a35d49b6def270e7ddb5ca9e0d",
+    "edited": "2026-11-29: corner AccuGPS watermark (top-left, not the on-device label) removed by pasting an adjacent background patch over it, same method used on the tracking-solutions page assets 2026-11-28. Checksum/size reflect the edited file; original is still in its videos/ source path."
+  },
+  {
+    "file": "cabin-head.png",
+    "source": "videos/AccuGPS-MDVR-Camera-Product-Images.zip!/accugps-01-in-cabin-head.png",
+    "bytes": 1636588,
+    "sha256": "1b5ebf25574e399de80bb935c4a993f194fc237ce0d7b8cc54153e030ca98f82",
+    "edited": "2026-11-29: corner AccuGPS watermark (top-left, not the on-device label) removed by pasting an adjacent background patch over it, same method used on the tracking-solutions page assets 2026-11-28. Checksum/size reflect the edited file; original is still in its videos/ source path."
+  },
+  {
+    "file": "dual-head.png",
+    "source": "videos/AccuGPS-MDVR-Camera-Product-Images.zip!/accugps-02-dual-ai-head.png",
+    "bytes": 1574374,
+    "sha256": "b08008fc5aa521b05d46342aaf4d4e80656a49510d306a1b8795a4c58e8cad05",
+    "edited": "2026-11-29: corner AccuGPS watermark (top-left, not the on-device label) removed by pasting an adjacent background patch over it, same method used on the tracking-solutions page assets 2026-11-28. Checksum/size reflect the edited file; original is still in its videos/ source path."
+  },
+  {
+    "file": "aux-head.png",
+    "source": "videos/AccuGPS-MDVR-Camera-Product-Images.zip!/accugps-03-auxiliary-head.png",
+    "bytes": 1570511,
+    "sha256": "953b0ca0230c08bf7f27a6e9cea2559608e247eddd7606995ec70ec9397e3145",
+    "edited": "2026-11-29: corner AccuGPS watermark (top-left, not the on-device label) removed by pasting an adjacent background patch over it, same method used on the tracking-solutions page assets 2026-11-28. Checksum/size reflect the edited file; original is still in its videos/ source path."
+  },
+  {
+    "file": "aio-setup.mp4",
+    "source": "videos/accugps-aio-install-live-v2.mp4",
+    "bytes": 3080044,
+    "sha256": "bea79083d4dc3edf5e61b45aa6d572af420e3dd8948658161ebf8082547b9372"
+  },
+  {
+    "file": "aio-poster.png",
+    "source": "videos/AccuGPS-AIO-Live-Video-Animation-v2.zip!/accugps-aio-install-live-v2-poster.png",
+    "bytes": 441839,
+    "sha256": "f1aef976cf0e84f8353f1c3d37125f2d00246e17d44e22bcc81f04f7ef423332"
+  },
+  {
+    "file": "mdvr-setup.mp4",
+    "source": "videos/mdvr-install-animation/accugps-mdvr-install-live-v1.mp4",
+    "bytes": 2572488,
+    "sha256": "a33ba0e794daa939be1e44f875ecf4af1473ab64fb9495da2adfe5c8e413a2c3"
+  },
+  {
+    "file": "mdvr-poster.png",
+    "source": "videos/mdvr-install-animation/accugps-mdvr-install-live-v1-poster.png",
+    "bytes": 445725,
+    "sha256": "426fee0b58648ce974fa591c520c56c265c0b8f8bb86493cf94bd7ae2d9d3c06"
+  },
+  {
+    "file": "road-poster.jpg",
+    "source": "videos/Road-View-Truck.mp4 frame at 1 second, scaled to 960px width",
+    "bytes": 84163,
+    "sha256": "a07ce4a7d22c350dc00ebf5445af143edfd70754552f1bb56134f49724fc2b86"
+  },
+  {
+    "file": "cabin-poster.jpg",
+    "source": "videos/In-Cabin-Truck.mp4 frame at 1 second, scaled to 960px width",
+    "bytes": 90201,
+    "sha256": "b1d9347d7fadd39fcc2036455966067259062bcde0aec2dd34a439c566a12a96"
+  }
+]
