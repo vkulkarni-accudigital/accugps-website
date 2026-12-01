@@ -98,6 +98,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline-color:var(--f
 @media(max-width:900px){#industries.is-enhanced .industry-selector{grid-template-columns:1fr;gap:24px}#industries .industry-choice-tabs{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}#industries .industry-choice-tabs .choice-tab{text-align:center;font-size:13px;padding:10px 8px}#industries.is-enhanced .industry-choice-panel{min-height:0}#solution-compare .comparison-heading{gap:24px}}
 @media(max-width:768px){#solution-compare{padding:20px;margin-top:24px}#solution-compare .comparison-heading{display:block;margin-bottom:20px}#solution-compare .comparison-heading h3{font-size:25px}#solution-compare .comparison-heading p{margin-top:14px}#solution-compare .choice-tab{font-size:13px;padding:10px 8px}#solution-compare .comparison-details{grid-template-columns:1fr;gap:20px}#solution-compare .product-choice-panel h4{font-size:23px}#industries .industry-choice-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}#industries .industry-choice-tabs .choice-tab{font-size:14px}#industries .industry-choice-tabs .choice-tab:last-child{grid-column:1/-1}#industries .industry-choice-panels{grid-template-columns:1fr}#industries .industry-choice-panel{padding:24px}#industries .industry-choice-panel h3{font-size:27px}#industries .industry-needs{grid-template-columns:1fr;gap:20px}}
 
+/* Fill extra iframe space with the footer color to eliminate visible blank space */
+body{background:var(--mist)}
+.customer-proof{background:var(--paper)}
 </style></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -183,7 +186,7 @@ initChoiceTabs(document.getElementById('industries'),{verticalDesktop:true});
 
 // Content stays visible if an animation CDN cannot load.
 if(window.gsap&&window.ScrollTrigger&&!reduced.matches){gsap.registerPlugin(ScrollTrigger);gsap.from('.hero-copy',{y:12,opacity:0,duration:.7,ease:'power2.out'});gsap.from('.map-stage',{y:12,opacity:0,duration:.7,delay:.15,ease:'power2.out'});gsap.utils.toArray('.section-heading,.industry-intro,.care-grid,.faq-layout,.needs-grid article,.process-grid article').forEach(el=>gsap.from(el,{y:12,opacity:0,duration:.6,scrollTrigger:{trigger:el,start:'top 92%',once:true}}))}
-function reportHeight(){if(window.parent!==window){var h=document.documentElement.scrollHeight;window.parent.postMessage({action:'setHeight',height:h},'*');window.parent.postMessage(JSON.stringify({height:h}),'*');var d=document.getElementById('_dbg');if(d)d.textContent='H:'+h;}}window.addEventListener('load',reportHeight);window.addEventListener('resize',reportHeight);new ResizeObserver(reportHeight).observe(document.documentElement);</script><div id="_dbg" style="position:fixed;bottom:4px;right:4px;background:#c00;color:#fff;font-size:12px;font-family:monospace;padding:3px 8px;z-index:9999;border-radius:3px;pointer-events:none;display:none"></div><script>if(window!==window.top){document.getElementById('_dbg').style.display='block'}</script></body></html>
+</script></body></html>
 
 
 
