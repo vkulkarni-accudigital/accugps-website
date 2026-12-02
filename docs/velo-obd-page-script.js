@@ -74,8 +74,8 @@ function validatePackage(cart, quantity) {
   for(const plan of plans){
     const settings=plan.attributes?.subscriptionInfo?.subscriptionSettings;
     if(plan.quantityInfo?.confirmedQuantity!==1 || Number(plan.pricing?.unitPrice?.amount)!==9.99 ||
-        settings?.frequency!=='MONTH' || settings.interval!==1 ||
-        settings.freeTrialPeriod?.frequency!=='DAY' || settings.freeTrialPeriod.interval!==365 ||
+        settings?.frequency!=='MONTH' || settings?.interval!==1 ||
+        settings?.freeTrialPeriod?.frequency!=='DAY' || settings?.freeTrialPeriod?.interval!==365 ||
         (plan.additionalFees || []).length) throw Error('Included year unavailable');
   }
 }
