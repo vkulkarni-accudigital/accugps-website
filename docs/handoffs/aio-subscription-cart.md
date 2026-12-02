@@ -4,15 +4,20 @@ December 2, 2026. Owner requested AIO Add to Cart, then multiple cameras with a 
 
 ## Status
 
-Multi-camera implementation prepared locally, not published. Native two-camera checkout and a 10-camera API cart were verified. Nine private AIO unit plans were created in Wix for camera slots 2 through 10. The existing public AIO plan is slot 1. Private plans do not appear in the general Plans & Pricing listing. Custom Velo bridge and matching iframe feedback pass local contract tests; Wix preview and live product-page integration remain pending.
+Published and live-button verified December 2, 2026 at https://www.accugps.com/accugps-all-in-one-camera. Owner explicitly approved Codex publication to GitHub Pages and Wix, overriding the earlier Claude-publishes arrangement for this fix. Source commit `8d14577` pushed to main; GitHub Pages build completed successfully. Wix AIO page handler and package dependency published through Studio. Embed URL now ends `accugps_aio_camera.html?v=aio-plans-v3` to avoid stale cached HTML.
 
-The two anonymous API test carts were deleted after verification. No paid order or subscription was created. A local browser visual check was attempted, but the localhost server returned an empty/premature response. Do not report the new quantity summary as desktop/mobile visually verified. The JavaScript and iframe interaction checks passed locally.
+Installed official `@wix/ecom` 1.0.2717 after owner license confirmation. Updated only AIO page code, `src/pages/AIO Camera PDP.tqls5.js`, and its embed address. Wix IDE showed zero errors/warnings after correction. The published script is compactly formatted but follows the canonical bridge. Frontend `cartV2.createCart` returns Cart directly (`response._id`), unlike REST. Tracking price is numeric. Unsupported HtmlComponent.height assignment was removed.
 
-Live failure confirmed: the Wix page still contains the November 30 debug bridge. Buy Now ignores quantity and opens one plan; Add to Cart adds hardware-only Stores items. GitHub Pages also serves the older HTML. Neither corrected source file has been deployed.
+Verified through the actual published product controls:
 
-Wix IDE editing is accessible by opening its rendered workspace iframe as a direct tab. The Studio code panel itself remains read-only. The official `@wix/ecom` dependency is absent. Wix Package Manager is open with the exact package selected, version 1.0.2717, MIT. Installation is pending action-time confirmation because Wix documents installation as agreement to the module license. No Wix code was changed or published.
+- Buy Now, quantity 6: six AIO plan items at $27/month, six $187 hardware fees, $1,284 initially before tax. Ordinary visitor cart remained empty.
+- Add to Cart, quantity 6: native cart displayed six separate AIO plans and six hardware fees, total $1,284. Clicking its Checkout link preserved all six recurring plans and hardware charges.
+- At a 390 x 844 browser viewport: product controls connected correctly. Selecting 1 with six AIO slots already in the cart reconciled it to one $187 hardware fee and one $27/month subscription, total $214. This tests responsive layout and browser behavior, not iOS Safari or Android hardware.
+- Removed the final test cart item through native UI and confirmed Cart is empty. Deleted the dedicated Buy Now test cart. No personal details, payment, paid order, or actual subscription creation/cancellation was tested.
 
-Additional native verification: six distinct AIO plans produced six $27/month items, six $187 hardware fees, and $1,284 initially before tax. This verifies the constructed package, not the live buttons. The anonymous test cart was deleted. No paid purchase occurred.
+Nine PRIVATE reusable AIO plans support slots 2-10. Existing public AIO plan is slot 1. All ten use $187 first-payment hardware plus $27/month per camera. Local contract tests pass for both CTA quantities, legacy hardware replacement, unrelated-product preservation, retries, failures, handshake and syntax.
+
+Initial publication push was rejected by automatic review under the earlier collaboration rule. Owner subsequently explicitly approved publication; the same push succeeded after that approval. No outstanding publication approval remains for this fix.
 
 ## Verified native flow
 
@@ -43,14 +48,14 @@ Existing hardware-only AIO items are replaced only after selected subscription p
 
 Ten cameras per cart is this implementation's explicit initial limit, not a universal Wix quantity limit. Each extra slot consumes a separate active Pricing Plan, so do not expand without reviewing the site's active-plan capacity. The nine private plans are reusable across customers, not created anew per order. Changes to AIO price/promotion/terms must be applied consistently across all 10 plans before publication. Do not change existing subscribers' contracted billing terms when changing future offers.
 
-## Claude implementation and publication
+## Maintenance and remaining verification
 
 1. Read and back up current AIO page code, `src/pages/AIO Camera PDP.tqls5.js`, before replacing its old debug bridge. Preserve unrelated drafts.
-2. Add official `@wix/ecom` through Wix Package Manager after the pending license confirmation. New code imports `currentCartV2` and `cartV2`. No keys, elevation, or custom payment collection are needed. Do not substitute deprecated Stores addProducts.
+2. Official `@wix/ecom` version 1.0.2717 is installed after owner confirmation. New code imports `currentCartV2` and `cartV2`. No keys, elevation, or custom payment collection are needed. Do not substitute deprecated Stores addProducts.
 3. Integrate `docs/velo-aio-page-script.js` on AIO Camera PDP, HTML component `#html1`.
-4. Publish the updated HTML and Velo together after preview verification. Publishing only HTML leaves the old hardware-only handler active; publishing only Velo omits visible recovery/quantity feedback.
+4. Keep matching HTML and Velo versions paired in future releases. Publishing only HTML leaves the old hardware-only handler active; publishing only Velo omits visible recovery/quantity feedback.
 5. Test from empty cart and an existing cart on desktop and mobile: quantities 1, 2, 3 and 10, correct initial/recurring terms, repeated tap, 1-to-3 increase, individual removal with matching hardware-fee removal, existing hardware-only camera, an unrelated OBD item preserved, failed cart request and blocked analytics. Confirm a first-time visitor's no-cart response is handled correctly by the SDK. Confirm post-payment that N independent subscriptions are created and one can be canceled without canceling the others. Paid-purchase testing requires owner action.
-6. Confirm Buy Now for quantities 1, 6 and 10, including six hardware fees and six independent recurring items for six cameras. Test both actions from the deployed HTML with the new bridge, not an API-created cart alone. Verify stale/missing bridge versions keep both CTAs disabled. Preserve SalesIQ manual-only and checkout/cart exclusion. No Studio publication was performed by Codex in this pass.
+6. Confirm Buy Now for quantities 1, 6 and 10, including six hardware fees and six independent recurring items for six cameras. Test both actions from the deployed HTML with the new bridge, not an API-created cart alone. Verify stale/missing bridge versions keep both CTAs disabled. Preserve SalesIQ manual-only and checkout/cart exclusion. Codex published this fix with explicit owner approval on December 2.
 7. Check the native cart's generic gift icon, shipping address collection/fulfillment, and conversion reporting separately before broad rollout. Do not claim a completed paid-purchase test from an order-summary check.
 
 Do not carry over private visitor/cart/checkout IDs into project documentation. The app, plan and pricing-variant IDs below are public catalog configuration, not credentials.
