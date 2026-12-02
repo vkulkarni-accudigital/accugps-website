@@ -1,0 +1,48 @@
+{
+  "hardwareProductId": "d473bb1f-ab95-0657-082f-f0226f7b3fe5",
+  "hardwarePrice": 60,
+  "monthlyPerDevice": "9.99",
+  "includedDays": 365,
+  "unitPlans": [
+    [
+      "d82fd44a-ca9c-47f8-8b73-6f2bddf01d0a",
+      "c3ed7ab3-c91b-4d66-974d-a03cb15d88ee"
+    ],
+    [
+      "84b9519f-f342-4637-a890-476e5370b8f2",
+      "170505c4-fe14-4a0c-b79f-ce2f80d63302"
+    ],
+    [
+      "bb029617-bc42-4539-8484-1c85adb1afe0",
+      "f83c6f1b-a154-4680-b4c0-48b51e8950e1"
+    ],
+    [
+      "e8c0f768-2aa7-445b-b2b3-1bbf92bef77f",
+      "27cd00b4-fc9c-4d0b-9176-074d3dcd8777"
+    ],
+    [
+      "4c01f41e-ae12-478a-804a-8e577834146c",
+      "9ab21902-4552-43e7-b3b9-5da4f051ade3"
+    ],
+    [
+      "551ab95a-229e-467c-a29c-a07162647a42",
+      "3bf199c5-8425-440a-85fc-0c2f16275530"
+    ],
+    [
+      "d6b989d6-c4a3-435c-b2a9-f7514d5e2220",
+      "aee07955-adaa-484d-ad3d-9a7a0242da13"
+    ],
+    [
+      "ca8eb7cf-1988-4919-942d-8ab6d48080ef",
+      "798e2cdb-b37b-4592-b356-bc645904238f"
+    ],
+    [
+      "30735141-31c7-467e-9a9b-eb66c1bb9fa3",
+      "97d3c4a0-a2b0-4821-b4b5-156d8e5070e0"
+    ],
+    [
+      "bc35209f-f822-4939-9dbe-055671c5f487",
+      "d83f8e20-2d90-46bb-b7bb-3d81979f718c"
+    ]
+  ]
+}
