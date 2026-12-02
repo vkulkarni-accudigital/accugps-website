@@ -50,10 +50,13 @@ $w.onReady(function () {
     }
 
     if (data.action === 'buyNow') {
-      // Mobile never reaches here: accugps_aio_camera.html navigates straight to
-      // /pricing-plans on mobile, synchronously within the tap, because mobile
-      // browsers block a navigation this async handler would otherwise trigger
-      // (the original tap's gesture context is gone by the time this runs).
+      // Mobile and desktop both reach here now. The earlier mobile bypass to
+      // /pricing-plans assumed mobile browsers block this async navigation
+      // (gesture-context loss); that turned out to be wrong. The real blocker
+      // was the Zoho SalesIQ chat widget covering the checkout screen on
+      // mobile, now fixed site-wide via Wix Dashboard Custom Code (see
+      // docs/handoffs/mobile-checkout-chat-fix.md). Needs a real end-to-end
+      // mobile test to confirm navigateToCheckout itself works now.
       try {
         await customPurchaseFlow.navigateToCheckout({ planId: AIO_CAMERA_PLAN_ID });
       } catch (err) {
