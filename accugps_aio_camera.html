@@ -70,12 +70,36 @@
  dialog.addEventListener('click',function(event){if(event.target===dialog){var rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close()}});
  document.querySelectorAll('a[href^="https://www.accugps.com"]').forEach(function(link){link.addEventListener('click',function(event){if(event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){try{window.top.location.href=link.href;event.preventDefault()}catch(error){}}})});
  var qty=1;var qtyDisplay=document.getElementById('qty-display');
- document.getElementById('qty-minus').addEventListener('click',function(){if(qty>1){qty--;qtyDisplay.textContent=qty}});
- document.getElementById('qty-plus').addEventListener('click',function(){qty++;qtyDisplay.textContent=qty});
+ document.getElementById('qty-minus').addEventListener('click',function(){if(qty>1){qty--;qtyDisplay.textContent=qty;showCameraTotals()}});
+ document.getElementById('qty-plus').addEventListener('click',function(){if(qty<10){qty++;qtyDisplay.textContent=qty;showCameraTotals()}});
  var ctaBuy=document.getElementById('cta-buy');
  var ctaBuyNow=document.getElementById('cta-buy-now');
- if(ctaBuy){ctaBuy.addEventListener('click',function(){if(window.parent!==window){window.parent.postMessage({action:'addToCart',quantity:qty},'*')}else{window.top.location.href='https://www.accugps.com/product-page/accugps-all-in-one-camera'}})}
- if(ctaBuyNow){ctaBuyNow.addEventListener('click',function(){if(window.parent!==window){window.parent.postMessage({action:'buyNow',quantity:qty},'*')}else{window.top.location.href='https://www.accugps.com/pricing-plans'}})}
+ var cameraTotals=document.createElement('p');cameraTotals.id='camera-order-totals';cameraTotals.setAttribute('aria-live','polite');cameraTotals.style.cssText='font-size:13px;line-height:1.5;margin:10px 0;color:var(--ink);';ctaBuy.insertAdjacentElement('beforebegin',cameraTotals);
+ function showCameraTotals(){cameraTotals.textContent=qty+' camera'+(qty===1?'':'s')+': $'+(187*qty)+' hardware once, plus '+qty+' separate $27/month subscription'+(qty===1?'':'s')+' ($'+(27*qty)+'/month total). The selected quantity sets the total AIO cameras for this purchase.';}
+ showCameraTotals();
+ var cartPending=false;var cartTimer;var bridgeReady=false;var bridgePoll;var bridgeAttempts=0;
+ var cartStatus=document.createElement('p');cartStatus.id='cart-status';cartStatus.setAttribute('role','status');cartStatus.setAttribute('aria-live','polite');cartStatus.style.cssText='font-size:13px;line-height:1.5;margin:10px 0;color:var(--ink);';
+ var viewCart=document.createElement('a');viewCart.href='https://www.accugps.com/cart-page';viewCart.target='_top';viewCart.textContent='View your cart';viewCart.hidden=true;viewCart.style.cssText='font-size:13px;text-decoration:underline;';
+ function setCartPending(pending){cartPending=pending;ctaBuy.disabled=pending||!bridgeReady;ctaBuy.textContent=pending?'Preparing purchase...':'Add to cart';ctaBuy.setAttribute('aria-busy',String(pending));document.getElementById('qty-minus').disabled=pending;document.getElementById('qty-plus').disabled=pending;if(ctaBuyNow)ctaBuyNow.disabled=pending||!bridgeReady;}
+ function requestPurchase(action){
+  if(cartPending||!bridgeReady)return;
+  if(qty<1||qty>10){cartStatus.textContent='Select 1 to 10 cameras for online checkout. For larger orders, use Discuss your fleet below.';viewCart.hidden=true;return;}
+  cartStatus.textContent='Adding your camera and monthly service package...';viewCart.hidden=true;setCartPending(true);
+  window.parent.postMessage({action:action,quantity:qty},'*');
+  cartTimer=window.setTimeout(function(){setCartPending(false);cartStatus.textContent='This is taking longer than expected. Check your cart before trying again.';viewCart.hidden=false;},30000);
+ }
+ if(ctaBuy){ctaBuy.insertAdjacentElement('afterend',cartStatus);cartStatus.insertAdjacentElement('afterend',viewCart);ctaBuy.addEventListener('click',function(){requestPurchase('addToCart')});}
+ if(ctaBuyNow)ctaBuyNow.addEventListener('click',function(){requestPurchase('buyNow')});
+ window.addEventListener('message',function(event){
+  if(event.source!==window.parent||!event.data)return;
+  if(event.data.action==='purchaseBridgeReady'&&event.data.version==='aio-plans-v3'){bridgeReady=true;window.clearInterval(bridgePoll);setCartPending(false);cartStatus.textContent='Hardware and monthly service will be included together.';viewCart.hidden=true;return;}
+  if(event.data.action!=='cartResult'||!bridgeReady)return;
+  window.clearTimeout(cartTimer);setCartPending(false);cartStatus.textContent=typeof event.data.message==='string'?event.data.message:'Please check your cart.';viewCart.href='https://www.accugps.com/cart-page';viewCart.textContent='View your cart';viewCart.hidden=!event.data.added;
+ });
+ function requestBridge(){if(bridgeReady)return;bridgeAttempts++;window.parent.postMessage({action:'getPurchaseCapabilities'},'*');if(bridgeAttempts>=20){window.clearInterval(bridgePoll);cartStatus.textContent='Checkout is updating. Please refresh later or contact AccuGPS.';}}
+ setCartPending(false);
+ if(window.parent!==window){cartStatus.textContent='Connecting secure checkout...';bridgePoll=window.setInterval(requestBridge,500);requestBridge();}
+ else{cartStatus.textContent='This local preview cannot process purchases. Test checkout on the live AccuGPS product page.';viewCart.href='https://www.accugps.com/accugps-all-in-one-camera';viewCart.textContent='Open live AIO product page';viewCart.hidden=false;}
  function reportHeight(){if(window.parent!==window){window.parent.postMessage({action:'setHeight',height:document.documentElement.scrollHeight},'*')}}
  window.addEventListener('load',reportHeight);
  new ResizeObserver(reportHeight).observe(document.documentElement);
