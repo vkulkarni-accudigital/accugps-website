@@ -40,4 +40,28 @@ document.querySelectorAll('[data-spec-search]').forEach(input=>{const section=in
 const choices=[...document.querySelectorAll('[data-component]')];if(choices.length){document.getElementById('builder-controls').hidden=false;const summary=document.getElementById('setup-summary');function update(){const selected=choices.filter(c=>c.checked);const total=selected.reduce((n,c)=>n+Number(c.dataset.price),0);document.getElementById('component-total').textContent='$'+total.toFixed(2);const list=document.getElementById('component-list');list.replaceChildren();selected.forEach(c=>{const li=document.createElement('li');li.textContent=c.dataset.name+' × 1, $'+Number(c.dataset.price).toFixed(2);list.append(li)});if(!selected.length){const li=document.createElement('li');li.textContent='No camera heads selected.';list.append(li)}summary.value='AccuGPS MDVR setup request\nCamera heads, one of each selected:\n'+(selected.map(c=>'- '+c.dataset.name+' ($'+Number(c.dataset.price).toFixed(2)+')').join('\n')||'- None selected')+'\nCamera-head subtotal: $'+total.toFixed(2)+'\nNot included: MDVR recorder, cables, mounts, installation, service, tax and shipping.\nPlease confirm recorder model, input/channel compatibility, power, storage, retention, network support and full installed price.\nVehicle types and fleet size: ';}choices.forEach(c=>c.addEventListener('change',update));update();document.getElementById('download-setup').addEventListener('click',()=>download('accugps-mdvr-setup-request.txt',summary.value));}
 function download(name,text){const url=URL.createObjectURL(new Blob([text],{type:'text/plain'})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 })();
-</script></body></html>
+</script><script>
+(()=>{
+  if(window.parent===window)return;
+  const allowed=new Set(['https://www.accugps.com','https://accugps.com']);
+  const send=()=>window.parent.postMessage({type:'accugps:mdvr-height',height:Math.ceil(document.body.getBoundingClientRect().height)},'*');
+  new ResizeObserver(send).observe(document.body);
+  window.addEventListener('load',send);
+  window.addEventListener('message',e=>{
+    if(e.source!==window.parent||!allowed.has(e.origin))return;
+    if(e.data?.type==='accugps:mdvr-measure')send();
+    if(e.data?.type==='accugps:mdvr-viewport'){
+      const y=Math.max(0,Number(e.data.top)||0),h=Math.max(240,Number(e.data.height)||720);
+      document.documentElement.style.setProperty('--host-top',y+'px');
+      document.documentElement.style.setProperty('--host-height',h+'px');
+    }
+  });
+  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+    const el=document.getElementById(a.getAttribute('href').slice(1));if(!el)return;
+    e.preventDefault();window.parent.postMessage({type:'accugps:mdvr-scroll',top:el.getBoundingClientRect().top+window.scrollY},'*');
+  }));
+  send();
+})();
+</script><style>
+@supports(height:1dvh){dialog[open]{top:calc(var(--host-top,0px) + 20px);bottom:auto;margin:0 auto;max-height:calc(var(--host-height,100dvh) - 40px)}.dialogimage{max-height:calc(var(--host-height,100dvh) - 112px)}}
+</style></body></html>
