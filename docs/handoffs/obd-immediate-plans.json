@@ -1,0 +1,398 @@
+{
+  "version": "obd-immediate-v1",
+  "hardware": 60,
+  "monthly": 9.99,
+  "freeTrialDays": 0,
+  "plans": [
+    {
+      "id": "08153d08-d0e6-4c15-9f5a-29b5bc4977b4",
+      "slug": "accugps-obd-immediate-unit-1",
+      "variant": "ca917d30-7953-4d24-8f99-000000000001",
+      "purchaseLimits": [],
+      "pricingVariant": {
+        "id": "ca917d30-7953-4d24-8f99-000000000001",
+        "name": "Monthly",
+        "freeTrialDays": 0,
+        "fees": [
+          {
+            "id": "894c385d-7504-46bd-ab94-000000000001",
+            "priceType": "FIXED_AMOUNT",
+            "fixedAmountOptions": {
+              "amount": "60"
+            },
+            "name": "OBD Tracker Hardware",
+            "appliedAt": "FIRST_PAYMENT"
+          }
+        ],
+        "billingTerms": {
+          "billingCycle": {
+            "period": "MONTH",
+            "count": "1"
+          },
+          "startType": "ON_PURCHASE",
+          "endType": "UNTIL_CANCELLED"
+        },
+        "pricingStrategies": [
+          {
+            "flatRate": {
+              "amount": "9.99"
+            }
+          }
+        ],
+        "visible": true,
+        "categoryIds": []
+      }
+    },
+    {
+      "id": "4bdbd439-8e32-4c70-9530-d667bef11be0",
+      "slug": "accugps-obd-immediate-unit-2",
+      "variant": "ca917d30-7953-4d24-8f99-000000000002",
+      "purchaseLimits": [],
+      "pricingVariant": {
+        "id": "ca917d30-7953-4d24-8f99-000000000002",
+        "name": "Monthly",
+        "freeTrialDays": 0,
+        "fees": [
+          {
+            "id": "894c385d-7504-46bd-ab94-000000000002",
+            "priceType": "FIXED_AMOUNT",
+            "fixedAmountOptions": {
+              "amount": "60"
+            },
+            "name": "OBD Tracker Hardware",
+            "appliedAt": "FIRST_PAYMENT"
+          }
+        ],
+        "billingTerms": {
+          "billingCycle": {
+            "period": "MONTH",
+            "count": "1"
+          },
+          "startType": "ON_PURCHASE",
+          "endType": "UNTIL_CANCELLED"
+        },
+        "pricingStrategies": [
+          {
+            "flatRate": {
+              "amount": "9.99"
+            }
+          }
+        ],
+        "visible": true,
+        "categoryIds": []
+      }
+    },
+    {
+      "id": "8a2d76e9-e427-49f3-9697-6273241e86fd",
+      "slug": "accugps-obd-immediate-unit-3",
+      "variant": "ca917d30-7953-4d24-8f99-000000000003",
+      "purchaseLimits": [],
+      "pricingVariant": {
+        "id": "ca917d30-7953-4d24-8f99-000000000003",
+        "name": "Monthly",
+        "freeTrialDays": 0,
+        "fees": [
+          {
+            "id": "894c385d-7504-46bd-ab94-000000000003",
+            "priceType": "FIXED_AMOUNT",
+            "fixedAmountOptions": {
+              "amount": "60"
+            },
+            "name": "OBD Tracker Hardware",
+            "appliedAt": "FIRST_PAYMENT"
+          }
+        ],
+        "billingTerms": {
+          "billingCycle": {
+            "period": "MONTH",
+            "count": "1"
+          },
+          "startType": "ON_PURCHASE",
+          "endType": "UNTIL_CANCELLED"
+        },
+        "pricingStrategies": [
+          {
+            "flatRate": {
+              "amount": "9.99"
+            }
+          }
+        ],
+        "visible": true,
+        "categoryIds": []
+      }
+    },
+    {
+      "id": "7ee70e76-a337-47e5-a5ae-3360b0aaaa7e",
+      "slug": "accugps-obd-immediate-unit-4",
+      "variant": "ca917d30-7953-4d24-8f99-000000000004",
+      "purchaseLimits": [],
+      "pricingVariant": {
+        "id": "ca917d30-7953-4d24-8f99-000000000004",
+        "name": "Monthly",
+        "freeTrialDays": 0,
+        "fees": [
+          {
+            "id": "894c385d-7504-46bd-ab94-000000000004",
+            "priceType": "FIXED_AMOUNT",
+            "fixedAmountOptions": {
+              "amount": "60"
+            },
+            "name": "OBD Tracker Hardware",
+            "appliedAt": "FIRST_PAYMENT"
+          }
+        ],
+        "billingTerms": {
+          "billingCycle": {
+            "period": "MONTH",
+            "count": "1"
+          },
+          "startType": "ON_PURCHASE",
+          "endType": "UNTIL_CANCELLED"
+        },
+        "pricingStrategies": [
+          {
+            "flatRate": {
+              "amount": "9.99"
+            }
+          }
+        ],
+        "visible": true,
+        "categoryIds": []
+      }
+    },
+    {
+      "id": "179b4a79-4ae9-411e-be28-e19a0d7b8f9a",
+      "slug": "accugps-obd-immediate-unit-5",
+      "variant": "ca917d30-7953-4d24-8f99-000000000005",
+      "purchaseLimits": [],
+      "pricingVariant": {
+        "id": "ca917d30-7953-4d24-8f99-000000000005",
+        "name": "Monthly",
+        "freeTrialDays": 0,
+        "fees": [
+          {
+            "id": "894c385d-7504-46bd-ab94-000000000005",
+            "priceType": "FIXED_AMOUNT",
+            "fixedAmountOptions": {
+              "amount": "60"
+            },
+            "name": "OBD Tracker Hardware",
+            "appliedAt": "FIRST_PAYMENT"
+          }
+        ],
+        "billingTerms": {
+          "billingCycle": {
+            "period": "MONTH",
+            "count": "1"
+          },
+          "startType": "ON_PURCHASE",
+          "endType": "UNTIL_CANCELLED"
+        },
+        "pricingStrategies": [
+          {
+            "flatRate": {
+              "amount": "9.99"
+            }
+          }
+        ],
+        "visible": true,
+        "categoryIds": []
+      }
+    },
+    {
+      "id": "a18a22c0-d783-4aff-a8f2-26541cb1bbaf",
+      "slug": "accugps-obd-immediate-unit-6",
+      "variant": "ca917d30-7953-4d24-8f99-000000000006",
+      "purchaseLimits": [],
+      "pricingVariant": {
+        "id": "ca917d30-7953-4d24-8f99-000000000006",
+        "name": "Monthly",
+        "freeTrialDays": 0,
+        "fees": [
+          {
+            "id": "894c385d-7504-46bd-ab94-000000000006",
+            "priceType": "FIXED_AMOUNT",
+            "fixedAmountOptions": {
+              "amount": "60"
+            },
+            "name": "OBD Tracker Hardware",
+            "appliedAt": "FIRST_PAYMENT"
+          }
+        ],
+        "billingTerms": {
+          "billingCycle": {
+            "period": "MONTH",
+            "count": "1"
+          },
+          "startType": "ON_PURCHASE",
+          "endType": "UNTIL_CANCELLED"
+        },
+        "pricingStrategies": [
+          {
+            "flatRate": {
+              "amount": "9.99"
+            }
+          }
+        ],
+        "visible": true,
+        "categoryIds": []
+      }
+    },
+    {
+      "id": "c6e2b1e8-5de9-46f9-8eeb-1a0fd20aaebf",
+      "slug": "accugps-obd-immediate-unit-7",
+      "variant": "ca917d30-7953-4d24-8f99-000000000007",
+      "purchaseLimits": [],
+      "pricingVariant": {
+        "id": "ca917d30-7953-4d24-8f99-000000000007",
+        "name": "Monthly",
+        "freeTrialDays": 0,
+        "fees": [
+          {
+            "id": "894c385d-7504-46bd-ab94-000000000007",
+            "priceType": "FIXED_AMOUNT",
+            "fixedAmountOptions": {
+              "amount": "60"
+            },
+            "name": "OBD Tracker Hardware",
+            "appliedAt": "FIRST_PAYMENT"
+          }
+        ],
+        "billingTerms": {
+          "billingCycle": {
+            "period": "MONTH",
+            "count": "1"
+          },
+          "startType": "ON_PURCHASE",
+          "endType": "UNTIL_CANCELLED"
+        },
+        "pricingStrategies": [
+          {
+            "flatRate": {
+              "amount": "9.99"
+            }
+          }
+        ],
+        "visible": true,
+        "categoryIds": []
+      }
+    },
+    {
+      "id": "1e5882fb-7529-4c46-9d42-7be29a1e597e",
+      "slug": "accugps-obd-immediate-unit-8",
+      "variant": "ca917d30-7953-4d24-8f99-000000000008",
+      "purchaseLimits": [],
+      "pricingVariant": {
+        "id": "ca917d30-7953-4d24-8f99-000000000008",
+        "name": "Monthly",
+        "freeTrialDays": 0,
+        "fees": [
+          {
+            "id": "894c385d-7504-46bd-ab94-000000000008",
+            "priceType": "FIXED_AMOUNT",
+            "fixedAmountOptions": {
+              "amount": "60"
+            },
+            "name": "OBD Tracker Hardware",
+            "appliedAt": "FIRST_PAYMENT"
+          }
+        ],
+        "billingTerms": {
+          "billingCycle": {
+            "period": "MONTH",
+            "count": "1"
+          },
+          "startType": "ON_PURCHASE",
+          "endType": "UNTIL_CANCELLED"
+        },
+        "pricingStrategies": [
+          {
+            "flatRate": {
+              "amount": "9.99"
+            }
+          }
+        ],
+        "visible": true,
+        "categoryIds": []
+      }
+    },
+    {
+      "id": "fa9fd4cd-eab4-444a-b32c-327ca1143dd8",
+      "slug": "accugps-obd-immediate-unit-9",
+      "variant": "ca917d30-7953-4d24-8f99-000000000009",
+      "purchaseLimits": [],
+      "pricingVariant": {
+        "id": "ca917d30-7953-4d24-8f99-000000000009",
+        "name": "Monthly",
+        "freeTrialDays": 0,
+        "fees": [
+          {
+            "id": "894c385d-7504-46bd-ab94-000000000009",
+            "priceType": "FIXED_AMOUNT",
+            "fixedAmountOptions": {
+              "amount": "60"
+            },
+            "name": "OBD Tracker Hardware",
+            "appliedAt": "FIRST_PAYMENT"
+          }
+        ],
+        "billingTerms": {
+          "billingCycle": {
+            "period": "MONTH",
+            "count": "1"
+          },
+          "startType": "ON_PURCHASE",
+          "endType": "UNTIL_CANCELLED"
+        },
+        "pricingStrategies": [
+          {
+            "flatRate": {
+              "amount": "9.99"
+            }
+          }
+        ],
+        "visible": true,
+        "categoryIds": []
+      }
+    },
+    {
+      "id": "2fa66480-c719-4be0-b3c2-dae0ddfb9fac",
+      "slug": "accugps-obd-immediate-unit-10",
+      "variant": "ca917d30-7953-4d24-8f99-000000000010",
+      "purchaseLimits": [],
+      "pricingVariant": {
+        "id": "ca917d30-7953-4d24-8f99-000000000010",
+        "name": "Monthly",
+        "freeTrialDays": 0,
+        "fees": [
+          {
+            "id": "894c385d-7504-46bd-ab94-000000000010",
+            "priceType": "FIXED_AMOUNT",
+            "fixedAmountOptions": {
+              "amount": "60"
+            },
+            "name": "OBD Tracker Hardware",
+            "appliedAt": "FIRST_PAYMENT"
+          }
+        ],
+        "billingTerms": {
+          "billingCycle": {
+            "period": "MONTH",
+            "count": "1"
+          },
+          "startType": "ON_PURCHASE",
+          "endType": "UNTIL_CANCELLED"
+        },
+        "pricingStrategies": [
+          {
+            "flatRate": {
+              "amount": "9.99"
+            }
+          }
+        ],
+        "visible": true,
+        "categoryIds": []
+      }
+    }
+  ]
+}

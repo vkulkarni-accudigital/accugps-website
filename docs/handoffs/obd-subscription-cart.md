@@ -1,6 +1,70 @@
 # OBD quantity and subscription checkout handoff
 
-Updated December 2, 2026 by Codex, at the owner's request to save progress for Claude before the usage limit. **Incomplete, do not report this OBD change as live.**
+## CURRENT DIRECTION: no included year, read this first
+
+December 3, owner supplied the Product Checkout Cost Sheet and confirmed the shift: **OBD $60 hardware + $9.99 first month at checkout ($69.99/device), then $9.99/month/device. No free first year.** AIO stays as-is; owner clarified $187 hardware is the code-based promotional price. Read **`docs/handoffs/checkout-cost-sheet-direction.md`** for Claude's next steps and acceptance checks. It supersedes the trial allocator, separate hardware/service guard, and all included-year requirements below. New direction is documentation only so far, not implemented. Do not publish the unfinished OBDPackageValidation scaffold.
+
+Updated December 3, 2026 by Codex. **Price blocker cleared; both live CTAs verified at six devices.** Native-cart item consistency and returning-customer trial eligibility remain separate open issues. The December 2 notes below are historical and are superseded by this current status.
+
+## December 3: storefront price and actual live buttons verified
+
+### Standby instruction, December 3
+
+Owner said: "Go ahead, I have agreed, name it and be on standby. I will let you know when to start." The legal notice had already been accepted by the owner in Studio; Codex observed the naming dialog, entered **OBDPackageValidation**, and clicked **Add & Edit Code**. Creation confirmed by Studio opening `OBDPackageValidation-config.js`.
+
+**Stop here until the owner resumes.** Only the named scaffold was created. No draft logic was installed and nothing was published. The generated config currently throws `getConfig was not implemented`; complete both generated files before any future Wix publication. Do not publish the scaffold as-is. The earlier legal-approval-pending text below is historical and superseded by this instruction and observed UI state.
+
+### Later December 3: cart guard and repeat-customer fix drafted, legal approval pending
+
+Owner requested resolving both remaining issues. **The fix is not deployed.** In Studio, Backend & Public > Service Plugins > eCommerce Validation > Start Now, Wix presents a legal notice before creating the integration: connecting agrees to Wix.com Terms of Use and acknowledges Wix is not responsible for liability resulting from use. Codex requested action-time approval. Owner replied **"Is there any vulnerabilities here?"**, which is a question, **not approval**. Do not accept the notice without the owner's explicit answer. Studio tab is preserved at this notice. No integration has been installed, no existing Velo replaced, and no publication performed for this change.
+
+Prepared files, all deployment drafts:
+
+- `docs/obd-checkout-guard.js`: Velo validation handler. Matches hardware to separate service plans, rejects missing hardware/plans, quantity differences, duplicates and quantities outside 1-10. Reads approved private plan registry for newly allocated slots. Returns an ERROR violation on validation/catalog failure rather than silently allowing an incomplete package.
+- `docs/obd-checkout-guard-config.js`: `validateInCart: true`. Server plugin must also block native Checkout, not only watch cart-page controls.
+- `docs/obd-renewal-selection.js`: pure unused-slot selection, excludes every previous member order, including canceled/ended orders.
+- `docs/obd-renewal-pool.js`: draft backend `obdRenewalPool.js`, scans approved private plan definitions, reads only the current member's orders without elevation, and creates additional fixed-price private slots only when needed. Repeated calls reuse eligible slots. Per-member lifetime limit 1 remains, preserving Wix's protection against reuse. Creation uses deterministic idempotency keys and no customer identifiers in plan metadata. Requires `@wix/pricing-plans`, `@wix/essentials`, and Node crypto support to be installed/compiled in Wix IDE before use.
+- `docs/obd-renewals.web.js`: SiteMember-only web method. Accepts quantity only, never arbitrary product/plan/pricing/member input. Returns plan IDs/variant IDs, not purchase history or personal data.
+- `docs/velo-obd-page-v2-draft.js`: page bridge integration draft using backend-selected eligible slots. Prompts unsigned visitors to log in and asks them to click the purchase button again to confirm quantity after login. Existing checkout already requires membership, but this moves login earlier. Needs matching HTML `obd-plans-v2` handshake, which is NOT changed in production. Reconcile native cart after login so used slots get replaced with unused slots.
+
+Local tests passed: `node docs/handoffs/obd-checkout-guard.check.cjs`, `node docs/handoffs/obd-renewal-selection.check.cjs`, and `node docs/handoffs/obd-renewal-pool.check.cjs`. They cover edited quantities/removals, duplicates, failure blocking, unrelated AIO preservation, first/repeat/third purchase selection, history pagination, refill and repeated-call reuse. These are mocked code checks. **Wix IDE compile, actual SDK shapes, actual service-plugin enforcement, authenticated checkout, concurrency across real backend instances, mobile and paid lifecycle still require verification.** Do not claim a security audit or complete fix based on these mocks.
+
+Security/availability review before launch:
+
+- Keep allocation member-only, server-owned pricing, maximum 10 requested trackers, bounded scans, and history failure blocking. Do not expose elevated plan creation or another member's order history through a public generic endpoint.
+- The plan registry lookup is an external dependency of this validator. On failure, draft returns ERROR for carts with plan lines, potentially blocking valid AIO or other plan purchases temporarily. Review/cache narrowly without allowing an incomplete OBD package through.
+- Test concurrent/repeated allocations and site plan limits. Deterministic idempotency reduces duplicates but is not a substitute for live concurrency verification and abuse/resource-limit testing.
+- Verify Wix supplies canonical catalog references, quantity and plan IDs to the validation handler for both Cart V2 and native checkout, and that errors block actual Place Order after login.
+- Guard must be deployed with dynamic slot registry before enabling V2 page allocation. Never launch only the allocator/page while the guard recognizes only the original ten IDs.
+
+Rejected alternative: a PRIVATE no-trial $9.99 monthly plan with CUSTOM startDate 365 days ahead still charged its first month now in native checkout ($60 + $9.99 + $10 delivery). It does NOT preserve the approved initial price. Test cart `c8313f6a-dbd6-4fec-8aa3-9ae5ffa4f966` was deleted. Unwired PRIVATE test plan remains `cad2b77d-0eab-4b0f-a9bd-8f1a959f2550`, variant `1a52c7f0-2d11-4f5a-99f0-094e678ba306`, slug `accugps-obd-scheduled-renewal-test`; do not add it to production allowlists. No payment/order was made.
+
+The owner asked Codex to investigate Claude's reader-price blocker. On the first read today, both writer and storefront reader returned **$60** with the same product `lastUpdated`: **2026-12-02T22:08:32.227Z**. No catalog mutation, visibility toggle, replacement product, or code deployment was needed in this session. The exact cause and timing of recovery are unproven. The earlier conclusion that the index was permanently stuck and only Wix Support could fix it was too strong; a short delayed read did not rule out eventual propagation.
+
+### Catalog and fresh cart check
+
+- Queried both `/stores/v1/products/query` and `/stores-reader/v1/products/query`, using `{query:{paging:{limit:100}},includeVariants:true}` and matching the exact OBD product ID in memory. Both agree on $60.
+- Created a fresh disposable Cart V2 cart with hardware quantity 6 and the first six renewal-only plan slots. Hardware resolved to $60/unit, $360 total. All six plans resolved to $9.99/month, quantity 1 each, 365-day trial, no additional fees.
+- Opened its native checkout and observed **Pay Now $360.00**, **After free trial $59.94**, and six distinct 365-day plan trial labels. Wix's generic Total/Subtotal shows $419.94, combining hardware and future recurring amounts; Pay Now is the actual initial amount shown before address/tax calculation.
+
+### Actual Buy Now check
+
+- Live page `https://www.accugps.com/accugpsobdproductpage` already renders the $60 offer, $9.99 renewal, removed selector, and connected/enabled CTAs. The prior not-published status is stale. This session did not publish anything or independently establish who completed publication.
+- Selected quantity 6 with the real page controls and clicked Buy Now. It navigated directly to a dedicated checkout showing six hardware units, $360 hardware, six separate monthly plans with 365-day trials, **Pay Now $360.00**, **After free trial $59.94**.
+- The regular cart was preserved. It contained three pre-existing AIO plans, $642 initial combined, which were not removed or changed.
+
+### Actual Add to Cart and Checkout continuation check
+
+- Returned to the OBD page, selected 6 and clicked Add to Cart. It navigated to the native cart with hardware quantity 6 at $360 and six distinct $9.99/month OBD plans with 365-day trials.
+- All three pre-existing AIO plans remained present. Clicked the real Cart Checkout link. Native checkout retained all six OBD plans and six hardware units at the correct price. Mixed-cart Pay Now was **$1,002.00**, exactly $642 existing AIO plus $360 OBD; the OBD deferred portion was **$59.94**.
+- No login, customer details, payment, order submission, or paid subscription activation was performed. This verification is for the anonymous desktop browser before login. Physical-phone verification, post-login repeat eligibility, paid lifecycle, and arbitrary native-cart edits are not established by these checks.
+
+### Cleanup and remaining work
+
+- Removed only the seven OBD test lines from the regular cart through its UI. Confirmed the original three AIO items and $642 total remained.
+- Deleted the two dedicated test carts through Cart V2: API probe `38f58423-5bef-431a-bfcb-cf7e277d896b` and actual Buy Now `19b728a2-b47c-4b16-8d3d-75e1aff33d4e`. Both deletions succeeded. Did not delete the regular mixed visitor cart.
+- Closed temporary test tabs. No production code/catalog changes or Wix publication in this session. Git already contains OBD source commits `9d8641e` and `493e77a`, contradicting the old no-commit notes below.
+- **Stop investigating the old $145 mismatch unless it recurs.** Preserve the $60 guard. Remaining engineering work is the documented native-cart ability to change/remove hardware independently of renewal slots and the once-per-member plan/trial eligibility for later purchases. Coordinate these with the separate AIO/cart architecture work. This session establishes price recovery and the ordinary six-device CTA paths, not a complete resolution of every cart invariant.
 
 ## Claude update, December 2, 2026: price blocker diagnosed, needs dashboard access
 
@@ -10,7 +74,20 @@ Test performed: PATCHed the OBD product's `ribbon` field (added a trailing space
 
 Conclusion: this product's reader-index entry stopped picking up API writes after the Nov 16 change (which likely went through a dashboard save at the time, a different write path than the API calls made since). The Dec 2 API-only updates (writer PATCH, bulk update) correctly changed the writer-side record but never reached the storefront reader or Cart V2 pricing.
 
-**Recommended fix, needs browser/dashboard access this CLI session doesn't have:** open the OBD product in Wix Business Manager (Catalog, Products, "AccuGPS OBD II Smart Tracker"), and manually re-save it there (re-enter the $60 price, Save). A dashboard save appears to use the write path the reader index actually responds to. After that save, re-run the writer/reader price check below to confirm before touching anything else.
+**Dashboard save attempted and failed, December 2, 2026:** Opened the OBD product in Wix Business Manager, confirmed price field shows $60, clicked Save. Toast confirmed "AccuGPS OBD II Smart Tracker was saved." Re-queried `stores-reader/v1/products/query` 10 seconds later: reader still returns $145, `lastUpdated` still `2026-11-16T18:41:23.416Z` unchanged. The dashboard save went through the same stuck write path and had no effect on the reader index.
+
+**Visibility toggle attempted and failed, December 2, 2026:** Unchecked "Show in online store", saved (toast confirmed save), re-opened product, re-checked "Show in online store", saved again (toast confirmed save). Re-queried `stores-reader/v1/products/query`: reader still returns $145, `lastUpdated` still `2026-11-16T18:41:23.416Z` unchanged. The toggle approach also had no effect on the reader index.
+
+**All three approaches exhausted. Only option remaining is a Wix Support ticket.**
+
+Contact Wix Support with evidence:
+- Product ID: `d473bb1f-ab95-0657-082f-f0226f7b3fe5`
+- Site ID: `f8e6175e-0b92-425d-b6dd-0d94d0c1fa09`
+- Writer endpoint (`stores/v1/products/query`) shows price $60, lastUpdated `2026-12-02T...`
+- Reader endpoint (`stores-reader/v1/products/query`) stuck at price $145, lastUpdated `2026-11-16T18:41:23.416Z`
+- Tried: multiple API PATCH/bulk-update writes, dashboard manual save (toast confirmed), visibility toggle off+save+on+save — reader unchanged after all three
+- Cart created with real catalog reference also resolves $145 (confirmed earlier)
+- Do not remove the $60 price guard from the Velo bridge while this is unresolved
 
 Verification snippet (ExecuteWixAPI, siteId `f8e6175e-0b92-425d-b6dd-0d94d0c1fa09`): query `stores/v1/products/query` and `stores-reader/v1/products/query` with `{query:{paging:{limit:100}}}` (note: Catalog V1's filter param takes a stringified-JSON filter, not an object — a plain object filter 400s with "Unexpected value for StringValue"; easiest is no filter plus `.find(p => p.id === productId)` client-side), find product `d473bb1f-ab95-0657-082f-f0226f7b3fe5` in both result sets, and compare `priceData.price` and `lastUpdated`. Do not consider this resolved until both sides show $60 and a fresh cart (`POST ecom/v2/carts`, real catalog reference, delete after) also resolves $60.
 

@@ -1,7 +1,6 @@
-/** OBD checkout, $60 hardware today and 365 included service days, then $9.99/month/device.
- * Draft saved/synced to Wix page OBD PDP.ldaho.js, component #html1, not yet published.
- * Read docs/handoffs/obd-subscription-cart.md for the catalog price blocker and remaining gaps.
- * Existing AIO and legacy paid subscriptions are not modified.
+/** OBD immediate billing: $60 hardware plus $9.99 first month per device.
+ * Staged December 3, 2026. Deploy with HTML bridge obd-immediate-v1.
+ * Existing paid subscriptions retain their original terms.
  */
 import { currentCartV2, cartV2 } from '@wix/ecom';
 import wixEcomFrontend from 'wix-ecom-frontend';
@@ -10,73 +9,78 @@ import wixWindow from 'wix-window';
 const STORES_APP_ID = '215238eb-22a5-4c36-9e7b-e7c08025e04e';
 const PLANS_APP_ID = '1522827f-c56c-a5c9-2ac9-00f9e6ae12d3';
 const OBD_PRODUCT_ID = 'd473bb1f-ab95-0657-082f-f0226f7b3fe5';
-const OBD_HARDWARE_REFERENCE = {appId: STORES_APP_ID, catalogItemId: OBD_PRODUCT_ID};
 const OBD_UNIT_PLANS = [
   [
-    "d82fd44a-ca9c-47f8-8b73-6f2bddf01d0a",
-    "c3ed7ab3-c91b-4d66-974d-a03cb15d88ee"
+    "08153d08-d0e6-4c15-9f5a-29b5bc4977b4",
+    "ca917d30-7953-4d24-8f99-000000000001"
   ],
   [
-    "84b9519f-f342-4637-a890-476e5370b8f2",
-    "170505c4-fe14-4a0c-b79f-ce2f80d63302"
+    "4bdbd439-8e32-4c70-9530-d667bef11be0",
+    "ca917d30-7953-4d24-8f99-000000000002"
   ],
   [
-    "bb029617-bc42-4539-8484-1c85adb1afe0",
-    "f83c6f1b-a154-4680-b4c0-48b51e8950e1"
+    "8a2d76e9-e427-49f3-9697-6273241e86fd",
+    "ca917d30-7953-4d24-8f99-000000000003"
   ],
   [
-    "e8c0f768-2aa7-445b-b2b3-1bbf92bef77f",
-    "27cd00b4-fc9c-4d0b-9176-074d3dcd8777"
+    "7ee70e76-a337-47e5-a5ae-3360b0aaaa7e",
+    "ca917d30-7953-4d24-8f99-000000000004"
   ],
   [
-    "4c01f41e-ae12-478a-804a-8e577834146c",
-    "9ab21902-4552-43e7-b3b9-5da4f051ade3"
+    "179b4a79-4ae9-411e-be28-e19a0d7b8f9a",
+    "ca917d30-7953-4d24-8f99-000000000005"
   ],
   [
-    "551ab95a-229e-467c-a29c-a07162647a42",
-    "3bf199c5-8425-440a-85fc-0c2f16275530"
+    "a18a22c0-d783-4aff-a8f2-26541cb1bbaf",
+    "ca917d30-7953-4d24-8f99-000000000006"
   ],
   [
-    "d6b989d6-c4a3-435c-b2a9-f7514d5e2220",
-    "aee07955-adaa-484d-ad3d-9a7a0242da13"
+    "c6e2b1e8-5de9-46f9-8eeb-1a0fd20aaebf",
+    "ca917d30-7953-4d24-8f99-000000000007"
   ],
   [
-    "ca8eb7cf-1988-4919-942d-8ab6d48080ef",
-    "798e2cdb-b37b-4592-b356-bc645904238f"
+    "1e5882fb-7529-4c46-9d42-7be29a1e597e",
+    "ca917d30-7953-4d24-8f99-000000000008"
   ],
   [
-    "30735141-31c7-467e-9a9b-eb66c1bb9fa3",
-    "97d3c4a0-a2b0-4821-b4b5-156d8e5070e0"
+    "fa9fd4cd-eab4-444a-b32c-327ca1143dd8",
+    "ca917d30-7953-4d24-8f99-000000000009"
   ],
   [
-    "bc35209f-f822-4939-9dbe-055671c5f487",
-    "d83f8e20-2d90-46bb-b7bb-3d81979f718c"
+    "2fa66480-c719-4be0-b3c2-dae0ddfb9fac",
+    "ca917d30-7953-4d24-8f99-000000000010"
   ]
 ];
+const LEGACY_OBD_PLAN_IDS = ["d82fd44a-ca9c-47f8-8b73-6f2bddf01d0a", "84b9519f-f342-4637-a890-476e5370b8f2", "bb029617-bc42-4539-8484-1c85adb1afe0", "e8c0f768-2aa7-445b-b2b3-1bbf92bef77f", "4c01f41e-ae12-478a-804a-8e577834146c", "551ab95a-229e-467c-a29c-a07162647a42", "d6b989d6-c4a3-435c-b2a9-f7514d5e2220", "ca8eb7cf-1988-4919-942d-8ab6d48080ef", "30735141-31c7-467e-9a9b-eb66c1bb9fa3", "bc35209f-f822-4939-9dbe-055671c5f487"];
 const OBD_PLAN_REFERENCES = OBD_UNIT_PLANS.map(([planId, variantId]) => ({
   appId: PLANS_APP_ID, catalogItemId: planId,
   options: {type: 'PLAN', planOptions: {membersOnly: false, pricingVariantId: variantId}}
 }));
-const PURCHASE_BRIDGE_VERSION = 'obd-plans-v1';
+const PURCHASE_BRIDGE_VERSION = 'obd-immediate-v1';
 let purchasing = false;
 function feedback(ok, message, added = false) {
   $w('#html1').postMessage({action: 'cartResult', ok, message, added});
 }
 function reference(item) {return item.source?.catalogReference;}
 function isHardware(item) {const r=reference(item);return r?.appId===STORES_APP_ID && r.catalogItemId===OBD_PRODUCT_ID;}
-function validatePackage(cart, quantity) {
+function validateSelected(cart, quantity, exact = true) {
   const items=cart?.lineItems || [];
-  const hardware=items.filter(isHardware);
   const ids=new Set(OBD_PLAN_REFERENCES.slice(0,quantity).map(r=>r.catalogItemId));
+  const allIds=new Set(OBD_PLAN_REFERENCES.map(r=>r.catalogItemId));
   const plans=items.filter(item=>reference(item)?.appId===PLANS_APP_ID && ids.has(reference(item).catalogItemId));
-  if(hardware.length!==1 || hardware[0].quantityInfo?.confirmedQuantity!==quantity ||
-      Number(hardware[0].pricing?.unitPrice?.amount)!==60 || plans.length!==quantity) throw Error('OBD package mismatch');
+  if(plans.length!==quantity || new Set(plans.map(p=>reference(p).catalogItemId)).size!==quantity) throw Error('Missing device plans');
+  if(exact && items.some(item=>isHardware(item) || (reference(item)?.appId===PLANS_APP_ID &&
+      (LEGACY_OBD_PLAN_IDS.includes(reference(item).catalogItemId) ||
+      (allIds.has(reference(item).catalogItemId) && !ids.has(reference(item).catalogItemId)))))) throw Error('Legacy or surplus OBD items');
   for(const plan of plans){
     const settings=plan.attributes?.subscriptionInfo?.subscriptionSettings;
+    const fees=plan.additionalFees || [];
+    const expected=OBD_PLAN_REFERENCES.find(r=>r.catalogItemId===reference(plan).catalogItemId);
     if(plan.quantityInfo?.confirmedQuantity!==1 || Number(plan.pricing?.unitPrice?.amount)!==9.99 ||
-        settings?.frequency!=='MONTH' || settings?.interval!==1 ||
-        settings?.freeTrialPeriod?.frequency!=='DAY' || settings?.freeTrialPeriod?.interval!==365 ||
-        (plan.additionalFees || []).length) throw Error('Included year unavailable');
+        reference(plan).options?.planOptions?.pricingVariantId!==expected.options.planOptions.pricingVariantId ||
+        settings?.frequency!=='MONTH' || settings?.interval!==1 || settings?.autoRenewal!==true ||
+        (settings?.freeTrialPeriod?.interval || 0)!==0 || fees.length!==1 ||
+        Number(fees[0].price)!==60 || fees[0].subscriptionCycles!==1) throw Error('OBD billing terms unavailable');
   }
 }
 async function purchaseObd(quantity, buyNow=false) {
@@ -91,12 +95,11 @@ async function purchaseObd(quantity, buyNow=false) {
     const selected=OBD_PLAN_REFERENCES.slice(0,quantity);
     if(buyNow){
       const cart=await cartV2.createCart({catalogItems:[
-        {catalogReference:OBD_HARDWARE_REFERENCE,quantity},
         ...selected.map(catalogReference=>({catalogReference,quantity:1}))
       ]});
-      validatePackage(cart,quantity);
+      validateSelected(cart,quantity);
       const checkout=await cartV2.getCheckoutUrl(cart._id);
-      feedback(true,'Opening checkout with hardware today and your included first year.');
+      feedback(true,'Opening checkout with hardware and your first month of service.');
       wixLocationFrontend.to(checkout.checkoutUrl);return;
     }
     let existing;
@@ -107,31 +110,27 @@ async function purchaseObd(quantity, buyNow=false) {
     if(items.some(i=>reference(i)?.appId===PLANS_APP_ID && oldRenewalIds.includes(reference(i).catalogItemId))) {
       feedback(false,'Your cart has a previous OBD renewal option. Remove it before adding this hardware and service package.');return;
     }
-    const hardware=items.filter(isHardware);
-    if(hardware.length>1)throw Error('Multiple hardware configurations');
     const present=new Set(items.filter(i=>reference(i)?.appId===PLANS_APP_ID).map(i=>reference(i).catalogItemId));
     const missing=selected.filter(r=>!present.has(r.catalogItemId));
-    const additions=[
-      ...(!hardware.length?[{catalogReference:OBD_HARDWARE_REFERENCE,quantity}]:[]),
-      ...missing.map(catalogReference=>({catalogReference,quantity:1}))
-    ];
-    if(additions.length)await currentCartV2.addLineItemsToCurrentCart({catalogItems:additions});
+    if(missing.length)await currentCartV2.addLineItemsToCurrentCart({catalogItems:missing.map(catalogReference=>({catalogReference,quantity:1}))});
     added=true;
-    if(hardware.length && hardware[0].quantityInfo?.confirmedQuantity!==quantity)
-      await currentCartV2.updateLineItemsInCurrentCart({lineItems:[{lineItemId:hardware[0]._id,quantity:{newQuantity:quantity}}]});
+    // Confirm replacement plans before removing unpaid legacy cart lines.
+    validateSelected((await currentCartV2.getCurrentCart()).cart,quantity,false);
     const selectedIds=new Set(selected.map(r=>r.catalogItemId));
     const allIds=new Set(OBD_PLAN_REFERENCES.map(r=>r.catalogItemId));
-    const obsolete=items.filter(i=>reference(i)?.appId===PLANS_APP_ID && allIds.has(reference(i).catalogItemId) && !selectedIds.has(reference(i).catalogItemId)).map(i=>i._id);
+    const obsolete=items.filter(i=>isHardware(i) || (reference(i)?.appId===PLANS_APP_ID &&
+      (LEGACY_OBD_PLAN_IDS.includes(reference(i).catalogItemId) ||
+      (allIds.has(reference(i).catalogItemId) && !selectedIds.has(reference(i).catalogItemId))))).map(i=>i._id);
     if(obsolete.length)await currentCartV2.removeLineItemsFromCurrentCart(obsolete);
-    validatePackage((await currentCartV2.getCurrentCart()).cart,quantity);
-    const increase=Math.max(0,quantity-(hardware[0]?.quantityInfo?.confirmedQuantity || 0));
+    validateSelected((await currentCartV2.getCurrentCart()).cart,quantity);
+    const increase=missing.length;
     if(increase){try{wixWindow.trackEvent('AddToCart',{id:OBD_PRODUCT_ID,name:'AccuGPS OBD II Smart Tracker',price:60,currency:'USD',quantity:increase});}catch(error){console.warn('OBD analytics unavailable');}}
-    feedback(true,quantity+' trackers in your cart with hardware and separate renewal plans. First 365 service days included.',true);
+    feedback(true,quantity+' trackers in your cart, each with $60 hardware and $9.99 monthly service starting today.',true);
     await wixEcomFrontend.refreshCart();
     await wixEcomFrontend.navigateToCartPage();
   }catch(error){
     console.error('OBD package checkout failed');
-    feedback(false,'We could not confirm the complete OBD package and included year. Please try again or contact AccuGPS before checkout.',added);
+    feedback(false,'We could not confirm the complete OBD package. Please review your cart or contact AccuGPS before checkout.',added);
   }finally{purchasing=false;}
 }
 $w.onReady(function(){
