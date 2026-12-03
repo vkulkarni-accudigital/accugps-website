@@ -1,5 +1,7 @@
 # OBD quantity and subscription checkout handoff
 
+**LIVE UPDATE, December 3, Codex:** `obd-immediate-v1` is published and actual live Buy Now quantities 1/6/10 show $69.99/$419.94/$699.90 initial. Add to Cart 6, native cart removal/checkout, and responsive Add to Cart 1/10 passed. All original AIO cart items preserved; OBD test lines removed. Read the top of `docs/handoffs/checkout-cost-sheet-direction.md` for the complete evidence and remaining owner paid-lifecycle/fulfillment checks. All standby, documentation-only and not-published notes below are historical.
+
 ## CURRENT DIRECTION: no included year, read this first
 
 December 3, owner supplied the Product Checkout Cost Sheet and confirmed the shift: **OBD $60 hardware + $9.99 first month at checkout ($69.99/device), then $9.99/month/device. No free first year.** AIO stays as-is; owner clarified $187 hardware is the code-based promotional price. Read **`docs/handoffs/checkout-cost-sheet-direction.md`** for Claude's next steps and acceptance checks. It supersedes the trial allocator, separate hardware/service guard, and all included-year requirements below. New direction is documentation only so far, not implemented. Do not publish the unfinished OBDPackageValidation scaffold.

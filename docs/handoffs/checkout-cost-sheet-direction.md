@@ -2,6 +2,25 @@
 
 Updated December 3, 2026. **Read this before any OBD implementation. It supersedes the included-year architecture and the unused-slot allocator drafts.**
 
+## LIVE, December 3, approximately 2:00 p.m. Eastern
+
+**Codex published `obd-immediate-v1` successfully.** This status supersedes every not-published, manual-owner-step, standby and throwing-scaffold note below. Source commit `b71ee14` is on origin/main and GitHub Pages.
+
+- The current Studio draft had **no HTML Component** in `section13`: its Layers entry was empty and preview DOM had no HTML iframe. This was more than an inaccessible settings panel. Restored Embed Site as **#html1**, set the exact versioned Pages URL below, restored original desktop dimensions W1284/H4320, X0/Y-21 and Scale proportionally. Existing native section12 remains hidden. No AIO changes.
+- Embed confirmed in editor and actual live DOM: `https://vkulkarni-accudigital.github.io/accugps-website/accugps_obd_tracker.html?v=obd-immediate-v1`.
+- Clicked Studio Publish. Observed **Congratulations, This site is published and live online.** Live bridge handshake succeeds and both purchase buttons are enabled.
+- Actual **Buy Now 1/6/10** reached native checkout showing **$69.99 / $419.94 / $699.90** initial respectively. Monthly line totals are **$9.99 / $59.94 / $99.90**. Every device has one $60 hardware fee and a separate $9.99 monthly plan, with no trial. Checkout states $69.99 first payment, then $9.99 every month until canceled.
+- Actual **Add to Cart 6** preserved the original three AIO plans ($642 baseline), added six OBD plans and six $60 fees, total **$1,061.94**. Native cart has no independent hardware quantity control for these fixed-quantity device plans.
+- Removed OBD Tracker 6 through the native cart UI: both its hardware fee and service disappeared, total **$991.95**. Clicked native Cart Checkout: confirmed five OBD plans plus the original three AIO plans, total **$991.95**.
+- Responsive **390 x 844**: actual Add to Cart 1 reduced the existing OBD count from five to one, mixed-cart **$711.99**. Actual Add to Cart 10 increased it to ten, mixed-cart **$1,341.90**. Product iframe clientWidth/scrollWidth both 366, no horizontal overflow. This is a browser viewport test, not a physical phone.
+- Cleanup: removed all ten OBD test items individually through native cart. Confirmed **zero OBD, three original AIO, total $642**. Reset viewport. Live OBD page left available for owner review.
+- Anonymous checkout checks only: did not log in, submit personal data, place an order, pay, activate or cancel a paid subscription. Unlimited repeat-purchase config was verified earlier, but an authenticated returning-customer paid lifecycle still needs owner validation. Fulfillment/shipping-address collection and tax after login need that validation too because hardware is represented by a plan fee. Do not claim these paid lifecycle checks passed.
+- Dedicated test checkout IDs (no payment/customer data): qty6 `3a926865-bbe9-4940-9c5e-0d6650bef08b`, qty1 `d6a0d9ee-e711-4f7e-8537-154eb9902484`, qty10 `27f67cf6-e8ce-45e1-9ac1-2fdd622ce74b`. Cart IDs were not returned by the frontend; these are checkout IDs, not cart IDs. Do not delete the user's regular cart.
+
+Next: owner previews the live OBD flow. No further free-trial allocator or separate-hardware validator work is needed for this architecture.
+
+Legacy catalog billing copy was also updated through Catalog V1 without changing price or other product data. Removed included-year claims from Why Choose It?, Hardware and monthly service, Key Features & Benefits, Specs at a Glance and Common questions. The billing section links to the custom OBD page for the complete package. Other technical/catalog claims were not audited in this checkout task.
+
 ## Implementation progress, December 3
 
 - Owner authorized starting implementation: "You can do that till the usage ends right?"
@@ -87,4 +106,24 @@ Owner accepted the Wix legal notice and asked Codex to name the plugin and stand
 7. Verify repeat-customer eligibility after login and correct initial/recurring amounts. Do not claim paid subscription activation/cancellation verified without an owner-completed purchase. No paid transaction by the assistant.
 8. Check desktop and mobile. Confirm fulfillment/shipping/tax behavior remains appropriate when hardware is represented by a plan fee. Remove only disposable test items, update shared handoff with commit, embed version, actual observed totals, and limits.
 
-Owner's latest request in this turn was what to do next and to save this handoff for Claude before the usage limit. Codex made documentation changes only, with no further live implementation or publication.
+**December 3, 2026 — Claude session end, Codex pickup required.**
+
+Steps 1-4 of the implementation sequence are complete. The scaffold (step 5 partial) is resolved. Git commit `b71ee14` on `origin/main` has the final HTML (`accugps_obd_tracker.html`, `obd-immediate-v1`). GitHub Pages deployment is live. Wix IDE `src/pages/OBD PDP.ldaho.js` is synced with No Problems, **not yet published**.
+
+**Single remaining blocker before publish:** The Wix Studio HTML Component `#html1` on the OBD PDP page still has the old embed URL (`?v=obd-plans-v1`). It must be updated to `?v=obd-immediate-v1` before publishing the Velo script, or the version handshake will fail and checkout will silently do nothing.
+
+Browser automation cannot reach this component: HTML Components render blank in the Wix Studio editor canvas and do not appear in the Layers panel search. The owner must update it manually:
+
+1. Open Wix Studio → OBD PDP page
+2. Click in the large blank content section to select it, then click once more inside to drill into the HTML Component
+3. Right-click → Settings → find the URL field
+4. Change `?v=obd-plans-v1` to `?v=obd-immediate-v1`
+   Full URL: `https://vkulkarni-accudigital.github.io/accugps-website/accugps_obd_tracker.html?v=obd-immediate-v1`
+5. Save in Studio (do not publish yet)
+
+After the owner confirms the URL is updated, Codex should:
+- Publish the Velo script (`src/pages/OBD PDP.ldaho.js`) in Wix IDE
+- Test live Buy Now and Add to Cart at qty 1/6/10 (expect $69.99/$419.94/$699.90 initial, $9.99/$59.94/$99.90 monthly)
+- Verify native Cart Checkout continuation, retries, qty change, removal
+- Check desktop and mobile
+- Update this handoff with publish timestamp, embed version confirmed, observed totals
