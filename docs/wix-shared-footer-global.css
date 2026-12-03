@@ -1,0 +1,16 @@
+/* Shared footer sizing, isolated from custom page embeds. */
+footer:has(iframe[src*="accugps_footer.html"]),
+footer:has(iframe[src*="accugps_footer.html"]) > .wixui-footer {
+  height:377px !important;
+  min-height:0 !important;
+  padding:0 !important;
+  background:#CFDDDF !important;
+}
+@media (max-width:900px) {
+  footer:has(iframe[src*="accugps_footer.html"]),
+  footer:has(iframe[src*="accugps_footer.html"]) > .wixui-footer { height:490px !important; }
+}
+@media (max-width:768px) {
+  footer:has(iframe[src*="accugps_footer.html"]),
+  footer:has(iframe[src*="accugps_footer.html"]) > .wixui-footer { height:812px !important; }
+}
