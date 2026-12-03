@@ -537,6 +537,26 @@
       .gps-price-block { flex-direction: column; gap: 12px; }
     }
   </style>
+<style id="accugps-shared-footer-styles">
+/* Homepage footer, scoped so every self-contained page renders it consistently. */
+footer.accugps-site-footer{display:block;width:100%;max-width:none;margin:0;padding:60px 0 25px;background:#CFDDDF;color:#122023;font-family:'Figtree',sans-serif;font-size:14px;font-weight:400;line-height:1.5;letter-spacing:normal;text-align:left;border:0;border-radius:0}
+.accugps-site-footer *{box-sizing:border-box}
+.accugps-site-footer .agf-wrap{width:100%;max-width:1536px;margin:0 auto;padding:0 clamp(24px,5vw,80px)}
+.accugps-site-footer .agf-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.2fr;gap:45px;margin:0;padding:0}
+.accugps-site-footer a{color:inherit;text-decoration:none;font-family:inherit;font-weight:400}
+.accugps-site-footer .agf-brand{display:flex;align-items:center;gap:8px;width:fit-content;padding:0;margin:0;border:0;font-size:28px;font-weight:800;line-height:1.5;letter-spacing:-1.5px}
+.accugps-site-footer .agf-brand img{display:block;width:32px;height:36px;max-width:none;margin:0;object-fit:contain}
+.accugps-site-footer .agf-brand span span{font-weight:500}
+.accugps-site-footer .agf-brand-block p{font-size:13px;font-weight:400;line-height:1.5;color:#52605d;max-width:240px;margin:22px 0;padding:0}
+.accugps-site-footer .agf-login{display:inline-flex;align-items:center;gap:30px;padding:12px 0;margin:0;border:0;border-bottom:1px solid #62716d;font-size:14px;font-weight:700;line-height:1.5;background:transparent;color:#122023}
+.accugps-site-footer .agf-col strong{font-size:11px;font-weight:700;line-height:1.5;text-transform:uppercase;letter-spacing:.1em;display:block;margin:0 0 22px;padding:0;color:#2E443C}
+.accugps-site-footer .agf-col a,.accugps-site-footer .agf-col address{display:block;font-family:inherit;font-style:normal;font-size:12px;font-weight:400;line-height:1.7;letter-spacing:normal;color:#52605d;margin:0 0 12px;padding:0;border:0;overflow-wrap:anywhere}
+.accugps-site-footer a:hover{text-decoration:underline;text-underline-offset:3px}
+.accugps-site-footer a:focus-visible{outline:3px solid #a34c00;outline-offset:5px;border-radius:2px}
+.accugps-site-footer .agf-bottom{border-top:1px solid #12202325;display:flex;justify-content:space-between;gap:20px;font-size:10px;font-weight:400;line-height:1.5;letter-spacing:normal;color:#52605d;margin:50px 0 0;padding:25px 0 0}
+@media(max-width:900px){.accugps-site-footer .agf-grid{gap:30px;grid-template-columns:1.4fr 1fr 1fr}.accugps-site-footer .agf-col:last-child{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px 30px;align-items:baseline}.accugps-site-footer .agf-col:last-child strong{width:100%;margin-bottom:0}}
+@media(max-width:768px){.accugps-site-footer .agf-grid{grid-template-columns:1fr 1fr;gap:30px}.accugps-site-footer .agf-brand-block{grid-column:1/-1}.accugps-site-footer .agf-brand-block p{max-width:310px}.accugps-site-footer .agf-col:last-child{display:block}.accugps-site-footer .agf-col:last-child strong{margin-bottom:20px}.accugps-site-footer .agf-bottom{flex-direction:column;margin-top:30px}}
+</style>
 </head>
 
 <body>
@@ -1018,5 +1038,7 @@
     });
   </script>
 
+
+<footer class="accugps-site-footer" aria-label="AccuGPS site footer"><div class="agf-wrap"><div class="agf-grid"><div class="agf-brand-block"><a class="agf-brand" href="https://www.accugps.com/" target="_top"><img src="images/AccuGPSLogo.svg" alt=""><span>Accu<span>GPS</span></span></a><p>Precision and control,<br>wherever you go.</p><a class="agf-login" href="https://i.accugps.com/map-view" target="_top">Customer login <span aria-hidden="true">↗</span></a></div><div class="agf-col"><strong>Explore</strong><a href="https://www.accugps.com/category/gps-trackers" target="_top">GPS trackers</a><a href="https://www.accugps.com/category/dash-cameras" target="_top">Fleet cameras</a><a href="https://www.accugps.com/category/mdvr" target="_top">Multi-camera systems</a><a href="https://www.accugps.com/integratedsolutionspage" target="_top">Platform &amp; software</a><a href="https://www.accugps.com/get-the-app" target="_top">Get the app</a></div><div class="agf-col"><strong>AccuGPS</strong><a href="https://www.accugps.com/about-us" target="_top">Our story</a><a href="https://www.accugps.com/industries" target="_top">Industries</a><a href="https://www.accugps.com/accugps-blog" target="_top">Blog</a><a href="https://www.accugps.com/customer-care" target="_top">Contact &amp; support</a></div><div class="agf-col"><strong>Get in touch</strong><a href="tel:+18885199128">(888) 519-9128</a><a href="mailto:info@accugps.com">info@accugps.com</a><address>5727 E. Seneca Turnpike<br>Jamesville, NY 13078</address></div></div><div class="agf-bottom"><span>© 2026 AccuGPS LLC. All rights reserved.</span><a href="https://www.accugps.com/privacy-policy" target="_top">Privacy policy ↗</a><span>Central New York / Nationwide</span></div></div></footer>
 </body>
 </html>
