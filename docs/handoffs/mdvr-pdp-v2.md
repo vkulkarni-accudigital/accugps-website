@@ -2,7 +2,17 @@
 
 ## December 3, 2026: Codex launch preparation, handed to Claude
 
-**Current status: NOT LIVE ON WIX. Owner asked Claude to pick up before publication. No MDVR Publish was clicked.**
+**Current status: PUBLISHED. Live at https://www.accugps.com/mdvr-camera-system. Owner published December 3, 2026.**
+
+### Post-publish summary
+
+- Embed URL updated to `?v=mdvr-v2` before publish (scrollbar CSS fix applied in commit `abd8376`).
+- Scrollbar-hiding CSS added to both `html` and `body` rules: `scrollbar-width:none; -ms-overflow-style:none` + `::-webkit-scrollbar{display:none}`.
+- Live URL returns 200 with page title "MDVR Camera System | AccuGPS". Body content loads inside Wix iframe from GitHub Pages (not visible to plain fetchers, expected behavior).
+- Native Wix footer hidden on this page (owner confirmed before publish).
+- No Velo page code file; no cart integration. Quote-based system: camera heads link to existing product pages, full setup quoted via Contact Us.
+- Responsive embed bridge (`docs/wix-mdvr-embed-bridge.html`) was NOT installed — the 10800px fixed section height is the live fallback. Mobile/tablet sizing not verified post-publish.
+- **Remaining open items:** Camera Systems page nav link to /mdvr-camera-system (do not remove existing /category/mdvr link). Mobile/tablet height behavior not tested on physical device.
 
 ### What is deployed in the repository
 

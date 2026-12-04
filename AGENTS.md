@@ -41,6 +41,8 @@ docs/obd-product-page-editor-spec.md  original Tier 1 native-rebuild spec for OB
 docs/velo-obd-page-script.js   working Velo cart bridge for accugps_obd_tracker.html, the actual shipped pattern
 docs/velo-aio-page-script.js   same Velo cart bridge, for accugps_aio_camera.html
 accugps_aio_camera.html        All-In-One Camera product page, same template/pattern as the OBD page
+video-src/                   source for site videos (HTML/GSAP scene + render.py -> videos/*.mp4)
+  platform-overview/         homepage hero loop: illustrated from real platform screens + real dashcam frames
 concepts/                    unconfirmed exploratory builds, not live, not wired to Wix nav
   accugps_homepage_v2_concept.html   from-scratch homepage concept, real screenshots/video driven
   accugps_obd_pdp_concept.html       MA Track-style product page for the OBD II Tracker, real product content/images
@@ -106,6 +108,8 @@ concepts/                    unconfirmed exploratory builds, not live, not wired
 ## Key decisions
 
 Full reasoning in `docs/decisions.md`.
+
+- 2026-11-27: Homepage Field Guide concept's `#platform` section rebuilt as a single narrated walkthrough (ElevenLabs AI voice over real screenshots/video, user-gesture-started, no autoplay-with-sound) replacing a short-lived illustrated-SVG tabs version; full history in `docs/handoffs/homepage-fieldguide.md`
 
 - 2026-11-11: Ship the OBD II product page as a custom HTML Component with a Velo postMessage cart bridge (not a native Product Page rebuild); this is now the template for every other product page
 - 2026-11-10: Hold off on Wix Headless and Studio Two (existing-site catalog migration not shipped; Studio Two drops Velo); revisit when the catalog migration ships
