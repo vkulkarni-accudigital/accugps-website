@@ -1,5 +1,11 @@
 # MDVR product page, design review
 
+## December 3: MDVR scrolling menu corrected by Codex
+
+Owner clarified the issue: the top Wix menu disappeared when scrolling, unlike AIO and OBD. Changed native Header **#section3** > Header settings > Scroll effect from **Mixed** to **Freeze**, top offset 0, overlap None. Published through Studio and received the live confirmation.
+
+Verified on the live MDVR page after reload and scrolling approximately 6461px: header computed position `sticky`, top `0`, height `101px`. Screenshot confirms the menu, Call Us, Login and cart remain visible above the technical specifications. Studio mobile breakpoint 390px also shows Freeze. Physical-phone scrolling was not tested. No HTML, pricing, checkout or custom-code changes were made for this correction. Earlier embed sizing/navigation limitations remain separate open items.
+
 ## December 3, 2026: Codex launch preparation, handed to Claude
 
 **Current status: PUBLISHED. Live at https://www.accugps.com/mdvr-camera-system. Owner published December 3, 2026.**
