@@ -1,0 +1,35 @@
+[
+  {
+    "file": "accugps-lte-02-top.png",
+    "source": "videos/AccuGPS-4G-LTE-Product-Images.zip!/accugps-lte-02-top.png",
+    "sha256": "42ee35c3217a5f46ea6f80ab7f1181bc0825e6c925c76c60e56ec6d5fb17c77a"
+  },
+  {
+    "file": "accugps-lte-03-detail.png",
+    "source": "videos/AccuGPS-4G-LTE-Product-Images.zip!/accugps-lte-03-detail.png",
+    "sha256": "a1d47b67d4eee06f6aa13c35962f74b1203e5f33a4dc79763c75502a03b55edb"
+  },
+  {
+    "file": "accugps-lte-04-placement.png",
+    "source": "videos/AccuGPS-4G-LTE-Product-Images.zip!/accugps-lte-04-placement.png",
+    "sha256": "b45ba5787d45ea74ec9677502fb7c7d16891786e21ccb952a4f2cc95bef0ee41"
+  },
+  {
+    "file": "accugps-lte-02-top-clean.png",
+    "source": "image_gen edit of accugps-lte-02-top.png",
+    "edit": "Remove standalone upper-left logo; preserve physical device sticker and composition.",
+    "sha256": "3cf8a0ef9a2962a2ce68b0c8916ad180badd270912525625fc0c9282a0bdc36a"
+  },
+  {
+    "file": "accugps-lte-03-detail-clean.png",
+    "source": "image_gen edit of accugps-lte-03-detail.png",
+    "edit": "Remove standalone upper-left logo; preserve physical device sticker and composition.",
+    "sha256": "d517d208f24a12308fd5b611e634dfc16e5576961dbd06f1276074fbe4e48a18"
+  },
+  {
+    "file": "accugps-lte-04-placement-clean.png",
+    "source": "image_gen edit of accugps-lte-04-placement.png",
+    "edit": "Remove standalone upper-left logo; preserve physical device sticker and composition.",
+    "sha256": "7cc392c681ef4db7b84b730ac93e1eaccc70f3c4d9d9ecdf0b46b45014466c60"
+  }
+]

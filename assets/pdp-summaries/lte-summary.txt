@@ -1,0 +1,20 @@
+4G LTE GPS Tracker
+SKU GPS-02-001
+Product summary, December 3, 2026. Not a manufacturer datasheet.
+
+Power: Battery-powered, confirmed by AccuGPS.
+Connectivity: 4G LTE. Positioning: GPS location tracking.
+Applications: Vehicles and assets, with secure suitable placement.
+Platform: AccuGPS tracking portal.
+Hardware: $60 per device, one-time at first payment.
+Service: $9.99/month per device, starting at purchase, renews until canceled.
+Initial payment: $69.99 per device before applicable tax.
+Each tracker has a separate subscription. There is no included year or free trial.
+
+Follow the supplied device instructions for battery care, mounting and activation.
+Runtime depends on reporting frequency, use and conditions. Exact battery capacity,
+runtime, charging method, LTE bands, dimensions and ingress rating are not yet
+verified for this SKU. Contact AccuGPS for requirements specific to your deployment.
+
+https://www.accugps.com/accugps-4g-lte-tracker
+info@accugps.com | (888) 519-9128

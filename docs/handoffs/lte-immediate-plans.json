@@ -1,0 +1,418 @@
+{
+  "version": "lte-immediate-v1",
+  "hardware": 60,
+  "monthly": 9.99,
+  "freeTrialDays": 0,
+  "plans": [
+    {
+      "existing": false,
+      "id": "385846f5-6b73-4b8f-b714-a163a10a4ef8",
+      "slug": "accugps-lte-immediate-unit-1",
+      "name": "AccuGPS LTE Tracker 1",
+      "visibility": "PRIVATE",
+      "purchaseLimits": [],
+      "pricingVariant": {
+        "id": "12c16520-761e-4fe6-9b13-000000000001",
+        "name": "Monthly",
+        "freeTrialDays": 0,
+        "fees": [
+          {
+            "id": "de583ea6-38b0-4b30-b3ef-000000000001",
+            "priceType": "FIXED_AMOUNT",
+            "fixedAmountOptions": {
+              "amount": "60"
+            },
+            "name": "LTE Tracker Hardware",
+            "appliedAt": "FIRST_PAYMENT"
+          }
+        ],
+        "billingTerms": {
+          "billingCycle": {
+            "period": "MONTH",
+            "count": "1"
+          },
+          "startType": "ON_PURCHASE",
+          "endType": "UNTIL_CANCELLED"
+        },
+        "pricingStrategies": [
+          {
+            "flatRate": {
+              "amount": "9.99"
+            }
+          }
+        ],
+        "visible": true,
+        "categoryIds": []
+      }
+    },
+    {
+      "existing": false,
+      "id": "4c51a6db-0cd3-463f-9347-a77cb97c2ce7",
+      "slug": "accugps-lte-immediate-unit-2",
+      "name": "AccuGPS LTE Tracker 2",
+      "visibility": "PRIVATE",
+      "purchaseLimits": [],
+      "pricingVariant": {
+        "id": "12c16520-761e-4fe6-9b13-000000000002",
+        "name": "Monthly",
+        "freeTrialDays": 0,
+        "fees": [
+          {
+            "id": "de583ea6-38b0-4b30-b3ef-000000000002",
+            "priceType": "FIXED_AMOUNT",
+            "fixedAmountOptions": {
+              "amount": "60"
+            },
+            "name": "LTE Tracker Hardware",
+            "appliedAt": "FIRST_PAYMENT"
+          }
+        ],
+        "billingTerms": {
+          "billingCycle": {
+            "period": "MONTH",
+            "count": "1"
+          },
+          "startType": "ON_PURCHASE",
+          "endType": "UNTIL_CANCELLED"
+        },
+        "pricingStrategies": [
+          {
+            "flatRate": {
+              "amount": "9.99"
+            }
+          }
+        ],
+        "visible": true,
+        "categoryIds": []
+      }
+    },
+    {
+      "existing": false,
+      "id": "bc68ed0d-a2aa-45b4-8756-5c843181de47",
+      "slug": "accugps-lte-immediate-unit-3",
+      "name": "AccuGPS LTE Tracker 3",
+      "visibility": "PRIVATE",
+      "purchaseLimits": [],
+      "pricingVariant": {
+        "id": "12c16520-761e-4fe6-9b13-000000000003",
+        "name": "Monthly",
+        "freeTrialDays": 0,
+        "fees": [
+          {
+            "id": "de583ea6-38b0-4b30-b3ef-000000000003",
+            "priceType": "FIXED_AMOUNT",
+            "fixedAmountOptions": {
+              "amount": "60"
+            },
+            "name": "LTE Tracker Hardware",
+            "appliedAt": "FIRST_PAYMENT"
+          }
+        ],
+        "billingTerms": {
+          "billingCycle": {
+            "period": "MONTH",
+            "count": "1"
+          },
+          "startType": "ON_PURCHASE",
+          "endType": "UNTIL_CANCELLED"
+        },
+        "pricingStrategies": [
+          {
+            "flatRate": {
+              "amount": "9.99"
+            }
+          }
+        ],
+        "visible": true,
+        "categoryIds": []
+      }
+    },
+    {
+      "existing": false,
+      "id": "c804ba45-be45-474e-832f-bc47c8ba8984",
+      "slug": "accugps-lte-immediate-unit-4",
+      "name": "AccuGPS LTE Tracker 4",
+      "visibility": "PRIVATE",
+      "purchaseLimits": [],
+      "pricingVariant": {
+        "id": "12c16520-761e-4fe6-9b13-000000000004",
+        "name": "Monthly",
+        "freeTrialDays": 0,
+        "fees": [
+          {
+            "id": "de583ea6-38b0-4b30-b3ef-000000000004",
+            "priceType": "FIXED_AMOUNT",
+            "fixedAmountOptions": {
+              "amount": "60"
+            },
+            "name": "LTE Tracker Hardware",
+            "appliedAt": "FIRST_PAYMENT"
+          }
+        ],
+        "billingTerms": {
+          "billingCycle": {
+            "period": "MONTH",
+            "count": "1"
+          },
+          "startType": "ON_PURCHASE",
+          "endType": "UNTIL_CANCELLED"
+        },
+        "pricingStrategies": [
+          {
+            "flatRate": {
+              "amount": "9.99"
+            }
+          }
+        ],
+        "visible": true,
+        "categoryIds": []
+      }
+    },
+    {
+      "existing": false,
+      "id": "1dd6b56f-c768-40fe-93c5-bbcb96a58eb2",
+      "slug": "accugps-lte-immediate-unit-5",
+      "name": "AccuGPS LTE Tracker 5",
+      "visibility": "PRIVATE",
+      "purchaseLimits": [],
+      "pricingVariant": {
+        "id": "12c16520-761e-4fe6-9b13-000000000005",
+        "name": "Monthly",
+        "freeTrialDays": 0,
+        "fees": [
+          {
+            "id": "de583ea6-38b0-4b30-b3ef-000000000005",
+            "priceType": "FIXED_AMOUNT",
+            "fixedAmountOptions": {
+              "amount": "60"
+            },
+            "name": "LTE Tracker Hardware",
+            "appliedAt": "FIRST_PAYMENT"
+          }
+        ],
+        "billingTerms": {
+          "billingCycle": {
+            "period": "MONTH",
+            "count": "1"
+          },
+          "startType": "ON_PURCHASE",
+          "endType": "UNTIL_CANCELLED"
+        },
+        "pricingStrategies": [
+          {
+            "flatRate": {
+              "amount": "9.99"
+            }
+          }
+        ],
+        "visible": true,
+        "categoryIds": []
+      }
+    },
+    {
+      "existing": false,
+      "id": "c4db85e2-6e14-4594-b45a-b67e17ac0cb1",
+      "slug": "accugps-lte-immediate-unit-6",
+      "name": "AccuGPS LTE Tracker 6",
+      "visibility": "PRIVATE",
+      "purchaseLimits": [],
+      "pricingVariant": {
+        "id": "12c16520-761e-4fe6-9b13-000000000006",
+        "name": "Monthly",
+        "freeTrialDays": 0,
+        "fees": [
+          {
+            "id": "de583ea6-38b0-4b30-b3ef-000000000006",
+            "priceType": "FIXED_AMOUNT",
+            "fixedAmountOptions": {
+              "amount": "60"
+            },
+            "name": "LTE Tracker Hardware",
+            "appliedAt": "FIRST_PAYMENT"
+          }
+        ],
+        "billingTerms": {
+          "billingCycle": {
+            "period": "MONTH",
+            "count": "1"
+          },
+          "startType": "ON_PURCHASE",
+          "endType": "UNTIL_CANCELLED"
+        },
+        "pricingStrategies": [
+          {
+            "flatRate": {
+              "amount": "9.99"
+            }
+          }
+        ],
+        "visible": true,
+        "categoryIds": []
+      }
+    },
+    {
+      "existing": false,
+      "id": "540253ab-a600-453d-845e-f939ce5dfe38",
+      "slug": "accugps-lte-immediate-unit-7",
+      "name": "AccuGPS LTE Tracker 7",
+      "visibility": "PRIVATE",
+      "purchaseLimits": [],
+      "pricingVariant": {
+        "id": "12c16520-761e-4fe6-9b13-000000000007",
+        "name": "Monthly",
+        "freeTrialDays": 0,
+        "fees": [
+          {
+            "id": "de583ea6-38b0-4b30-b3ef-000000000007",
+            "priceType": "FIXED_AMOUNT",
+            "fixedAmountOptions": {
+              "amount": "60"
+            },
+            "name": "LTE Tracker Hardware",
+            "appliedAt": "FIRST_PAYMENT"
+          }
+        ],
+        "billingTerms": {
+          "billingCycle": {
+            "period": "MONTH",
+            "count": "1"
+          },
+          "startType": "ON_PURCHASE",
+          "endType": "UNTIL_CANCELLED"
+        },
+        "pricingStrategies": [
+          {
+            "flatRate": {
+              "amount": "9.99"
+            }
+          }
+        ],
+        "visible": true,
+        "categoryIds": []
+      }
+    },
+    {
+      "existing": false,
+      "id": "3564d874-8d59-464a-89a6-366ca13e706d",
+      "slug": "accugps-lte-immediate-unit-8",
+      "name": "AccuGPS LTE Tracker 8",
+      "visibility": "PRIVATE",
+      "purchaseLimits": [],
+      "pricingVariant": {
+        "id": "12c16520-761e-4fe6-9b13-000000000008",
+        "name": "Monthly",
+        "freeTrialDays": 0,
+        "fees": [
+          {
+            "id": "de583ea6-38b0-4b30-b3ef-000000000008",
+            "priceType": "FIXED_AMOUNT",
+            "fixedAmountOptions": {
+              "amount": "60"
+            },
+            "name": "LTE Tracker Hardware",
+            "appliedAt": "FIRST_PAYMENT"
+          }
+        ],
+        "billingTerms": {
+          "billingCycle": {
+            "period": "MONTH",
+            "count": "1"
+          },
+          "startType": "ON_PURCHASE",
+          "endType": "UNTIL_CANCELLED"
+        },
+        "pricingStrategies": [
+          {
+            "flatRate": {
+              "amount": "9.99"
+            }
+          }
+        ],
+        "visible": true,
+        "categoryIds": []
+      }
+    },
+    {
+      "existing": false,
+      "id": "9728ff20-7451-4b9a-b4c6-6ea336ed0b8e",
+      "slug": "accugps-lte-immediate-unit-9",
+      "name": "AccuGPS LTE Tracker 9",
+      "visibility": "PRIVATE",
+      "purchaseLimits": [],
+      "pricingVariant": {
+        "id": "12c16520-761e-4fe6-9b13-000000000009",
+        "name": "Monthly",
+        "freeTrialDays": 0,
+        "fees": [
+          {
+            "id": "de583ea6-38b0-4b30-b3ef-000000000009",
+            "priceType": "FIXED_AMOUNT",
+            "fixedAmountOptions": {
+              "amount": "60"
+            },
+            "name": "LTE Tracker Hardware",
+            "appliedAt": "FIRST_PAYMENT"
+          }
+        ],
+        "billingTerms": {
+          "billingCycle": {
+            "period": "MONTH",
+            "count": "1"
+          },
+          "startType": "ON_PURCHASE",
+          "endType": "UNTIL_CANCELLED"
+        },
+        "pricingStrategies": [
+          {
+            "flatRate": {
+              "amount": "9.99"
+            }
+          }
+        ],
+        "visible": true,
+        "categoryIds": []
+      }
+    },
+    {
+      "existing": false,
+      "id": "579f0ba8-8681-41a8-96d0-1c63d90f25e4",
+      "slug": "accugps-lte-immediate-unit-10",
+      "name": "AccuGPS LTE Tracker 10",
+      "visibility": "PRIVATE",
+      "purchaseLimits": [],
+      "pricingVariant": {
+        "id": "12c16520-761e-4fe6-9b13-000000000010",
+        "name": "Monthly",
+        "freeTrialDays": 0,
+        "fees": [
+          {
+            "id": "de583ea6-38b0-4b30-b3ef-000000000010",
+            "priceType": "FIXED_AMOUNT",
+            "fixedAmountOptions": {
+              "amount": "60"
+            },
+            "name": "LTE Tracker Hardware",
+            "appliedAt": "FIRST_PAYMENT"
+          }
+        ],
+        "billingTerms": {
+          "billingCycle": {
+            "period": "MONTH",
+            "count": "1"
+          },
+          "startType": "ON_PURCHASE",
+          "endType": "UNTIL_CANCELLED"
+        },
+        "pricingStrategies": [
+          {
+            "flatRate": {
+              "amount": "9.99"
+            }
+          }
+        ],
+        "visible": true,
+        "categoryIds": []
+      }
+    }
+  ]
+}
