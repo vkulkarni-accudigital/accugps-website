@@ -1,5 +1,30 @@
 # LTE product page review
 
+## December 4, 2026: supplied product photos
+
+Owner requested the better LTE images already in the project. Replaced the five generated gallery illustrations with `images/LTE Hero.jpg`, `images/LTE 1.png`, and `images/LTE 2.png`, in that order, in production and the matching review concept. The hardware photograph is the default hero. Thumbnails, selected main view and enlargement use the same supplied files. Three-column thumbnail layout and white image background retain responsive stage sizing. Updated labels distinguish product photography and recorded app examples. No added logos or image alterations. Pricing, purchase bridge, video, and Wix section dimensions are unchanged. The historical generated image list below is superseded for the hero gallery.
+
+## December 3, 2026: live LTE implementation
+
+This section supersedes the November review-only status and included-year pricing below.
+
+- Live custom page: https://www.accugps.com/accugps-4g-lte-tracker. Studio page `4G LTE Tracker`, ID `wjs90`, code `src/pages/4G LTE Tracker.wjs90.js`.
+- Owner confirmed battery-powered and $60 hardware + $9.99/month/device, starting at purchase. No included year or trial.
+- Production `accugps_4g_lte_tracker.html` replaces the older hardwired page, preserving its exact filename. Five hero views, customer experience summaries, technical search, setup illustration and FAQs retained. Root paths corrected. Production omits its own header/footer because this Wix page supplies the shared native header and shared homepage footer. Do not blindly regenerate using the historical builder or inject a second footer.
+- Wix iframe `#html7`, parent `#section13`, Stretch, zero margins; section fixed height 5700 desktop / 7400 tablet / 8300 mobile. No menu Freeze. Embed: `https://vkulkarni-accudigital.github.io/accugps-website/accugps_4g_lte_tracker.html?v=lte-immediate-v1`.
+- Installed and synced `docs/velo-lte-page-script.js` in the new page. Both CTAs use LTE-only fee-attached plans; quantity sets the total LTE units in the cart and preserves unrelated items. No hardware-only fallback. Ten separate subscriptions maximum online; larger orders use contact.
+- Ten PRIVATE plans are recorded in `lte-immediate-plans.json`. Each has $60 FIRST_PAYMENT fee, $9.99 MONTH/1 ON_PURCHASE UNTIL_CANCELLED, zero trial and purchaseLimits []. Existing AIO/OBD plans and paid subscribers were not changed.
+- Real API carts for 1/6/10 verified fixed quantity one, hardware fee per device and immediate $9.99 recurring service. All three disposable carts deleted. `lte-cart-verification.json` records IDs and totals.
+- Browser Buy Now 6 reached checkout `f552f413-41e9-4b8a-9095-73cb9075d7fd`: six plans, $59.94 monthly subtotal + six $60 fees = $419.94 initial. Checkout explicitly states $69.99 first payment then $9.99/month/device.
+- Browser Add to Cart 6 preserved the original three AIO plans ($642), added six complete LTE packages, total $1,061.94. Removed all LTE test items via native cart; verified zero LTE and original $642 total. No login, personal data, payment or paid subscription activation.
+- Local desktop/mobile layout checked at 1280 and 390px, no horizontal page overflow. Five-view gallery, enlargement and technical search checked. Automated controller tests pass for both CTAs at 1/6/10, reductions, retries, billing/trial refusal, failure handling and unrelated items preserved.
+- Wix catalog hardware price changed $129 to $60 and outdated billing copy replaced, preserving name and media. Catalog technical copy beyond battery/description was not comprehensively audited.
+- Native legacy Product Page code received a narrow LTE-only redirect guard, recorded in `docs/velo-lte-native-route-guard.js`, so old store-listing links lead to the complete checkout page. Existing code for other products preserved. Final redirect readback pending. IDE briefly reported 49 generated jsconfig/type-file errors after sync, all under root jsconfig rather than edited source; not claimed resolved.
+- Source commit `142d6fe`, UTF-8 correction `960d680`. Wix publish succeeded and live page/bridge verified. Further final QA notes are appended when completed.
+- Research: `lte-spec-research.md`. Drive marketing files, reseller catalog and web listings do not establish the exact battery model, capacity, charging method, runtime, bands, dimensions or ingress rating. These values remain omitted. The Magnetic five-year runtime does not apply to LTE.
+
+Remaining owner validation: authenticated returning-customer purchase, shipping-address collection/fulfillment and taxes after login, because hardware is represented as a Pricing Plan fee. Anonymous checks do not establish paid lifecycle behavior.
+
 November 29, 2026. LTE design review handed off at the owner's request. Magnetic is the next active review. MDVR remains a first draft. Publication and live verification are pending.
 
 - Source: `concepts/accugps_lte_pdp_v2.html`
