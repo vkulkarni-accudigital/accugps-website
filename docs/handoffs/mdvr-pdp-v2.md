@@ -1,5 +1,9 @@
 # MDVR product page, design review
 
+## December 3, latest owner preference: no frozen menu
+
+Supersedes the Freeze correction below. Owner clarified “No, I dont want to freeze” for AIO/OBD and then asked the same for MDVR. Restored MDVR Header #section3 to **Scroll with site**, verified the same setting at the Studio mobile 390px breakpoint, and published. Live MDVR header after reload computes `position: relative`, confirming Freeze is removed. AIO's temporary unpublished Freeze change was reverted to Scroll with site on desktop/mobile. OBD was never changed. No new auto-hide/reappear behavior was requested or implemented. Preserve this latest preference.
+
 ## December 3: MDVR scrolling menu corrected by Codex
 
 Owner clarified the issue: the top Wix menu disappeared when scrolling, unlike AIO and OBD. Changed native Header **#section3** > Header settings > Scroll effect from **Mixed** to **Freeze**, top offset 0, overlap None. Published through Studio and received the live confirmation.

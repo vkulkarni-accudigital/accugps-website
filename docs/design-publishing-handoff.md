@@ -12,6 +12,8 @@ Codex handles design and implementation. Claude handles publication and live ver
 
 ## Latest live maintenance
 
+**December 3, latest menu preference:** Owner rejected frozen menus. MDVR restored to Scroll with site and published, live position relative verified. AIO temporary unpublished Freeze reverted; OBD unchanged. This supersedes the MDVR Freeze note below.
+
 **December 3, MDVR menu fixed live by Codex:** Owner clarified the reported issue was the native header disappearing on scroll. Set Header #section3 to Freeze, offset 0, and published. Live scroll check confirms sticky header at top 0; Studio mobile 390px also Freeze. No commerce or HTML changes. See [MDVR handoff](handoffs/mdvr-pdp-v2.md).
 
 **December 3, MDVR launch handed to Claude, NOT published on Wix:** Source commits `cb07785` and `a9d4c20` pushed. New Studio page MDVR Camera System, slug `/mdvr-camera-system`, #html7 source set, #section13 desktop 10800px. Responsive parent integration is a draft and NOT installed; initial Pages checks returned 404, final deployment and interactive/mobile QA pending. Owner explicitly asked Claude to pick up. Read [MDVR launch handoff](handoffs/mdvr-pdp-v2.md), especially the December 3 section, before publishing.
