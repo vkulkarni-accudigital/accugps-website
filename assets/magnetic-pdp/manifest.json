@@ -1,0 +1,27 @@
+{
+  "source": "videos/AccuGPS-Magnetic-Product-Images.zip",
+  "updated": "2026-12-04",
+  "editing": "Built-in image_gen, remove ONLY upper-left corner logo; preserve enclosure, hand or mounting scene, lighting, proportions and framing. No added branding, no crop. All four outputs visually reviewed.",
+  "files": [
+    {
+      "file": "assets/magnetic-pdp/accugps-magnetic-02-front-clean.png",
+      "sourceEntry": "accugps-magnetic-02-front.png",
+      "sha256": "38aa85fb85f3a1c0488ad7a50322ab1885da91dcf28c25641d96678374e72bcd"
+    },
+    {
+      "file": "assets/magnetic-pdp/accugps-magnetic-03-detail-clean.png",
+      "sourceEntry": "accugps-magnetic-03-detail.png",
+      "sha256": "f6717f40dd339b057398bc896f0a05d95db346968bbc942ca912e49ee359e5bc"
+    },
+    {
+      "file": "assets/magnetic-pdp/accugps-magnetic-04-mounted-clean.png",
+      "sourceEntry": "accugps-magnetic-04-mounted.png",
+      "sha256": "74b000f41b8094b25646ed3ffc2cf2ca1cca236b2c23f1163403a41f57e6d826"
+    },
+    {
+      "file": "assets/magnetic-pdp/accugps-magnetic-05-handheld-clean.png",
+      "sourceEntry": "accugps-magnetic-05-handheld.png",
+      "sha256": "f7440a8abf854bb553b73bdc8e9ecb30842ad4fa1955c4fcc9b8aacbc1420725"
+    }
+  ]
+}

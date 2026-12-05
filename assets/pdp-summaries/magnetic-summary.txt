@@ -1,0 +1,12 @@
+Magnetic Asset Tracker, AST-01-001
+Product summary, December 4, 2026. Not a manufacturer datasheet.
+Battery powered. Magnetic attachment to suitable ferromagnetic surfaces.
+Approximately five years battery life, confirmed by AccuGPS. Actual runtime varies
+with reporting settings, movement, reception and temperature.
+$60 hardware plus $9.99/month per device, starting at purchase.
+$69.99 initial payment per device before applicable tax. Renews until canceled.
+Each tracker has its own subscription, no included year or free trial.
+Follow the supplied device instructions for battery care, mounting and activation.
+Exact dimensions, battery capacity, LTE bands and ingress rating are unconfirmed.
+https://www.accugps.com/accugps-magnetic-asset-tracker
+info@accugps.com | (888) 519-9128

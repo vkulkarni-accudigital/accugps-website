@@ -1,0 +1,26 @@
+[
+  {
+    "quantity": 1,
+    "cartId": "df2fa772-c7e6-42aa-afe5-26a647e2ac03",
+    "deleted": true,
+    "monthly": 9.99,
+    "hardware": 60,
+    "termsValid": true
+  },
+  {
+    "quantity": 6,
+    "cartId": "fb03e9e1-d365-45b5-b556-bcb7db131ba2",
+    "deleted": true,
+    "monthly": 59.94,
+    "hardware": 360,
+    "termsValid": true
+  },
+  {
+    "quantity": 10,
+    "cartId": "53e3cc21-24da-4916-af3f-c7accf8a2cf3",
+    "deleted": true,
+    "monthly": 99.9,
+    "hardware": 600,
+    "termsValid": true
+  }
+]

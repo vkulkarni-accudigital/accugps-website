@@ -1,0 +1,418 @@
+{
+  "version": "magnetic-immediate-v1",
+  "hardware": 60,
+  "monthly": 9.99,
+  "freeTrialDays": 0,
+  "plans": [
+    {
+      "existing": false,
+      "id": "016b37a6-578e-408d-8dda-de5fa9d9788b",
+      "slug": "accugps-magnetic-immediate-unit-1",
+      "name": "AccuGPS Magnetic Tracker 1",
+      "visibility": "PRIVATE",
+      "purchaseLimits": [],
+      "pricingVariant": {
+        "id": "a351b094-c17a-47a3-91b7-000000000001",
+        "name": "Monthly",
+        "freeTrialDays": 0,
+        "fees": [
+          {
+            "id": "a351b094-c17a-47a3-81b7-000000000001",
+            "priceType": "FIXED_AMOUNT",
+            "fixedAmountOptions": {
+              "amount": "60"
+            },
+            "name": "Magnetic Tracker Hardware",
+            "appliedAt": "FIRST_PAYMENT"
+          }
+        ],
+        "billingTerms": {
+          "billingCycle": {
+            "period": "MONTH",
+            "count": "1"
+          },
+          "startType": "ON_PURCHASE",
+          "endType": "UNTIL_CANCELLED"
+        },
+        "pricingStrategies": [
+          {
+            "flatRate": {
+              "amount": "9.99"
+            }
+          }
+        ],
+        "visible": true,
+        "categoryIds": []
+      }
+    },
+    {
+      "existing": false,
+      "id": "9c1bfb3e-cddb-4ab1-8b76-326177828a96",
+      "slug": "accugps-magnetic-immediate-unit-2",
+      "name": "AccuGPS Magnetic Tracker 2",
+      "visibility": "PRIVATE",
+      "purchaseLimits": [],
+      "pricingVariant": {
+        "id": "a351b094-c17a-47a3-91b7-000000000002",
+        "name": "Monthly",
+        "freeTrialDays": 0,
+        "fees": [
+          {
+            "id": "a351b094-c17a-47a3-81b7-000000000002",
+            "priceType": "FIXED_AMOUNT",
+            "fixedAmountOptions": {
+              "amount": "60"
+            },
+            "name": "Magnetic Tracker Hardware",
+            "appliedAt": "FIRST_PAYMENT"
+          }
+        ],
+        "billingTerms": {
+          "billingCycle": {
+            "period": "MONTH",
+            "count": "1"
+          },
+          "startType": "ON_PURCHASE",
+          "endType": "UNTIL_CANCELLED"
+        },
+        "pricingStrategies": [
+          {
+            "flatRate": {
+              "amount": "9.99"
+            }
+          }
+        ],
+        "visible": true,
+        "categoryIds": []
+      }
+    },
+    {
+      "existing": false,
+      "id": "af6f1395-2d7a-49c4-be54-e59d31bdf5e4",
+      "slug": "accugps-magnetic-immediate-unit-3",
+      "name": "AccuGPS Magnetic Tracker 3",
+      "visibility": "PRIVATE",
+      "purchaseLimits": [],
+      "pricingVariant": {
+        "id": "a351b094-c17a-47a3-91b7-000000000003",
+        "name": "Monthly",
+        "freeTrialDays": 0,
+        "fees": [
+          {
+            "id": "a351b094-c17a-47a3-81b7-000000000003",
+            "priceType": "FIXED_AMOUNT",
+            "fixedAmountOptions": {
+              "amount": "60"
+            },
+            "name": "Magnetic Tracker Hardware",
+            "appliedAt": "FIRST_PAYMENT"
+          }
+        ],
+        "billingTerms": {
+          "billingCycle": {
+            "period": "MONTH",
+            "count": "1"
+          },
+          "startType": "ON_PURCHASE",
+          "endType": "UNTIL_CANCELLED"
+        },
+        "pricingStrategies": [
+          {
+            "flatRate": {
+              "amount": "9.99"
+            }
+          }
+        ],
+        "visible": true,
+        "categoryIds": []
+      }
+    },
+    {
+      "existing": false,
+      "id": "c2219161-c84d-4bca-b8e4-36730e4a69ac",
+      "slug": "accugps-magnetic-immediate-unit-4",
+      "name": "AccuGPS Magnetic Tracker 4",
+      "visibility": "PRIVATE",
+      "purchaseLimits": [],
+      "pricingVariant": {
+        "id": "a351b094-c17a-47a3-91b7-000000000004",
+        "name": "Monthly",
+        "freeTrialDays": 0,
+        "fees": [
+          {
+            "id": "a351b094-c17a-47a3-81b7-000000000004",
+            "priceType": "FIXED_AMOUNT",
+            "fixedAmountOptions": {
+              "amount": "60"
+            },
+            "name": "Magnetic Tracker Hardware",
+            "appliedAt": "FIRST_PAYMENT"
+          }
+        ],
+        "billingTerms": {
+          "billingCycle": {
+            "period": "MONTH",
+            "count": "1"
+          },
+          "startType": "ON_PURCHASE",
+          "endType": "UNTIL_CANCELLED"
+        },
+        "pricingStrategies": [
+          {
+            "flatRate": {
+              "amount": "9.99"
+            }
+          }
+        ],
+        "visible": true,
+        "categoryIds": []
+      }
+    },
+    {
+      "existing": false,
+      "id": "c1d376d5-8158-4fc5-9c1a-7d98dafd669a",
+      "slug": "accugps-magnetic-immediate-unit-5",
+      "name": "AccuGPS Magnetic Tracker 5",
+      "visibility": "PRIVATE",
+      "purchaseLimits": [],
+      "pricingVariant": {
+        "id": "a351b094-c17a-47a3-91b7-000000000005",
+        "name": "Monthly",
+        "freeTrialDays": 0,
+        "fees": [
+          {
+            "id": "a351b094-c17a-47a3-81b7-000000000005",
+            "priceType": "FIXED_AMOUNT",
+            "fixedAmountOptions": {
+              "amount": "60"
+            },
+            "name": "Magnetic Tracker Hardware",
+            "appliedAt": "FIRST_PAYMENT"
+          }
+        ],
+        "billingTerms": {
+          "billingCycle": {
+            "period": "MONTH",
+            "count": "1"
+          },
+          "startType": "ON_PURCHASE",
+          "endType": "UNTIL_CANCELLED"
+        },
+        "pricingStrategies": [
+          {
+            "flatRate": {
+              "amount": "9.99"
+            }
+          }
+        ],
+        "visible": true,
+        "categoryIds": []
+      }
+    },
+    {
+      "existing": false,
+      "id": "348c09c4-7116-4711-a4e0-238bc2f29ea9",
+      "slug": "accugps-magnetic-immediate-unit-6",
+      "name": "AccuGPS Magnetic Tracker 6",
+      "visibility": "PRIVATE",
+      "purchaseLimits": [],
+      "pricingVariant": {
+        "id": "a351b094-c17a-47a3-91b7-000000000006",
+        "name": "Monthly",
+        "freeTrialDays": 0,
+        "fees": [
+          {
+            "id": "a351b094-c17a-47a3-81b7-000000000006",
+            "priceType": "FIXED_AMOUNT",
+            "fixedAmountOptions": {
+              "amount": "60"
+            },
+            "name": "Magnetic Tracker Hardware",
+            "appliedAt": "FIRST_PAYMENT"
+          }
+        ],
+        "billingTerms": {
+          "billingCycle": {
+            "period": "MONTH",
+            "count": "1"
+          },
+          "startType": "ON_PURCHASE",
+          "endType": "UNTIL_CANCELLED"
+        },
+        "pricingStrategies": [
+          {
+            "flatRate": {
+              "amount": "9.99"
+            }
+          }
+        ],
+        "visible": true,
+        "categoryIds": []
+      }
+    },
+    {
+      "existing": false,
+      "id": "9863b944-0c23-4592-ae12-2a7c7324ad08",
+      "slug": "accugps-magnetic-immediate-unit-7",
+      "name": "AccuGPS Magnetic Tracker 7",
+      "visibility": "PRIVATE",
+      "purchaseLimits": [],
+      "pricingVariant": {
+        "id": "a351b094-c17a-47a3-91b7-000000000007",
+        "name": "Monthly",
+        "freeTrialDays": 0,
+        "fees": [
+          {
+            "id": "a351b094-c17a-47a3-81b7-000000000007",
+            "priceType": "FIXED_AMOUNT",
+            "fixedAmountOptions": {
+              "amount": "60"
+            },
+            "name": "Magnetic Tracker Hardware",
+            "appliedAt": "FIRST_PAYMENT"
+          }
+        ],
+        "billingTerms": {
+          "billingCycle": {
+            "period": "MONTH",
+            "count": "1"
+          },
+          "startType": "ON_PURCHASE",
+          "endType": "UNTIL_CANCELLED"
+        },
+        "pricingStrategies": [
+          {
+            "flatRate": {
+              "amount": "9.99"
+            }
+          }
+        ],
+        "visible": true,
+        "categoryIds": []
+      }
+    },
+    {
+      "existing": false,
+      "id": "8aafa467-22a9-44c5-aaf9-a67c9de32b60",
+      "slug": "accugps-magnetic-immediate-unit-8",
+      "name": "AccuGPS Magnetic Tracker 8",
+      "visibility": "PRIVATE",
+      "purchaseLimits": [],
+      "pricingVariant": {
+        "id": "a351b094-c17a-47a3-91b7-000000000008",
+        "name": "Monthly",
+        "freeTrialDays": 0,
+        "fees": [
+          {
+            "id": "a351b094-c17a-47a3-81b7-000000000008",
+            "priceType": "FIXED_AMOUNT",
+            "fixedAmountOptions": {
+              "amount": "60"
+            },
+            "name": "Magnetic Tracker Hardware",
+            "appliedAt": "FIRST_PAYMENT"
+          }
+        ],
+        "billingTerms": {
+          "billingCycle": {
+            "period": "MONTH",
+            "count": "1"
+          },
+          "startType": "ON_PURCHASE",
+          "endType": "UNTIL_CANCELLED"
+        },
+        "pricingStrategies": [
+          {
+            "flatRate": {
+              "amount": "9.99"
+            }
+          }
+        ],
+        "visible": true,
+        "categoryIds": []
+      }
+    },
+    {
+      "existing": false,
+      "id": "b28c0ec6-d15d-4b1c-a6bd-acf926e26ee1",
+      "slug": "accugps-magnetic-immediate-unit-9",
+      "name": "AccuGPS Magnetic Tracker 9",
+      "visibility": "PRIVATE",
+      "purchaseLimits": [],
+      "pricingVariant": {
+        "id": "a351b094-c17a-47a3-91b7-000000000009",
+        "name": "Monthly",
+        "freeTrialDays": 0,
+        "fees": [
+          {
+            "id": "a351b094-c17a-47a3-81b7-000000000009",
+            "priceType": "FIXED_AMOUNT",
+            "fixedAmountOptions": {
+              "amount": "60"
+            },
+            "name": "Magnetic Tracker Hardware",
+            "appliedAt": "FIRST_PAYMENT"
+          }
+        ],
+        "billingTerms": {
+          "billingCycle": {
+            "period": "MONTH",
+            "count": "1"
+          },
+          "startType": "ON_PURCHASE",
+          "endType": "UNTIL_CANCELLED"
+        },
+        "pricingStrategies": [
+          {
+            "flatRate": {
+              "amount": "9.99"
+            }
+          }
+        ],
+        "visible": true,
+        "categoryIds": []
+      }
+    },
+    {
+      "existing": false,
+      "id": "68bd46d2-54b2-4be2-bd27-b63ec6b018a3",
+      "slug": "accugps-magnetic-immediate-unit-10",
+      "name": "AccuGPS Magnetic Tracker 10",
+      "visibility": "PRIVATE",
+      "purchaseLimits": [],
+      "pricingVariant": {
+        "id": "a351b094-c17a-47a3-91b7-000000000010",
+        "name": "Monthly",
+        "freeTrialDays": 0,
+        "fees": [
+          {
+            "id": "a351b094-c17a-47a3-81b7-000000000010",
+            "priceType": "FIXED_AMOUNT",
+            "fixedAmountOptions": {
+              "amount": "60"
+            },
+            "name": "Magnetic Tracker Hardware",
+            "appliedAt": "FIRST_PAYMENT"
+          }
+        ],
+        "billingTerms": {
+          "billingCycle": {
+            "period": "MONTH",
+            "count": "1"
+          },
+          "startType": "ON_PURCHASE",
+          "endType": "UNTIL_CANCELLED"
+        },
+        "pricingStrategies": [
+          {
+            "flatRate": {
+              "amount": "9.99"
+            }
+          }
+        ],
+        "visible": true,
+        "categoryIds": []
+      }
+    }
+  ]
+}

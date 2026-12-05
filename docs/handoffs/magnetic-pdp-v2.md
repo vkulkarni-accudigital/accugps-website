@@ -1,0 +1,52 @@
+# Magnetic Asset Tracker, December 4 implementation
+
+Owner authorized the same quantity-scaling checkout as LTE and the better videos-folder images. This section supersedes historical review-only and included-year notes below.
+
+- New offer: $60 hardware + $9.99/month/device, ON_PURCHASE, no free trial or included year. Each device is a separate subscription, online quantity 1-10.
+- Ten fresh PRIVATE plans created, IDs and exact terms in `magnetic-immediate-plans.json`. Existing paid plans/subscribers untouched. No Magnetic plans existed in the 44-plan preflight.
+- Actual API carts at 1/6/10: $60/$360/$600 hardware + $9.99/$59.94/$99.90 monthly, initial $69.99/$419.94/$699.90 before tax. Fixed quantity one per device plan. All disposable carts deleted. See `magnetic-cart-verification.json`.
+- Production source `accugps_magnetic_tracker.html` now uses the approved technical review design, approximately five-year battery guidance, GlobalSoft and Leonard summaries, and five package views. No North East card.
+- Image source `videos/AccuGPS-Magnetic-Product-Images.zip`. Existing clean hero retained. Four additional views have corner logos removed using built-in image_gen. Files and editing prompt in `assets/magnetic-pdp/manifest.json`. Original package untouched. Images remain labeled illustrations, mounting/scale contextual.
+- Bridge `docs/velo-magnetic-page-script.js`, version `magnetic-immediate-v1`, HTML component #html7. Both buttons use Magnetic-only complete plans. Selected quantity sets total Magnetic devices, preserves other products and validates billing before navigation. Unit/controller checks pass for 1/6/10, reductions/retries/failures and billing/trial refusal.
+- Studio duplicate of LTE created as Magnetic Asset Tracker, page ID ror9a. Intended URL https://www.accugps.com/accugps-magnetic-asset-tracker. Metadata updated, embed set to https://vkulkarni-accudigital.github.io/accugps-website/accugps_magnetic_tracker.html?v=magnetic-immediate-v1. Shared native header/footer retained, production HTML omits its own header/footer. Unfrozen menu preserved.
+- IN PROGRESS: Velo installation/sync, source deployment, catalog price/copy, legacy routing and actual live browser checks. Not published at this checkpoint. Wix IDE required refresh after stale frame interaction errors.
+
+# Magnetic Asset Tracker product page review
+
+November 29, 2026. Next active PDP review, following the LTE handoff. Unpublished concept.
+
+- Source: `concepts/accugps_magnetic_pdp_v2.html`
+- Preview: <http://127.0.0.1:8767/concepts/accugps_magnetic_pdp_v2.html>
+- Authoring source: `docs/pdp-v2/build.py`, `pdp.css`, `pdp.js`.
+- Rebuild only this page: `python docs/pdp-v2/build.py accugps_magnetic_pdp_v2.html`.
+- Existing production source, preserved: `accugps_magnetic_tracker.html`.
+
+## Starting point for owner review
+
+Hero gallery with device and mounting illustration; hardware and first-year service pricing; separate renewals; technical table with practical explanations; battery, mounting and radio planning questions; attachment animation; platform example; FAQs; honest review empty state; contact and footer.
+
+Catalog facts retrieved November 29: product ID `77c223e1-e2cb-9785-7636-b221353ed349`; SKU `AST-01-001`; $129 initial purchase including hardware, activation and first-year service; renewal $129/year or $12.99/month. Store destination: `https://www.accugps.com/product-page/accugps-magnetic-asset-tracker`.
+
+The owner confirmed approximately five years of battery life on November 29. Exact model, battery capacity, runtime at specific reporting intervals, charging specification, dimensions, weight, bands, holding force and ingress rating remain unconfirmed. No exact-match manufacturer datasheet was established through the previous research. Do not import similar-looking supplier specifications or the T234's different specifications.
+
+Images and 16-second attachment animation are supplied illustrations, not an engineering drawing or documented vehicle installation. Sources are in the tracking-solutions asset manifest. No testimonials from the LTE page are automatically reused here.
+
+## Verification and publication
+
+Current source SHA-256: `85e5402010a2d2c431a1b38129f7bae91f06c7240aacca9aef89baafc4e9fca8`.
+
+Source checks passed for IDs, local anchors/media, script syntax and local HTTP delivery on November 29. Rendered desktop/mobile, native media/dialog behavior and live Wix checks remain pending. The concept links to the current store listing rather than adding through a custom cart bridge. Claude must implement and verify any product-specific bridge separately before publication.
+
+Owner reviews this page before moving on to MDVR. Do not publish automatically or modify the completed LTE concept while reviewing Magnetic.
+
+## Owner battery-life clarification
+
+Updated hero chip, specification table, FAQ, and downloadable product summary to approximately five years, based on the owner's direct confirmation. This is an approximate lifetime, not a new guarantee of continuous reporting or standby duration. Runtime varies with reporting configuration and operating conditions. No capacity, chemistry, charging method or battery-replacement claim was inferred. LTE and MDVR HTML files were preserved.
+
+Customer research for testimonials is limited to explicit Magnetic/AST-01-001 billing descriptions. Generic Asset Tracker fees, T234 records, trials, refunds and paused rows are not treated as evidence of current magnetic product use. Billing confirms service records, not device telemetry or customer satisfaction.
+
+## Customer summaries
+
+Added two third-person experience summaries based on the owner's notes: GlobalSoft Environmental has been with AccuGPS for more than three quarters and has had a positive experience; Leonard Crawford Electric has had a great experience. No quotes, ratings, detailed outcomes or unsupported product claims were added.
+
+North East Utility Contractors is a different customer from North Eastern Rescue Vehicles Inc. The latter's year-plus history and GPS/camera expansion must not be transferred to this customer. The owner explicitly excluded the North East testimonial on November 29. Do not add it. Only GlobalSoft and Leonard remain on this page.
