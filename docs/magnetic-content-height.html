@@ -1,0 +1,51 @@
+<script>
+// Magnetic-only layout adapter. No commerce, visitor data or network access.
+(() => {
+  const origin = 'https://vkulkarni-accudigital.github.io';
+  const path = '/accugps-website/accugps_magnetic_tracker.html';
+  const sectionId = 'comp-mx9urrkz';
+  let frame;
+  function findFrame() {
+    const section = document.getElementById(sectionId);
+    const candidate = section?.querySelector('iframe');
+    if (!candidate) return;
+    const url = new URL(candidate.src, location.href);
+    if (url.origin !== origin || url.pathname !== path) return;
+    if (candidate !== frame) {
+      frame = candidate;
+      frame.addEventListener('load', requestHeight);
+      requestHeight();
+    }
+  }
+  function requestHeight() {
+    frame?.contentWindow?.postMessage({action: 'magneticRequestHeight'}, origin);
+  }
+  window.addEventListener('message', event => {
+    if (location.pathname.replace(/\/$/, '') !== '/accugps-magnetic-asset-tracker') return;
+    findFrame();
+    if (!frame || event.origin !== origin || event.source !== frame.contentWindow) return;
+    const data = event.data;
+    if (data?.action !== 'magneticContentHeight' || !Number.isFinite(data.height) ||
+        data.height < 1000 || data.height > 20000) return;
+    const section = document.getElementById(sectionId);
+    if (!section || !section.contains(frame)) return;
+    const height = Math.ceil(data.height) + 'px';
+    if (section.dataset.magneticContentHeight === height) return;
+    section.dataset.magneticContentHeight = height;
+    // Override Studio's fixed breakpoint dimensions only for this section and
+    // its observed embed ancestors. Preserve the native shared header/footer.
+    for (let element = frame; element && element !== section.parentElement;
+         element = element.parentElement) {
+      element.style.setProperty('height', height, 'important');
+      element.style.setProperty('min-height', '0px', 'important');
+      element.style.setProperty('max-height', 'none', 'important');
+      if (getComputedStyle(element).display === 'grid') {
+        element.style.setProperty('grid-template-rows', 'minmax(0, 1fr)', 'important');
+      }
+    }
+  });
+  new MutationObserver(findFrame).observe(document.documentElement, {childList: true, subtree: true});
+  window.addEventListener('resize', requestHeight);
+  findFrame();
+})();
+</script>

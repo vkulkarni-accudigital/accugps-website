@@ -12,6 +12,24 @@
     html.wix-embedded .dialogimage img { max-height: 500px; }
   `;
   document.head.append(css);
+  const parentOrigin = 'https://www.accugps.com';
+  const reportHeight = () => {
+    const main = document.querySelector('main');
+    if (!main) return;
+    window.parent.postMessage({
+      action: 'magneticContentHeight',
+      height: Math.ceil(main.getBoundingClientRect().bottom + window.scrollY) + 1
+    }, parentOrigin);
+  };
+  document.addEventListener('DOMContentLoaded', () => {
+    new ResizeObserver(reportHeight).observe(document.querySelector('main'));
+    reportHeight();
+    document.fonts.ready.then(reportHeight);
+  });
+  window.addEventListener('message', event => {
+    if (event.source === window.parent && event.origin === parentOrigin &&
+        event.data?.action === 'magneticRequestHeight') reportHeight();
+  });
   document.addEventListener('click', event => {
     const anchor = event.target.closest('a[href^="#"]');
     if (anchor && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
