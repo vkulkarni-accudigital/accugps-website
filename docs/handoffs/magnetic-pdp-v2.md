@@ -1,3 +1,14 @@
+## December 5: footer gap corrected with content-based sizing
+
+The fixed 6400/8300/9700px fallback introduced a blank block before the native footer. Supersedes the fixed-height-only correction below.
+
+- Source e13a167 deployed successfully via Pages workflow 47475774367. Embedded main reports its measured bottom through ResizeObserver, font-ready and parent handshake events.
+- Wix Custom Code entry named AccuGPS Magnetic content height, Essential, Head, only Magnetic Asset Tracker. Source docs/magnetic-content-height.html. Validates exact origin, source window, path and finite bounded height; changes only the observed Magnetic section/iframe ancestor dimensions. No commerce, visitor data or network requests. This is a scoped DOM layout adapter, not a native Velo height setter. Recheck if Studio regenerates the component IDs.
+- Studio #html7 version changed and published to ?v=magnetic-height-e13a167 so visitors receive the new child reporter immediately. Bridge remains magnetic-immediate-v1; no checkout changes.
+- Live mobile 390px: collapsed main 8021.14px, iframe/section 8023px. All six FAQs open: main 8556.04px, iframe/section 8558px. Footer starts at section bottom within subpixel rounding, removing the blank block. Inner scrollY remains zero, overflow clip; outer scrolling reaches both contact and shared footer. Mobile screenshot shows dark CTA meeting mist footer with approximately 2px rounding buffer.
+- Responsive override was confirmed working on native tab 56 at 390px. Later attempts targeted the selected Studio tab instead of the product tab, so 320/768/desktop acceptance of this new adapter is not claimed. Earlier fixed-height desktop checks remain historical. No physical-device testing. Temporary viewport override reset and extra QA tab closed.
+- Rollback: disable only the named Custom Code entry. Generous Studio fixed heights remain as fallback, restoring the gap rather than clipping content.
+
 ## December 4: double-scroll correction published
 
 Owner reported two vertical scrollbars after launch. Previous acceptance missed nested scrolling: it checked horizontal width but did not test wheel input over the embed. Root cause was unrestricted inner-document scrolling plus inherited fixed section heights too short for content (5700 desktop vs approximately 5767 collapsed / 6141 expanded).

@@ -21,7 +21,7 @@
     frame?.contentWindow?.postMessage({action: 'magneticRequestHeight'}, origin);
   }
   window.addEventListener('message', event => {
-    if (location.pathname.replace(/\/$/, '') !== '/accugps-magnetic-asset-tracker') return;
+    if (location.pathname !== '/accugps-magnetic-asset-tracker') return;
     findFrame();
     if (!frame || event.origin !== origin || event.source !== frame.contentWindow) return;
     const data = event.data;
