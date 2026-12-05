@@ -1,3 +1,15 @@
+## December 4: double-scroll correction published
+
+Owner reported two vertical scrollbars after launch. Previous acceptance missed nested scrolling: it checked horizontal width but did not test wheel input over the embed. Root cause was unrestricted inner-document scrolling plus inherited fixed section heights too short for content (5700 desktop vs approximately 5767 collapsed / 6141 expanded).
+
+Wix section13 updated and published: desktop 6400, tablet 8300, mobile 9700. Expanded content measured at widths 1440/1024/900/768/390/320; worst observed 9503px at 320, including all FAQs expanded. This replaces 5700/7400/8300 above. New `docs/pdp-v2/magnetic-iframe-scroll.js` makes embedded html/body overflow clip; standalone previews remain scrollable. Section anchors ask the existing Velo scrollTo handler to scroll the outer page. Image dialog positioning is anchored near the opener rather than centered thousands of pixels down the tall iframe. Spec-table horizontal overflow and image-dialog internal overflow remain intentional.
+
+Source commit 5b4caca deployed through successful GitHub Pages workflow 47474985057. Live desktop at 1280px: iframe height 6400px, embedded root overflow clip, inner scrollY stayed zero while wheel input over product content moved the outer Wix page from 2941px to 4381px. All six FAQs expanded: main content 6130px, inside the 6400px iframe. Bottom contact section and shared footer reachable; image enlargement opens visibly near its opener and closes. One outer vertical scrollbar visible. Checkout code unchanged; controller checks pass.
+
+Responsive limitation: pre-change content measurements above informed the published tablet/mobile heights. The post-deploy browser viewport override stopped applying, remaining 1280x720 despite requested narrow sizes, including a fresh tab. Do not claim post-deploy mobile wheel acceptance or real-device touch testing. Recheck mobile scrolling and section anchors on the next working responsive session. Fixed section heights include spare space when FAQs are collapsed.
+
+Added a mandatory nested-scroll acceptance checklist to docs/design-publishing-handoff.md so future page launches explicitly test wheel input, expanded FAQs, bottom reachability and breakpoint heights.
+
 # Magnetic Asset Tracker, December 4 implementation
 
 Owner authorized the same quantity-scaling checkout as LTE and the better videos-folder images. This section supersedes historical review-only and included-year notes below.
