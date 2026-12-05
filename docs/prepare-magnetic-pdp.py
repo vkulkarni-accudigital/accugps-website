@@ -25,6 +25,8 @@ css=css.replace('lte-checkout-styles','magnetic-checkout-styles').replace('lte-q
 css=css.replace('</style>','.thumbs{grid-template-columns:repeat(5,minmax(0,1fr))}.thumbs button{min-width:0;padding:8px 3px;font-size:11px}.thumbs img{height:52px}.sectionnav{position:relative;top:auto}</style>')
 s=s.replace('</head>',css+'</head>')
 assert not re.search(r'\$129|\$12\.99|first.year|year one',s,re.I)
+if 'id="magnetic-iframe-scroll"' not in s:
+ s=s.replace('</head>', '<script id="magnetic-iframe-scroll">'+(root/'docs/pdp-v2/magnetic-iframe-scroll.js').read_text(encoding='utf-8')+'</script></head>')
 p.write_text(s,encoding='utf-8')
 production=s.replace('../assets/','./assets/').replace('../images/','./images/')
 production=re.sub(r'<header class="top">.*?</header>','',production,flags=re.S)
