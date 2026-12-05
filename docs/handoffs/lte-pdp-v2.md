@@ -1,5 +1,9 @@
 # LTE product page review
 
+## December 4, 2026: owner clarified videos-folder package
+
+This supersedes the supplied-photo update below. Owner specifically selected the better assets in `videos/`, not the older `images/LTE*.png/jpg` files. The correct package is `videos/AccuGPS-4G-LTE-Product-Images.zip`: hero, top view, case detail, placement and handheld. Both production and concept galleries now use its existing corner-logo-free exports: `assets/tracking-solutions/lte-hero.png`, `assets/lte-pdp/accugps-lte-02-top-clean.png`, `accugps-lte-03-detail-clean.png`, `accugps-lte-04-placement-clean.png`, and `assets/tracking-solutions/lte-handheld.png`. Existing manifests document the package provenance and logo removal. Five-column responsive thumbnails restored. Images remain labeled as illustrations, per package source notes. Checkout, pricing, video and Wix configuration unchanged.
+
 ## December 4, 2026: supplied product photos
 
 Owner requested the better LTE images already in the project. Replaced the five generated gallery illustrations with `images/LTE Hero.jpg`, `images/LTE 1.png`, and `images/LTE 2.png`, in that order, in production and the matching review concept. The hardware photograph is the default hero. Thumbnails, selected main view and enlargement use the same supplied files. Three-column thumbnail layout and white image background retain responsive stage sizing. Updated labels distinguish product photography and recorded app examples. No added logos or image alterations. Pricing, purchase bridge, video, and Wix section dimensions are unchanged. The historical generated image list below is superseded for the hero gallery.
