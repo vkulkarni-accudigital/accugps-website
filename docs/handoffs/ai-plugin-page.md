@@ -49,7 +49,14 @@ Owner decisions: slug `/ai-plugin`; requests go to Wix only (CMS + Contacts) plu
 - Studio (draft, NOT published): page "AI Plugin" duplicated from MDVR Camera System, page id `eowwl`, slug `/ai-plugin`, title tag and meta description set, no structured data. `#html7` source `.../accugps_ai_plugin.html?v=plugin-v1-1b7bd30`, embed description updated. Not checked: whether Studio added the page to any menu, and the tablet/mobile breakpoint heights inherited from MDVR.
 - CMS `PluginBetaRequests` already existed (field IDs match the code; Everyone/Members have no access; Collaborators and Admin full).
 - Velo (draft, persisted after editor reload): `backend/pluginBeta.web.js` rewritten to built-in modules (`wix-web-module`, `wix-data`, `wix-crm-backend` with suppressAuth), so no npm packages are needed (the site only has @wix/forms and @wix/ecom). Page code `public/pages/eowwl.js` = `docs/velo-plugin-page-script.js` with HTML_ID `#html7`. No errors in the editor, one implicit-any hint.
-- Not done: test submission in Preview (it would create a real CMS item and CRM contact), the email-alert automation (recipient not named yet), Publish.
+- Not done: the email-alert automation (recipient not named yet), Publish.
+
+## Dec 6, later (Claude, owner-approved)
+
+- Page's own header bar removed (owner: the Wix site header is the menu). Commit ca08b28. In-page section links and the shared footer kept (same as other production pages).
+- Form allowlist now also accepts `https://accudigital-mysite-4.editor.wix.com` so editor Preview can test the form (commit 66f89c8). `#html7` is now `?v=plugin-v1-66f89c8`.
+- Height fix INSTALLED (live): Wix Custom Code "AccuGPS AI Plugin content height", Head, Essential, Load code once, **All pages**: an unpublished page can't be picked in the page selector. The script returns early on any path other than /ai-plugin. After publishing, switch it to "AI Plugin" only. It does not run in editor Preview, so it's only checkable on the live page. A first attempt left an empty, inactive duplicate entry, which was deleted.
+- Test submission PASSED in Preview: thank-you message shown, form cleared, CMS item written with all fields, Wix contact created. Test contact moved to Recently deleted (restorable 90 days); test CMS item deleted; collection empty.
 
 ## Checks done
 
