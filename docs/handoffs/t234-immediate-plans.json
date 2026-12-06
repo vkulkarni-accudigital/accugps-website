@@ -1,0 +1,418 @@
+{
+  "version": "t234-immediate-v1",
+  "hardware": 60,
+  "monthly": 9.99,
+  "freeTrialDays": 0,
+  "plans": [
+    {
+      "existing": false,
+      "id": "17919f11-0b47-4f4e-96ff-c42d75cff08b",
+      "slug": "accugps-t234-immediate-unit-1",
+      "name": "AccuGPS T-234 Tracker 1",
+      "visibility": "PRIVATE",
+      "purchaseLimits": [],
+      "pricingVariant": {
+        "id": "a6432390-c17a-47a3-91b7-000000000001",
+        "name": "Monthly",
+        "freeTrialDays": 0,
+        "fees": [
+          {
+            "id": "a6432390-c17a-47a3-81b7-000000000001",
+            "priceType": "FIXED_AMOUNT",
+            "fixedAmountOptions": {
+              "amount": "60"
+            },
+            "name": "T-234 Tracker Hardware",
+            "appliedAt": "FIRST_PAYMENT"
+          }
+        ],
+        "billingTerms": {
+          "billingCycle": {
+            "period": "MONTH",
+            "count": "1"
+          },
+          "startType": "ON_PURCHASE",
+          "endType": "UNTIL_CANCELLED"
+        },
+        "pricingStrategies": [
+          {
+            "flatRate": {
+              "amount": "9.99"
+            }
+          }
+        ],
+        "visible": true,
+        "categoryIds": []
+      }
+    },
+    {
+      "existing": false,
+      "id": "69bffe14-c108-463a-acc2-cee97375af1b",
+      "slug": "accugps-t234-immediate-unit-2",
+      "name": "AccuGPS T-234 Tracker 2",
+      "visibility": "PRIVATE",
+      "purchaseLimits": [],
+      "pricingVariant": {
+        "id": "a6432390-c17a-47a3-91b7-000000000002",
+        "name": "Monthly",
+        "freeTrialDays": 0,
+        "fees": [
+          {
+            "id": "a6432390-c17a-47a3-81b7-000000000002",
+            "priceType": "FIXED_AMOUNT",
+            "fixedAmountOptions": {
+              "amount": "60"
+            },
+            "name": "T-234 Tracker Hardware",
+            "appliedAt": "FIRST_PAYMENT"
+          }
+        ],
+        "billingTerms": {
+          "billingCycle": {
+            "period": "MONTH",
+            "count": "1"
+          },
+          "startType": "ON_PURCHASE",
+          "endType": "UNTIL_CANCELLED"
+        },
+        "pricingStrategies": [
+          {
+            "flatRate": {
+              "amount": "9.99"
+            }
+          }
+        ],
+        "visible": true,
+        "categoryIds": []
+      }
+    },
+    {
+      "existing": false,
+      "id": "532d57da-2984-4e60-bbdb-8248059a7abf",
+      "slug": "accugps-t234-immediate-unit-3",
+      "name": "AccuGPS T-234 Tracker 3",
+      "visibility": "PRIVATE",
+      "purchaseLimits": [],
+      "pricingVariant": {
+        "id": "a6432390-c17a-47a3-91b7-000000000003",
+        "name": "Monthly",
+        "freeTrialDays": 0,
+        "fees": [
+          {
+            "id": "a6432390-c17a-47a3-81b7-000000000003",
+            "priceType": "FIXED_AMOUNT",
+            "fixedAmountOptions": {
+              "amount": "60"
+            },
+            "name": "T-234 Tracker Hardware",
+            "appliedAt": "FIRST_PAYMENT"
+          }
+        ],
+        "billingTerms": {
+          "billingCycle": {
+            "period": "MONTH",
+            "count": "1"
+          },
+          "startType": "ON_PURCHASE",
+          "endType": "UNTIL_CANCELLED"
+        },
+        "pricingStrategies": [
+          {
+            "flatRate": {
+              "amount": "9.99"
+            }
+          }
+        ],
+        "visible": true,
+        "categoryIds": []
+      }
+    },
+    {
+      "existing": false,
+      "id": "cf3bbefa-9a9d-400d-97e1-de97240107a4",
+      "slug": "accugps-t234-immediate-unit-4",
+      "name": "AccuGPS T-234 Tracker 4",
+      "visibility": "PRIVATE",
+      "purchaseLimits": [],
+      "pricingVariant": {
+        "id": "a6432390-c17a-47a3-91b7-000000000004",
+        "name": "Monthly",
+        "freeTrialDays": 0,
+        "fees": [
+          {
+            "id": "a6432390-c17a-47a3-81b7-000000000004",
+            "priceType": "FIXED_AMOUNT",
+            "fixedAmountOptions": {
+              "amount": "60"
+            },
+            "name": "T-234 Tracker Hardware",
+            "appliedAt": "FIRST_PAYMENT"
+          }
+        ],
+        "billingTerms": {
+          "billingCycle": {
+            "period": "MONTH",
+            "count": "1"
+          },
+          "startType": "ON_PURCHASE",
+          "endType": "UNTIL_CANCELLED"
+        },
+        "pricingStrategies": [
+          {
+            "flatRate": {
+              "amount": "9.99"
+            }
+          }
+        ],
+        "visible": true,
+        "categoryIds": []
+      }
+    },
+    {
+      "existing": false,
+      "id": "580df4f0-ff52-4b18-bb04-8db25be2890d",
+      "slug": "accugps-t234-immediate-unit-5",
+      "name": "AccuGPS T-234 Tracker 5",
+      "visibility": "PRIVATE",
+      "purchaseLimits": [],
+      "pricingVariant": {
+        "id": "a6432390-c17a-47a3-91b7-000000000005",
+        "name": "Monthly",
+        "freeTrialDays": 0,
+        "fees": [
+          {
+            "id": "a6432390-c17a-47a3-81b7-000000000005",
+            "priceType": "FIXED_AMOUNT",
+            "fixedAmountOptions": {
+              "amount": "60"
+            },
+            "name": "T-234 Tracker Hardware",
+            "appliedAt": "FIRST_PAYMENT"
+          }
+        ],
+        "billingTerms": {
+          "billingCycle": {
+            "period": "MONTH",
+            "count": "1"
+          },
+          "startType": "ON_PURCHASE",
+          "endType": "UNTIL_CANCELLED"
+        },
+        "pricingStrategies": [
+          {
+            "flatRate": {
+              "amount": "9.99"
+            }
+          }
+        ],
+        "visible": true,
+        "categoryIds": []
+      }
+    },
+    {
+      "existing": false,
+      "id": "fde64b7e-60a4-4a4c-8475-cfb698d3ecfe",
+      "slug": "accugps-t234-immediate-unit-6",
+      "name": "AccuGPS T-234 Tracker 6",
+      "visibility": "PRIVATE",
+      "purchaseLimits": [],
+      "pricingVariant": {
+        "id": "a6432390-c17a-47a3-91b7-000000000006",
+        "name": "Monthly",
+        "freeTrialDays": 0,
+        "fees": [
+          {
+            "id": "a6432390-c17a-47a3-81b7-000000000006",
+            "priceType": "FIXED_AMOUNT",
+            "fixedAmountOptions": {
+              "amount": "60"
+            },
+            "name": "T-234 Tracker Hardware",
+            "appliedAt": "FIRST_PAYMENT"
+          }
+        ],
+        "billingTerms": {
+          "billingCycle": {
+            "period": "MONTH",
+            "count": "1"
+          },
+          "startType": "ON_PURCHASE",
+          "endType": "UNTIL_CANCELLED"
+        },
+        "pricingStrategies": [
+          {
+            "flatRate": {
+              "amount": "9.99"
+            }
+          }
+        ],
+        "visible": true,
+        "categoryIds": []
+      }
+    },
+    {
+      "existing": false,
+      "id": "4ebcb72b-17e8-4322-9709-1aa8436ed39e",
+      "slug": "accugps-t234-immediate-unit-7",
+      "name": "AccuGPS T-234 Tracker 7",
+      "visibility": "PRIVATE",
+      "purchaseLimits": [],
+      "pricingVariant": {
+        "id": "a6432390-c17a-47a3-91b7-000000000007",
+        "name": "Monthly",
+        "freeTrialDays": 0,
+        "fees": [
+          {
+            "id": "a6432390-c17a-47a3-81b7-000000000007",
+            "priceType": "FIXED_AMOUNT",
+            "fixedAmountOptions": {
+              "amount": "60"
+            },
+            "name": "T-234 Tracker Hardware",
+            "appliedAt": "FIRST_PAYMENT"
+          }
+        ],
+        "billingTerms": {
+          "billingCycle": {
+            "period": "MONTH",
+            "count": "1"
+          },
+          "startType": "ON_PURCHASE",
+          "endType": "UNTIL_CANCELLED"
+        },
+        "pricingStrategies": [
+          {
+            "flatRate": {
+              "amount": "9.99"
+            }
+          }
+        ],
+        "visible": true,
+        "categoryIds": []
+      }
+    },
+    {
+      "existing": false,
+      "id": "779b798d-8aae-4883-9fbb-8c8333e32129",
+      "slug": "accugps-t234-immediate-unit-8",
+      "name": "AccuGPS T-234 Tracker 8",
+      "visibility": "PRIVATE",
+      "purchaseLimits": [],
+      "pricingVariant": {
+        "id": "a6432390-c17a-47a3-91b7-000000000008",
+        "name": "Monthly",
+        "freeTrialDays": 0,
+        "fees": [
+          {
+            "id": "a6432390-c17a-47a3-81b7-000000000008",
+            "priceType": "FIXED_AMOUNT",
+            "fixedAmountOptions": {
+              "amount": "60"
+            },
+            "name": "T-234 Tracker Hardware",
+            "appliedAt": "FIRST_PAYMENT"
+          }
+        ],
+        "billingTerms": {
+          "billingCycle": {
+            "period": "MONTH",
+            "count": "1"
+          },
+          "startType": "ON_PURCHASE",
+          "endType": "UNTIL_CANCELLED"
+        },
+        "pricingStrategies": [
+          {
+            "flatRate": {
+              "amount": "9.99"
+            }
+          }
+        ],
+        "visible": true,
+        "categoryIds": []
+      }
+    },
+    {
+      "existing": false,
+      "id": "0fbb6c48-0b30-4865-ba4c-d0c37074ecb9",
+      "slug": "accugps-t234-immediate-unit-9",
+      "name": "AccuGPS T-234 Tracker 9",
+      "visibility": "PRIVATE",
+      "purchaseLimits": [],
+      "pricingVariant": {
+        "id": "a6432390-c17a-47a3-91b7-000000000009",
+        "name": "Monthly",
+        "freeTrialDays": 0,
+        "fees": [
+          {
+            "id": "a6432390-c17a-47a3-81b7-000000000009",
+            "priceType": "FIXED_AMOUNT",
+            "fixedAmountOptions": {
+              "amount": "60"
+            },
+            "name": "T-234 Tracker Hardware",
+            "appliedAt": "FIRST_PAYMENT"
+          }
+        ],
+        "billingTerms": {
+          "billingCycle": {
+            "period": "MONTH",
+            "count": "1"
+          },
+          "startType": "ON_PURCHASE",
+          "endType": "UNTIL_CANCELLED"
+        },
+        "pricingStrategies": [
+          {
+            "flatRate": {
+              "amount": "9.99"
+            }
+          }
+        ],
+        "visible": true,
+        "categoryIds": []
+      }
+    },
+    {
+      "existing": false,
+      "id": "d390c1c6-a81b-4445-85bf-06413a206b96",
+      "slug": "accugps-t234-immediate-unit-10",
+      "name": "AccuGPS T-234 Tracker 10",
+      "visibility": "PRIVATE",
+      "purchaseLimits": [],
+      "pricingVariant": {
+        "id": "a6432390-c17a-47a3-91b7-000000000010",
+        "name": "Monthly",
+        "freeTrialDays": 0,
+        "fees": [
+          {
+            "id": "a6432390-c17a-47a3-81b7-000000000010",
+            "priceType": "FIXED_AMOUNT",
+            "fixedAmountOptions": {
+              "amount": "60"
+            },
+            "name": "T-234 Tracker Hardware",
+            "appliedAt": "FIRST_PAYMENT"
+          }
+        ],
+        "billingTerms": {
+          "billingCycle": {
+            "period": "MONTH",
+            "count": "1"
+          },
+          "startType": "ON_PURCHASE",
+          "endType": "UNTIL_CANCELLED"
+        },
+        "pricingStrategies": [
+          {
+            "flatRate": {
+              "amount": "9.99"
+            }
+          }
+        ],
+        "visible": true,
+        "categoryIds": []
+      }
+    }
+  ]
+}

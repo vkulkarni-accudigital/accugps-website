@@ -1,0 +1,18 @@
+T-234 4G Asset Tracker, T234-01-001
+Current catalog summary, December 5, 2026. Not a manufacturer datasheet.
+Model / SKU: T-234 / T234-01-001. Identifies this product separately from the Magnetic and LTE trackers.
+Device type: Battery-powered 4G asset tracker. Track suitable equipment and assets without relying on vehicle power.
+Battery life: Up to 5 years. Catalog rating. Reporting frequency, reception, movement, and temperature affect actual runtime.
+Positioning: GPS, GLONASS, Galileo, BDS. Multiple satellite systems support positioning. A clear reception path still matters.
+Cellular connection: 4G. Confirm supported bands, network coverage, and provisioning for your deployment.
+Enclosure rating: IP67. Dust and water ingress rating in the current listing. Follow the supplied installation and sealing instructions.
+Geofence regions: Up to 64. Define supported location boundaries and configure notifications.
+Location storage: Up to 96,000 points. Catalog capacity. Confirm reporting and upload settings for your application.
+Bluetooth: Sensor and tag support. Confirm supported sensor models, pairing, accessories, and service before ordering.
+Dimensions: 4.25 × 2.56 × 1.38 in. Listed device size. Allow space for mounting and access.
+Weight: 200 g. Listed device weight, excluding any separate mounting hardware.
+Warranty: 1 year. See current terms and contact customer care for coverage details.
+Hardware: $60 per device. One-time charge at the first payment.
+Monthly service: $9.99/month per device. Starts at purchase and renews until canceled.
+Initial payment: $69.99 per device, before tax. Hardware and first month are charged together.
+https://www.accugps.com/customer-care

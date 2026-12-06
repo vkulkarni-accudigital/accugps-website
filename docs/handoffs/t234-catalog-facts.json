@@ -1,0 +1,286 @@
+{
+  "id": "27e201d3-4ad6-4d76-acc0-30ae611a8fdf",
+  "name": "AccuGPS T-234 4G Asset Tracker",
+  "slug": "accugps-t-234-4g-asset-tracker",
+  "visible": true,
+  "productType": "physical",
+  "description": "<p><strong>The AccuGPS T-234 4G Asset Tracker</strong> is built for businesses that demand precision, durability, and flexibility in asset management. With an IP67 waterproof rating, 5-year battery life, and real-time 4G tracking, the T-234 handles the toughest environments and the longest deployments without skipping a beat.</p><p>Set up to 64 geo-fence regions, store up to 96,000 location points for detailed historical oversight, and monitor driving behavior and speeding for safety compliance. Bluetooth connectivity supports temperature sensors and tags, making the T-234 a versatile solution for fleet management, car rentals, and logistics operations.</p><p>Includes <strong>1 full year of hardware and software</strong> in a single upfront price. After Year 1, continue on a flexible plan at $12.99/month or $129/year per device.</p>",
+  "sku": "T234-01-001",
+  "weight": 0,
+  "weightRange": {
+    "minValue": 0,
+    "maxValue": 0
+  },
+  "stock": {
+    "trackInventory": false,
+    "inStock": true,
+    "inventoryStatus": "IN_STOCK"
+  },
+  "price": {
+    "currency": "USD",
+    "price": 129,
+    "discountedPrice": 129,
+    "formatted": {
+      "price": "$129.00",
+      "discountedPrice": "$129.00"
+    }
+  },
+  "priceData": {
+    "currency": "USD",
+    "price": 129,
+    "discountedPrice": 129,
+    "formatted": {
+      "price": "$129.00",
+      "discountedPrice": "$129.00"
+    }
+  },
+  "convertedPriceData": {
+    "currency": "USD",
+    "price": 129,
+    "discountedPrice": 129,
+    "formatted": {
+      "price": "$129.00",
+      "discountedPrice": "$129.00"
+    }
+  },
+  "priceRange": {
+    "minValue": 129,
+    "maxValue": 129
+  },
+  "costRange": {
+    "minValue": 0,
+    "maxValue": 0
+  },
+  "additionalInfoSections": [
+    {
+      "title": "Why Choose It?",
+      "description": "<ul> \n <li><strong>IP67 waterproof rating</strong> built for all-weather, all-terrain deployments without compromise.</li> \n <li><strong>5-year battery life with monitor</strong> minimal maintenance, maximum uptime with built-in battery alerts.</li> \n <li><strong>64 geo-fence regions</strong> set boundaries and get notified the moment an asset crosses them.</li> \n</ul>"
+    },
+    {
+      "title": "Subscription Details",
+      "description": "<p><strong>Year 1:</strong> $129/device including hardware and full software access.</p> \n<p><strong>After Year 1:</strong> $12.99/month per device OR $129/year per device (software only). No hidden costs.</p>"
+    },
+    {
+      "title": "Key Features & Benefits",
+      "description": "<table> \n <tbody> \n  <tr> \n   <th>Feature</th> \n   <th>Benefit</th> \n  </tr> \n  <tr> \n   <td>Real-time tracking + 64 geo-fence regions</td> \n   <td>Full asset visibility with instant boundary alerts</td> \n  </tr> \n  <tr> \n   <td>96,000 location point storage</td> \n   <td>Detailed historical oversight for audits and reporting</td> \n  </tr> \n  <tr> \n   <td>5-year battery with monitor</td> \n   <td>Fewer interruptions, proactive charging alerts</td> \n  </tr> \n  <tr> \n   <td>IP67 waterproof</td> \n   <td>All-weather durability for outdoor and harsh environments</td> \n  </tr> \n  <tr> \n   <td>Driving behavior and speeding detection</td> \n   <td>Safety compliance and regulatory oversight built in</td> \n  </tr> \n  <tr> \n   <td>Bluetooth for temperature sensors and tags</td> \n   <td>Flexible integration for rental, cold chain, and logistics</td> \n  </tr> \n </tbody> \n</table>"
+    },
+    {
+      "title": "Use Case Snapshots",
+      "description": "<ul> \n <li><strong>Fleet management:</strong> Real-time location, geo-fencing, and driver behavior monitoring across your entire fleet.</li> \n <li><strong>Car rentals:</strong> Track vehicle location and usage without wiring. Bluetooth integration adds flexibility.</li> \n <li><strong>Logistics and supply chain:</strong> Monitor shipments with 96,000 location point storage and temperature sensor support.</li> \n</ul>"
+    },
+    {
+      "title": "Specs at a Glance",
+      "description": "<table> \n <tbody> \n  <tr> \n   <th>Specification</th> \n   <th>Details</th> \n  </tr> \n  <tr> \n   <td>Model</td> \n   <td>T-234</td> \n  </tr> \n  <tr> \n   <td>Battery life</td> \n   <td>5 years with battery monitor</td> \n  </tr> \n  <tr> \n   <td>Connectivity</td> \n   <td>4G, BDS, Bluetooth, Galileo, GLONASS, GPS</td> \n  </tr> \n  <tr> \n   <td>Water resistance</td> \n   <td>IP67</td> \n  </tr> \n  <tr> \n   <td>Geo-fence regions</td> \n   <td>64</td> \n  </tr> \n  <tr> \n   <td>Location storage</td> \n   <td>96,000 points</td> \n  </tr> \n  <tr> \n   <td>Dimensions</td> \n   <td>4.25 x 2.56 x 1.38 inches</td> \n  </tr> \n  <tr> \n   <td>Weight</td> \n   <td>200g</td> \n  </tr> \n  <tr> \n   <td>Warranty</td> \n   <td>1 Year</td> \n  </tr> \n  <tr> \n   <td>UPC</td> \n   <td>759687600101</td> \n  </tr> \n  <tr> \n   <td>ASIN</td> \n   <td>B0DPFX4HZV</td> \n  </tr> \n </tbody> \n</table>"
+    },
+    {
+      "title": "Return Policy",
+      "description": "<p>Return any product within <strong>30 days of delivery</strong>, defective or not, in new or slightly used condition. Contact info@accugps.com or (888) 519-9128 and we'll send a free, printable return label. Exchanges are accepted within the same window.</p>\n<p>Non-defective returns are subject to a 20% restocking fee, waived for items that arrive defective, damaged, or not as ordered. Refunds are processed within 3 days of receiving your return.</p>\n<p><strong>Note:</strong> Subscription and service fees are non-refundable once activated.</p>\n<p><a href=\"https://www.accugps.com/refund-policy\">Read our full return and refund policy</a>.</p>"
+    }
+  ],
+  "ribbons": [
+    {
+      "text": "New Arrival"
+    }
+  ],
+  "media": {
+    "mainMedia": {
+      "thumbnail": {
+        "url": "https://static.wixstatic.com/media/26736a_53347796afb24ee499835fe9f3c058e6~mv2.png/v1/fit/w_50,h_50,q_90/file.png",
+        "width": 50,
+        "height": 50
+      },
+      "mediaType": "image",
+      "title": "T234-01-hero.png",
+      "image": {
+        "url": "https://static.wixstatic.com/media/26736a_53347796afb24ee499835fe9f3c058e6~mv2.png/v1/fit/w_1000,h_1000,q_90/file.png",
+        "width": 1000,
+        "height": 1000
+      },
+      "id": "26736a_53347796afb24ee499835fe9f3c058e6~mv2.png"
+    },
+    "items": [
+      {
+        "thumbnail": {
+          "url": "https://static.wixstatic.com/media/26736a_53347796afb24ee499835fe9f3c058e6~mv2.png/v1/fit/w_50,h_50,q_90/file.png",
+          "width": 50,
+          "height": 50
+        },
+        "mediaType": "image",
+        "title": "T234-01-hero.png",
+        "image": {
+          "url": "https://static.wixstatic.com/media/26736a_53347796afb24ee499835fe9f3c058e6~mv2.png/v1/fit/w_1000,h_1000,q_90/file.png",
+          "width": 1000,
+          "height": 1000
+        },
+        "id": "26736a_53347796afb24ee499835fe9f3c058e6~mv2.png"
+      },
+      {
+        "thumbnail": {
+          "url": "https://static.wixstatic.com/media/26736a_ea69d172c95348ef9fcd068b7d33121c~mv2.png/v1/fit/w_50,h_50,q_90/file.png",
+          "width": 50,
+          "height": 50
+        },
+        "mediaType": "image",
+        "title": "T234-04-mobile-app.png",
+        "image": {
+          "url": "https://static.wixstatic.com/media/26736a_ea69d172c95348ef9fcd068b7d33121c~mv2.png/v1/fit/w_1000,h_1000,q_90/file.png",
+          "width": 1000,
+          "height": 1000
+        },
+        "id": "26736a_ea69d172c95348ef9fcd068b7d33121c~mv2.png"
+      },
+      {
+        "thumbnail": {
+          "url": "https://static.wixstatic.com/media/26736a_9345432defa7437793a05b066d963b7f~mv2.png/v1/fit/w_50,h_50,q_90/file.png",
+          "width": 50,
+          "height": 50
+        },
+        "mediaType": "image",
+        "title": "T234-06-whats-included.png",
+        "image": {
+          "url": "https://static.wixstatic.com/media/26736a_9345432defa7437793a05b066d963b7f~mv2.png/v1/fit/w_1000,h_1000,q_90/file.png",
+          "width": 1000,
+          "height": 1000
+        },
+        "id": "26736a_9345432defa7437793a05b066d963b7f~mv2.png"
+      },
+      {
+        "thumbnail": {
+          "url": "https://static.wixstatic.com/media/26736a_862da4e8ce5c487fac3d6bccf7260774~mv2.png/v1/fit/w_50,h_50,q_90/file.png",
+          "width": 50,
+          "height": 50
+        },
+        "mediaType": "image",
+        "title": "T234-03-dashboard.png",
+        "image": {
+          "url": "https://static.wixstatic.com/media/26736a_862da4e8ce5c487fac3d6bccf7260774~mv2.png/v1/fit/w_1000,h_1000,q_90/file.png",
+          "width": 1000,
+          "height": 1000
+        },
+        "id": "26736a_862da4e8ce5c487fac3d6bccf7260774~mv2.png"
+      },
+      {
+        "thumbnail": {
+          "url": "https://static.wixstatic.com/media/26736a_0f3be636225647e1a79ce14c06a2f255~mv2.png/v1/fit/w_50,h_50,q_90/file.png",
+          "width": 50,
+          "height": 50
+        },
+        "mediaType": "image",
+        "title": "T234-05-use-case.png",
+        "image": {
+          "url": "https://static.wixstatic.com/media/26736a_0f3be636225647e1a79ce14c06a2f255~mv2.png/v1/fit/w_1000,h_1000,q_90/file.png",
+          "width": 1000,
+          "height": 1000
+        },
+        "id": "26736a_0f3be636225647e1a79ce14c06a2f255~mv2.png"
+      },
+      {
+        "thumbnail": {
+          "url": "https://static.wixstatic.com/media/26736a_93f53be72ccd48758d5e93d0234c1337f002.jpg/v1/fit/w_50,h_50,q_90/file.jpg",
+          "width": 50,
+          "height": 50
+        },
+        "mediaType": "video",
+        "title": "AccuGPS T-234 Live Tracking Motion.mp4",
+        "video": {
+          "files": [
+            {
+              "url": "https://video.wixstatic.com/video/26736a_93f53be72ccd48758d5e93d0234c1337/720p/mp4/file.mp4",
+              "width": 1000,
+              "height": 1000,
+              "format": "mp4"
+            },
+            {
+              "url": "https://video.wixstatic.com/video/26736a_93f53be72ccd48758d5e93d0234c1337/480p/mp4/file.mp4",
+              "width": 480,
+              "height": 480,
+              "format": "mp4"
+            },
+            {
+              "url": "https://video.wixstatic.com/video/26736a_93f53be72ccd48758d5e93d0234c1337/360p/mp4/file.mp4",
+              "width": 360,
+              "height": 360,
+              "format": "mp4"
+            }
+          ],
+          "stillFrameMediaId": "26736a_93f53be72ccd48758d5e93d0234c1337f002.jpg"
+        },
+        "id": "26736a_93f53be72ccd48758d5e93d0234c1337"
+      },
+      {
+        "thumbnail": {
+          "url": "https://static.wixstatic.com/media/26736a_437d0ea5288e4d7bba0fd42fb54dbfb9f002.jpg/v1/fit/w_50,h_50,q_90/file.jpg",
+          "width": 50,
+          "height": 50
+        },
+        "mediaType": "video",
+        "title": "AccuGPS T-234 Battery Motion.mp4",
+        "video": {
+          "files": [
+            {
+              "url": "https://video.wixstatic.com/video/26736a_437d0ea5288e4d7bba0fd42fb54dbfb9/720p/mp4/file.mp4",
+              "width": 1000,
+              "height": 1000,
+              "format": "mp4"
+            },
+            {
+              "url": "https://video.wixstatic.com/video/26736a_437d0ea5288e4d7bba0fd42fb54dbfb9/480p/mp4/file.mp4",
+              "width": 480,
+              "height": 480,
+              "format": "mp4"
+            },
+            {
+              "url": "https://video.wixstatic.com/video/26736a_437d0ea5288e4d7bba0fd42fb54dbfb9/360p/mp4/file.mp4",
+              "width": 360,
+              "height": 360,
+              "format": "mp4"
+            }
+          ],
+          "stillFrameMediaId": "26736a_437d0ea5288e4d7bba0fd42fb54dbfb9f002.jpg"
+        },
+        "id": "26736a_437d0ea5288e4d7bba0fd42fb54dbfb9"
+      }
+    ]
+  },
+  "customTextFields": [],
+  "manageVariants": false,
+  "productOptions": [],
+  "productPageUrl": {
+    "base": "https://www.accugps.com/",
+    "path": "/product-page/accugps-t-234-4g-asset-tracker"
+  },
+  "numericId": "1787084282743000",
+  "inventoryItemId": "d81dfe2c-b529-b289-533f-cf519ee57020",
+  "discount": {
+    "type": "NONE",
+    "value": 0
+  },
+  "collectionIds": [
+    "e0427cb0-5888-5940-c6d7-de9a36088432",
+    "00000000-000000-000000-000000000001"
+  ],
+  "variants": [],
+  "lastUpdated": "2026-09-28T17:09:38.329Z",
+  "createdDate": "2026-08-18T20:18:02.743Z",
+  "seoData": {
+    "tags": [
+      {
+        "type": "meta",
+        "props": {
+          "name": "description",
+          "content": "4G LTE asset tracker with a 5-year battery and IP67 waterproof rating. Track trailers, equipment and generators in real time, with theft alerts."
+        },
+        "children": "",
+        "custom": false,
+        "disabled": false
+      }
+    ],
+    "settings": {
+      "preventAutoRedirect": false,
+      "keywords": []
+    }
+  },
+  "ribbon": "New Arrival",
+  "brand": "AccuGPS",
+  "exportProductId": "product_27e201d3-4ad6-4d76-acc0-30ae611a8fdf"
+}

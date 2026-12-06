@@ -1,0 +1,1072 @@
+[
+  {
+    "quantity": 1,
+    "cartId": "f65690e6-35be-4e30-b23d-b64041cc4252",
+    "subtotal": {
+      "amount": "9.99",
+      "convertedAmount": "9.99"
+    },
+    "lines": [
+      {
+        "id": "00000000-0000-0000-0000-000000000001",
+        "quantity": {
+          "confirmedQuantity": 1,
+          "requestedQuantity": 1,
+          "availableQuantity": 1,
+          "fixedQuantity": true
+        },
+        "pricing": {
+          "unitPrice": {
+            "amount": "9.99",
+            "convertedAmount": "9.99"
+          },
+          "totalPrice": {
+            "amount": "9.99",
+            "convertedAmount": "9.99"
+          },
+          "priceUndetermined": false,
+          "breakdown": {
+            "fullPrice": {
+              "amount": "9.99",
+              "convertedAmount": "9.99"
+            },
+            "salePrice": {
+              "amount": "9.99",
+              "convertedAmount": "9.99"
+            },
+            "totalModifiersPrice": {
+              "amount": "0",
+              "convertedAmount": "0"
+            },
+            "fullPriceBeforeModifiers": "9.99",
+            "salePriceBeforeModifiers": "9.99"
+          }
+        },
+        "fees": [
+          {
+            "code": "a6432390-c17a-47a3-81b7-000000000001",
+            "name": "T-234 Tracker Hardware",
+            "price": "60",
+            "taxDetails": {
+              "taxable": true
+            },
+            "subscriptionCycles": 1
+          }
+        ],
+        "subscription": {
+          "subscriptionSettings": {
+            "frequency": "MONTH",
+            "interval": 1,
+            "autoRenewal": true,
+            "enableCustomerCancellation": true,
+            "productPeriodAlignment": "ALIGNED_WITH_BILLING_PERIOD",
+            "cyclePriceOverrides": []
+          },
+          "description": {
+            "original": "One T-234 tracker: $60 hardware plus $9.99 first month. Then $9.99/month until canceled. Each device has its own subscription.",
+            "translated": "One T-234 tracker: $60 hardware plus $9.99 first month. Then $9.99/month until canceled. Each device has its own subscription."
+          }
+        }
+      }
+    ],
+    "deleted": true
+  },
+  {
+    "quantity": 6,
+    "cartId": "d265366d-6529-448d-94b6-3ed2d1b3cea0",
+    "subtotal": {
+      "amount": "59.94",
+      "convertedAmount": "59.94"
+    },
+    "lines": [
+      {
+        "id": "00000000-0000-0000-0000-000000000001",
+        "quantity": {
+          "confirmedQuantity": 1,
+          "requestedQuantity": 1,
+          "availableQuantity": 1,
+          "fixedQuantity": true
+        },
+        "pricing": {
+          "unitPrice": {
+            "amount": "9.99",
+            "convertedAmount": "9.99"
+          },
+          "totalPrice": {
+            "amount": "9.99",
+            "convertedAmount": "9.99"
+          },
+          "priceUndetermined": false,
+          "breakdown": {
+            "fullPrice": {
+              "amount": "9.99",
+              "convertedAmount": "9.99"
+            },
+            "salePrice": {
+              "amount": "9.99",
+              "convertedAmount": "9.99"
+            },
+            "totalModifiersPrice": {
+              "amount": "0",
+              "convertedAmount": "0"
+            },
+            "fullPriceBeforeModifiers": "9.99",
+            "salePriceBeforeModifiers": "9.99"
+          }
+        },
+        "fees": [
+          {
+            "code": "a6432390-c17a-47a3-81b7-000000000001",
+            "name": "T-234 Tracker Hardware",
+            "price": "60",
+            "taxDetails": {
+              "taxable": true
+            },
+            "subscriptionCycles": 1
+          }
+        ],
+        "subscription": {
+          "subscriptionSettings": {
+            "frequency": "MONTH",
+            "interval": 1,
+            "autoRenewal": true,
+            "enableCustomerCancellation": true,
+            "productPeriodAlignment": "ALIGNED_WITH_BILLING_PERIOD",
+            "cyclePriceOverrides": []
+          },
+          "description": {
+            "original": "One T-234 tracker: $60 hardware plus $9.99 first month. Then $9.99/month until canceled. Each device has its own subscription.",
+            "translated": "One T-234 tracker: $60 hardware plus $9.99 first month. Then $9.99/month until canceled. Each device has its own subscription."
+          }
+        }
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000002",
+        "quantity": {
+          "confirmedQuantity": 1,
+          "requestedQuantity": 1,
+          "availableQuantity": 1,
+          "fixedQuantity": true
+        },
+        "pricing": {
+          "unitPrice": {
+            "amount": "9.99",
+            "convertedAmount": "9.99"
+          },
+          "totalPrice": {
+            "amount": "9.99",
+            "convertedAmount": "9.99"
+          },
+          "priceUndetermined": false,
+          "breakdown": {
+            "fullPrice": {
+              "amount": "9.99",
+              "convertedAmount": "9.99"
+            },
+            "salePrice": {
+              "amount": "9.99",
+              "convertedAmount": "9.99"
+            },
+            "totalModifiersPrice": {
+              "amount": "0",
+              "convertedAmount": "0"
+            },
+            "fullPriceBeforeModifiers": "9.99",
+            "salePriceBeforeModifiers": "9.99"
+          }
+        },
+        "fees": [
+          {
+            "code": "a6432390-c17a-47a3-81b7-000000000002",
+            "name": "T-234 Tracker Hardware",
+            "price": "60",
+            "taxDetails": {
+              "taxable": true
+            },
+            "subscriptionCycles": 1
+          }
+        ],
+        "subscription": {
+          "subscriptionSettings": {
+            "frequency": "MONTH",
+            "interval": 1,
+            "autoRenewal": true,
+            "enableCustomerCancellation": true,
+            "productPeriodAlignment": "ALIGNED_WITH_BILLING_PERIOD",
+            "cyclePriceOverrides": []
+          },
+          "description": {
+            "original": "One T-234 tracker: $60 hardware plus $9.99 first month. Then $9.99/month until canceled. Each device has its own subscription.",
+            "translated": "One T-234 tracker: $60 hardware plus $9.99 first month. Then $9.99/month until canceled. Each device has its own subscription."
+          }
+        }
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000003",
+        "quantity": {
+          "confirmedQuantity": 1,
+          "requestedQuantity": 1,
+          "availableQuantity": 1,
+          "fixedQuantity": true
+        },
+        "pricing": {
+          "unitPrice": {
+            "amount": "9.99",
+            "convertedAmount": "9.99"
+          },
+          "totalPrice": {
+            "amount": "9.99",
+            "convertedAmount": "9.99"
+          },
+          "priceUndetermined": false,
+          "breakdown": {
+            "fullPrice": {
+              "amount": "9.99",
+              "convertedAmount": "9.99"
+            },
+            "salePrice": {
+              "amount": "9.99",
+              "convertedAmount": "9.99"
+            },
+            "totalModifiersPrice": {
+              "amount": "0",
+              "convertedAmount": "0"
+            },
+            "fullPriceBeforeModifiers": "9.99",
+            "salePriceBeforeModifiers": "9.99"
+          }
+        },
+        "fees": [
+          {
+            "code": "a6432390-c17a-47a3-81b7-000000000003",
+            "name": "T-234 Tracker Hardware",
+            "price": "60",
+            "taxDetails": {
+              "taxable": true
+            },
+            "subscriptionCycles": 1
+          }
+        ],
+        "subscription": {
+          "subscriptionSettings": {
+            "frequency": "MONTH",
+            "interval": 1,
+            "autoRenewal": true,
+            "enableCustomerCancellation": true,
+            "productPeriodAlignment": "ALIGNED_WITH_BILLING_PERIOD",
+            "cyclePriceOverrides": []
+          },
+          "description": {
+            "original": "One T-234 tracker: $60 hardware plus $9.99 first month. Then $9.99/month until canceled. Each device has its own subscription.",
+            "translated": "One T-234 tracker: $60 hardware plus $9.99 first month. Then $9.99/month until canceled. Each device has its own subscription."
+          }
+        }
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000004",
+        "quantity": {
+          "confirmedQuantity": 1,
+          "requestedQuantity": 1,
+          "availableQuantity": 1,
+          "fixedQuantity": true
+        },
+        "pricing": {
+          "unitPrice": {
+            "amount": "9.99",
+            "convertedAmount": "9.99"
+          },
+          "totalPrice": {
+            "amount": "9.99",
+            "convertedAmount": "9.99"
+          },
+          "priceUndetermined": false,
+          "breakdown": {
+            "fullPrice": {
+              "amount": "9.99",
+              "convertedAmount": "9.99"
+            },
+            "salePrice": {
+              "amount": "9.99",
+              "convertedAmount": "9.99"
+            },
+            "totalModifiersPrice": {
+              "amount": "0",
+              "convertedAmount": "0"
+            },
+            "fullPriceBeforeModifiers": "9.99",
+            "salePriceBeforeModifiers": "9.99"
+          }
+        },
+        "fees": [
+          {
+            "code": "a6432390-c17a-47a3-81b7-000000000004",
+            "name": "T-234 Tracker Hardware",
+            "price": "60",
+            "taxDetails": {
+              "taxable": true
+            },
+            "subscriptionCycles": 1
+          }
+        ],
+        "subscription": {
+          "subscriptionSettings": {
+            "frequency": "MONTH",
+            "interval": 1,
+            "autoRenewal": true,
+            "enableCustomerCancellation": true,
+            "productPeriodAlignment": "ALIGNED_WITH_BILLING_PERIOD",
+            "cyclePriceOverrides": []
+          },
+          "description": {
+            "original": "One T-234 tracker: $60 hardware plus $9.99 first month. Then $9.99/month until canceled. Each device has its own subscription.",
+            "translated": "One T-234 tracker: $60 hardware plus $9.99 first month. Then $9.99/month until canceled. Each device has its own subscription."
+          }
+        }
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000005",
+        "quantity": {
+          "confirmedQuantity": 1,
+          "requestedQuantity": 1,
+          "availableQuantity": 1,
+          "fixedQuantity": true
+        },
+        "pricing": {
+          "unitPrice": {
+            "amount": "9.99",
+            "convertedAmount": "9.99"
+          },
+          "totalPrice": {
+            "amount": "9.99",
+            "convertedAmount": "9.99"
+          },
+          "priceUndetermined": false,
+          "breakdown": {
+            "fullPrice": {
+              "amount": "9.99",
+              "convertedAmount": "9.99"
+            },
+            "salePrice": {
+              "amount": "9.99",
+              "convertedAmount": "9.99"
+            },
+            "totalModifiersPrice": {
+              "amount": "0",
+              "convertedAmount": "0"
+            },
+            "fullPriceBeforeModifiers": "9.99",
+            "salePriceBeforeModifiers": "9.99"
+          }
+        },
+        "fees": [
+          {
+            "code": "a6432390-c17a-47a3-81b7-000000000005",
+            "name": "T-234 Tracker Hardware",
+            "price": "60",
+            "taxDetails": {
+              "taxable": true
+            },
+            "subscriptionCycles": 1
+          }
+        ],
+        "subscription": {
+          "subscriptionSettings": {
+            "frequency": "MONTH",
+            "interval": 1,
+            "autoRenewal": true,
+            "enableCustomerCancellation": true,
+            "productPeriodAlignment": "ALIGNED_WITH_BILLING_PERIOD",
+            "cyclePriceOverrides": []
+          },
+          "description": {
+            "original": "One T-234 tracker: $60 hardware plus $9.99 first month. Then $9.99/month until canceled. Each device has its own subscription.",
+            "translated": "One T-234 tracker: $60 hardware plus $9.99 first month. Then $9.99/month until canceled. Each device has its own subscription."
+          }
+        }
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000006",
+        "quantity": {
+          "confirmedQuantity": 1,
+          "requestedQuantity": 1,
+          "availableQuantity": 1,
+          "fixedQuantity": true
+        },
+        "pricing": {
+          "unitPrice": {
+            "amount": "9.99",
+            "convertedAmount": "9.99"
+          },
+          "totalPrice": {
+            "amount": "9.99",
+            "convertedAmount": "9.99"
+          },
+          "priceUndetermined": false,
+          "breakdown": {
+            "fullPrice": {
+              "amount": "9.99",
+              "convertedAmount": "9.99"
+            },
+            "salePrice": {
+              "amount": "9.99",
+              "convertedAmount": "9.99"
+            },
+            "totalModifiersPrice": {
+              "amount": "0",
+              "convertedAmount": "0"
+            },
+            "fullPriceBeforeModifiers": "9.99",
+            "salePriceBeforeModifiers": "9.99"
+          }
+        },
+        "fees": [
+          {
+            "code": "a6432390-c17a-47a3-81b7-000000000006",
+            "name": "T-234 Tracker Hardware",
+            "price": "60",
+            "taxDetails": {
+              "taxable": true
+            },
+            "subscriptionCycles": 1
+          }
+        ],
+        "subscription": {
+          "subscriptionSettings": {
+            "frequency": "MONTH",
+            "interval": 1,
+            "autoRenewal": true,
+            "enableCustomerCancellation": true,
+            "productPeriodAlignment": "ALIGNED_WITH_BILLING_PERIOD",
+            "cyclePriceOverrides": []
+          },
+          "description": {
+            "original": "One T-234 tracker: $60 hardware plus $9.99 first month. Then $9.99/month until canceled. Each device has its own subscription.",
+            "translated": "One T-234 tracker: $60 hardware plus $9.99 first month. Then $9.99/month until canceled. Each device has its own subscription."
+          }
+        }
+      }
+    ],
+    "deleted": true
+  },
+  {
+    "quantity": 10,
+    "cartId": "85aca249-57b6-4b02-88f9-e7fc708cafcf",
+    "subtotal": {
+      "amount": "99.9",
+      "convertedAmount": "99.9"
+    },
+    "lines": [
+      {
+        "id": "00000000-0000-0000-0000-000000000001",
+        "quantity": {
+          "confirmedQuantity": 1,
+          "requestedQuantity": 1,
+          "availableQuantity": 1,
+          "fixedQuantity": true
+        },
+        "pricing": {
+          "unitPrice": {
+            "amount": "9.99",
+            "convertedAmount": "9.99"
+          },
+          "totalPrice": {
+            "amount": "9.99",
+            "convertedAmount": "9.99"
+          },
+          "priceUndetermined": false,
+          "breakdown": {
+            "fullPrice": {
+              "amount": "9.99",
+              "convertedAmount": "9.99"
+            },
+            "salePrice": {
+              "amount": "9.99",
+              "convertedAmount": "9.99"
+            },
+            "totalModifiersPrice": {
+              "amount": "0",
+              "convertedAmount": "0"
+            },
+            "fullPriceBeforeModifiers": "9.99",
+            "salePriceBeforeModifiers": "9.99"
+          }
+        },
+        "fees": [
+          {
+            "code": "a6432390-c17a-47a3-81b7-000000000001",
+            "name": "T-234 Tracker Hardware",
+            "price": "60",
+            "taxDetails": {
+              "taxable": true
+            },
+            "subscriptionCycles": 1
+          }
+        ],
+        "subscription": {
+          "subscriptionSettings": {
+            "frequency": "MONTH",
+            "interval": 1,
+            "autoRenewal": true,
+            "enableCustomerCancellation": true,
+            "productPeriodAlignment": "ALIGNED_WITH_BILLING_PERIOD",
+            "cyclePriceOverrides": []
+          },
+          "description": {
+            "original": "One T-234 tracker: $60 hardware plus $9.99 first month. Then $9.99/month until canceled. Each device has its own subscription.",
+            "translated": "One T-234 tracker: $60 hardware plus $9.99 first month. Then $9.99/month until canceled. Each device has its own subscription."
+          }
+        }
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000002",
+        "quantity": {
+          "confirmedQuantity": 1,
+          "requestedQuantity": 1,
+          "availableQuantity": 1,
+          "fixedQuantity": true
+        },
+        "pricing": {
+          "unitPrice": {
+            "amount": "9.99",
+            "convertedAmount": "9.99"
+          },
+          "totalPrice": {
+            "amount": "9.99",
+            "convertedAmount": "9.99"
+          },
+          "priceUndetermined": false,
+          "breakdown": {
+            "fullPrice": {
+              "amount": "9.99",
+              "convertedAmount": "9.99"
+            },
+            "salePrice": {
+              "amount": "9.99",
+              "convertedAmount": "9.99"
+            },
+            "totalModifiersPrice": {
+              "amount": "0",
+              "convertedAmount": "0"
+            },
+            "fullPriceBeforeModifiers": "9.99",
+            "salePriceBeforeModifiers": "9.99"
+          }
+        },
+        "fees": [
+          {
+            "code": "a6432390-c17a-47a3-81b7-000000000002",
+            "name": "T-234 Tracker Hardware",
+            "price": "60",
+            "taxDetails": {
+              "taxable": true
+            },
+            "subscriptionCycles": 1
+          }
+        ],
+        "subscription": {
+          "subscriptionSettings": {
+            "frequency": "MONTH",
+            "interval": 1,
+            "autoRenewal": true,
+            "enableCustomerCancellation": true,
+            "productPeriodAlignment": "ALIGNED_WITH_BILLING_PERIOD",
+            "cyclePriceOverrides": []
+          },
+          "description": {
+            "original": "One T-234 tracker: $60 hardware plus $9.99 first month. Then $9.99/month until canceled. Each device has its own subscription.",
+            "translated": "One T-234 tracker: $60 hardware plus $9.99 first month. Then $9.99/month until canceled. Each device has its own subscription."
+          }
+        }
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000003",
+        "quantity": {
+          "confirmedQuantity": 1,
+          "requestedQuantity": 1,
+          "availableQuantity": 1,
+          "fixedQuantity": true
+        },
+        "pricing": {
+          "unitPrice": {
+            "amount": "9.99",
+            "convertedAmount": "9.99"
+          },
+          "totalPrice": {
+            "amount": "9.99",
+            "convertedAmount": "9.99"
+          },
+          "priceUndetermined": false,
+          "breakdown": {
+            "fullPrice": {
+              "amount": "9.99",
+              "convertedAmount": "9.99"
+            },
+            "salePrice": {
+              "amount": "9.99",
+              "convertedAmount": "9.99"
+            },
+            "totalModifiersPrice": {
+              "amount": "0",
+              "convertedAmount": "0"
+            },
+            "fullPriceBeforeModifiers": "9.99",
+            "salePriceBeforeModifiers": "9.99"
+          }
+        },
+        "fees": [
+          {
+            "code": "a6432390-c17a-47a3-81b7-000000000003",
+            "name": "T-234 Tracker Hardware",
+            "price": "60",
+            "taxDetails": {
+              "taxable": true
+            },
+            "subscriptionCycles": 1
+          }
+        ],
+        "subscription": {
+          "subscriptionSettings": {
+            "frequency": "MONTH",
+            "interval": 1,
+            "autoRenewal": true,
+            "enableCustomerCancellation": true,
+            "productPeriodAlignment": "ALIGNED_WITH_BILLING_PERIOD",
+            "cyclePriceOverrides": []
+          },
+          "description": {
+            "original": "One T-234 tracker: $60 hardware plus $9.99 first month. Then $9.99/month until canceled. Each device has its own subscription.",
+            "translated": "One T-234 tracker: $60 hardware plus $9.99 first month. Then $9.99/month until canceled. Each device has its own subscription."
+          }
+        }
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000004",
+        "quantity": {
+          "confirmedQuantity": 1,
+          "requestedQuantity": 1,
+          "availableQuantity": 1,
+          "fixedQuantity": true
+        },
+        "pricing": {
+          "unitPrice": {
+            "amount": "9.99",
+            "convertedAmount": "9.99"
+          },
+          "totalPrice": {
+            "amount": "9.99",
+            "convertedAmount": "9.99"
+          },
+          "priceUndetermined": false,
+          "breakdown": {
+            "fullPrice": {
+              "amount": "9.99",
+              "convertedAmount": "9.99"
+            },
+            "salePrice": {
+              "amount": "9.99",
+              "convertedAmount": "9.99"
+            },
+            "totalModifiersPrice": {
+              "amount": "0",
+              "convertedAmount": "0"
+            },
+            "fullPriceBeforeModifiers": "9.99",
+            "salePriceBeforeModifiers": "9.99"
+          }
+        },
+        "fees": [
+          {
+            "code": "a6432390-c17a-47a3-81b7-000000000004",
+            "name": "T-234 Tracker Hardware",
+            "price": "60",
+            "taxDetails": {
+              "taxable": true
+            },
+            "subscriptionCycles": 1
+          }
+        ],
+        "subscription": {
+          "subscriptionSettings": {
+            "frequency": "MONTH",
+            "interval": 1,
+            "autoRenewal": true,
+            "enableCustomerCancellation": true,
+            "productPeriodAlignment": "ALIGNED_WITH_BILLING_PERIOD",
+            "cyclePriceOverrides": []
+          },
+          "description": {
+            "original": "One T-234 tracker: $60 hardware plus $9.99 first month. Then $9.99/month until canceled. Each device has its own subscription.",
+            "translated": "One T-234 tracker: $60 hardware plus $9.99 first month. Then $9.99/month until canceled. Each device has its own subscription."
+          }
+        }
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000005",
+        "quantity": {
+          "confirmedQuantity": 1,
+          "requestedQuantity": 1,
+          "availableQuantity": 1,
+          "fixedQuantity": true
+        },
+        "pricing": {
+          "unitPrice": {
+            "amount": "9.99",
+            "convertedAmount": "9.99"
+          },
+          "totalPrice": {
+            "amount": "9.99",
+            "convertedAmount": "9.99"
+          },
+          "priceUndetermined": false,
+          "breakdown": {
+            "fullPrice": {
+              "amount": "9.99",
+              "convertedAmount": "9.99"
+            },
+            "salePrice": {
+              "amount": "9.99",
+              "convertedAmount": "9.99"
+            },
+            "totalModifiersPrice": {
+              "amount": "0",
+              "convertedAmount": "0"
+            },
+            "fullPriceBeforeModifiers": "9.99",
+            "salePriceBeforeModifiers": "9.99"
+          }
+        },
+        "fees": [
+          {
+            "code": "a6432390-c17a-47a3-81b7-000000000005",
+            "name": "T-234 Tracker Hardware",
+            "price": "60",
+            "taxDetails": {
+              "taxable": true
+            },
+            "subscriptionCycles": 1
+          }
+        ],
+        "subscription": {
+          "subscriptionSettings": {
+            "frequency": "MONTH",
+            "interval": 1,
+            "autoRenewal": true,
+            "enableCustomerCancellation": true,
+            "productPeriodAlignment": "ALIGNED_WITH_BILLING_PERIOD",
+            "cyclePriceOverrides": []
+          },
+          "description": {
+            "original": "One T-234 tracker: $60 hardware plus $9.99 first month. Then $9.99/month until canceled. Each device has its own subscription.",
+            "translated": "One T-234 tracker: $60 hardware plus $9.99 first month. Then $9.99/month until canceled. Each device has its own subscription."
+          }
+        }
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000006",
+        "quantity": {
+          "confirmedQuantity": 1,
+          "requestedQuantity": 1,
+          "availableQuantity": 1,
+          "fixedQuantity": true
+        },
+        "pricing": {
+          "unitPrice": {
+            "amount": "9.99",
+            "convertedAmount": "9.99"
+          },
+          "totalPrice": {
+            "amount": "9.99",
+            "convertedAmount": "9.99"
+          },
+          "priceUndetermined": false,
+          "breakdown": {
+            "fullPrice": {
+              "amount": "9.99",
+              "convertedAmount": "9.99"
+            },
+            "salePrice": {
+              "amount": "9.99",
+              "convertedAmount": "9.99"
+            },
+            "totalModifiersPrice": {
+              "amount": "0",
+              "convertedAmount": "0"
+            },
+            "fullPriceBeforeModifiers": "9.99",
+            "salePriceBeforeModifiers": "9.99"
+          }
+        },
+        "fees": [
+          {
+            "code": "a6432390-c17a-47a3-81b7-000000000006",
+            "name": "T-234 Tracker Hardware",
+            "price": "60",
+            "taxDetails": {
+              "taxable": true
+            },
+            "subscriptionCycles": 1
+          }
+        ],
+        "subscription": {
+          "subscriptionSettings": {
+            "frequency": "MONTH",
+            "interval": 1,
+            "autoRenewal": true,
+            "enableCustomerCancellation": true,
+            "productPeriodAlignment": "ALIGNED_WITH_BILLING_PERIOD",
+            "cyclePriceOverrides": []
+          },
+          "description": {
+            "original": "One T-234 tracker: $60 hardware plus $9.99 first month. Then $9.99/month until canceled. Each device has its own subscription.",
+            "translated": "One T-234 tracker: $60 hardware plus $9.99 first month. Then $9.99/month until canceled. Each device has its own subscription."
+          }
+        }
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000007",
+        "quantity": {
+          "confirmedQuantity": 1,
+          "requestedQuantity": 1,
+          "availableQuantity": 1,
+          "fixedQuantity": true
+        },
+        "pricing": {
+          "unitPrice": {
+            "amount": "9.99",
+            "convertedAmount": "9.99"
+          },
+          "totalPrice": {
+            "amount": "9.99",
+            "convertedAmount": "9.99"
+          },
+          "priceUndetermined": false,
+          "breakdown": {
+            "fullPrice": {
+              "amount": "9.99",
+              "convertedAmount": "9.99"
+            },
+            "salePrice": {
+              "amount": "9.99",
+              "convertedAmount": "9.99"
+            },
+            "totalModifiersPrice": {
+              "amount": "0",
+              "convertedAmount": "0"
+            },
+            "fullPriceBeforeModifiers": "9.99",
+            "salePriceBeforeModifiers": "9.99"
+          }
+        },
+        "fees": [
+          {
+            "code": "a6432390-c17a-47a3-81b7-000000000007",
+            "name": "T-234 Tracker Hardware",
+            "price": "60",
+            "taxDetails": {
+              "taxable": true
+            },
+            "subscriptionCycles": 1
+          }
+        ],
+        "subscription": {
+          "subscriptionSettings": {
+            "frequency": "MONTH",
+            "interval": 1,
+            "autoRenewal": true,
+            "enableCustomerCancellation": true,
+            "productPeriodAlignment": "ALIGNED_WITH_BILLING_PERIOD",
+            "cyclePriceOverrides": []
+          },
+          "description": {
+            "original": "One T-234 tracker: $60 hardware plus $9.99 first month. Then $9.99/month until canceled. Each device has its own subscription.",
+            "translated": "One T-234 tracker: $60 hardware plus $9.99 first month. Then $9.99/month until canceled. Each device has its own subscription."
+          }
+        }
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000008",
+        "quantity": {
+          "confirmedQuantity": 1,
+          "requestedQuantity": 1,
+          "availableQuantity": 1,
+          "fixedQuantity": true
+        },
+        "pricing": {
+          "unitPrice": {
+            "amount": "9.99",
+            "convertedAmount": "9.99"
+          },
+          "totalPrice": {
+            "amount": "9.99",
+            "convertedAmount": "9.99"
+          },
+          "priceUndetermined": false,
+          "breakdown": {
+            "fullPrice": {
+              "amount": "9.99",
+              "convertedAmount": "9.99"
+            },
+            "salePrice": {
+              "amount": "9.99",
+              "convertedAmount": "9.99"
+            },
+            "totalModifiersPrice": {
+              "amount": "0",
+              "convertedAmount": "0"
+            },
+            "fullPriceBeforeModifiers": "9.99",
+            "salePriceBeforeModifiers": "9.99"
+          }
+        },
+        "fees": [
+          {
+            "code": "a6432390-c17a-47a3-81b7-000000000008",
+            "name": "T-234 Tracker Hardware",
+            "price": "60",
+            "taxDetails": {
+              "taxable": true
+            },
+            "subscriptionCycles": 1
+          }
+        ],
+        "subscription": {
+          "subscriptionSettings": {
+            "frequency": "MONTH",
+            "interval": 1,
+            "autoRenewal": true,
+            "enableCustomerCancellation": true,
+            "productPeriodAlignment": "ALIGNED_WITH_BILLING_PERIOD",
+            "cyclePriceOverrides": []
+          },
+          "description": {
+            "original": "One T-234 tracker: $60 hardware plus $9.99 first month. Then $9.99/month until canceled. Each device has its own subscription.",
+            "translated": "One T-234 tracker: $60 hardware plus $9.99 first month. Then $9.99/month until canceled. Each device has its own subscription."
+          }
+        }
+      },
+      {
+        "id": "00000000-0000-0000-0000-000000000009",
+        "quantity": {
+          "confirmedQuantity": 1,
+          "requestedQuantity": 1,
+          "availableQuantity": 1,
+          "fixedQuantity": true
+        },
+        "pricing": {
+          "unitPrice": {
+            "amount": "9.99",
+            "convertedAmount": "9.99"
+          },
+          "totalPrice": {
+            "amount": "9.99",
+            "convertedAmount": "9.99"
+          },
+          "priceUndetermined": false,
+          "breakdown": {
+            "fullPrice": {
+              "amount": "9.99",
+              "convertedAmount": "9.99"
+            },
+            "salePrice": {
+              "amount": "9.99",
+              "convertedAmount": "9.99"
+            },
+            "totalModifiersPrice": {
+              "amount": "0",
+              "convertedAmount": "0"
+            },
+            "fullPriceBeforeModifiers": "9.99",
+            "salePriceBeforeModifiers": "9.99"
+          }
+        },
+        "fees": [
+          {
+            "code": "a6432390-c17a-47a3-81b7-000000000009",
+            "name": "T-234 Tracker Hardware",
+            "price": "60",
+            "taxDetails": {
+              "taxable": true
+            },
+            "subscriptionCycles": 1
+          }
+        ],
+        "subscription": {
+          "subscriptionSettings": {
+            "frequency": "MONTH",
+            "interval": 1,
+            "autoRenewal": true,
+            "enableCustomerCancellation": true,
+            "productPeriodAlignment": "ALIGNED_WITH_BILLING_PERIOD",
+            "cyclePriceOverrides": []
+          },
+          "description": {
+            "original": "One T-234 tracker: $60 hardware plus $9.99 first month. Then $9.99/month until canceled. Each device has its own subscription.",
+            "translated": "One T-234 tracker: $60 hardware plus $9.99 first month. Then $9.99/month until canceled. Each device has its own subscription."
+          }
+        }
+      },
+      {
+        "id": "00000000-0000-0000-0000-00000000000a",
+        "quantity": {
+          "confirmedQuantity": 1,
+          "requestedQuantity": 1,
+          "availableQuantity": 1,
+          "fixedQuantity": true
+        },
+        "pricing": {
+          "unitPrice": {
+            "amount": "9.99",
+            "convertedAmount": "9.99"
+          },
+          "totalPrice": {
+            "amount": "9.99",
+            "convertedAmount": "9.99"
+          },
+          "priceUndetermined": false,
+          "breakdown": {
+            "fullPrice": {
+              "amount": "9.99",
+              "convertedAmount": "9.99"
+            },
+            "salePrice": {
+              "amount": "9.99",
+              "convertedAmount": "9.99"
+            },
+            "totalModifiersPrice": {
+              "amount": "0",
+              "convertedAmount": "0"
+            },
+            "fullPriceBeforeModifiers": "9.99",
+            "salePriceBeforeModifiers": "9.99"
+          }
+        },
+        "fees": [
+          {
+            "code": "a6432390-c17a-47a3-81b7-000000000010",
+            "name": "T-234 Tracker Hardware",
+            "price": "60",
+            "taxDetails": {
+              "taxable": true
+            },
+            "subscriptionCycles": 1
+          }
+        ],
+        "subscription": {
+          "subscriptionSettings": {
+            "frequency": "MONTH",
+            "interval": 1,
+            "autoRenewal": true,
+            "enableCustomerCancellation": true,
+            "productPeriodAlignment": "ALIGNED_WITH_BILLING_PERIOD",
+            "cyclePriceOverrides": []
+          },
+          "description": {
+            "original": "One T-234 tracker: $60 hardware plus $9.99 first month. Then $9.99/month until canceled. Each device has its own subscription.",
+            "translated": "One T-234 tracker: $60 hardware plus $9.99 first month. Then $9.99/month until canceled. Each device has its own subscription."
+          }
+        }
+      }
+    ],
+    "deleted": true
+  }
+]
