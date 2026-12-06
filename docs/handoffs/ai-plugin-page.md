@@ -58,6 +58,15 @@ Owner decisions: slug `/ai-plugin`; requests go to Wix only (CMS + Contacts) plu
 - Height fix INSTALLED (live): Wix Custom Code "AccuGPS AI Plugin content height", Head, Essential, Load code once, **All pages**: an unpublished page can't be picked in the page selector. The script returns early on any path other than /ai-plugin. After publishing, switch it to "AI Plugin" only. It does not run in editor Preview, so it's only checkable on the live page. A first attempt left an empty, inactive duplicate entry, which was deleted.
 - Test submission PASSED in Preview: thank-you message shown, form cleared, CMS item written with all fields, Wix contact created. Test contact moved to Recently deleted (restorable 90 days); test CMS item deleted; collection empty.
 
+## Dec 6, go-live (Claude, owner-approved)
+
+- Email alert: Wix Automation "AI plugin beta request alert (info@)", trigger CMS Item added in AI Plugin Beta Requests, action Send an email to the existing contact info@accugps.com. Business transactional email ("An alert by Wix is triggered"), so it can't be unsubscribed. Subject "New AI plugin beta request: {name}"; the body lists all nine fields. Active. The free email plan allows 200 sends per month and shares that quota with the site's other automations. Not yet test-fired: the first real request is the test.
+- Breakpoints: desktop section 10560 (fix trims to content); tablet content ~8000 inside 10560; mobile content ~10950 overflowed 10560, so the mobile section was raised to 11200 as a no-JS fallback.
+- Menu: page not in header nav (by design).
+- PUBLISHED. Live check at www.accugps.com/ai-plugin, 1396px wide: section 6269px (was 10560), footer right after the form, no gap.
+- Custom Code entry narrowed from All pages to AI Plugin only; re-checked live, still 6269.
+- Open: mobile live height not verified on a real phone (couldn't resize the browser); worth a glance on a phone.
+
 ## Checks done
 
 Headless Chrome render at 1440px and inside a true 390px frame: no horizontal page overflow; the comparison table scrolls horizontally inside its own region on mobile (intentional). Fleet-size buttons update both prices and the allowance. Not done: real-device check, keyboard pass, Wix embed.
