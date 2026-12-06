@@ -1,9 +1,9 @@
-// Wix Velo PAGE code for the AI plugin page (draft, NOT installed or published).
+// Wix Velo PAGE code for the AI plugin page (Studio page AI Plugin, /ai-plugin, page id eowwl).
 // Bridges the embedded HTML form (concepts/accugps_ai_plugin_v1.html) to the backend.
-// Set HTML_ID to the page's HTML component ID in Studio before installing.
+// HTML component #html7 loads accugps_ai_plugin.html from GitHub Pages.
 import { submitPluginBetaRequest } from 'backend/pluginBeta.web';
 
-const HTML_ID = '#html1';
+const HTML_ID = '#html7';
 
 $w.onReady(() => {
   const frame = $w(HTML_ID);

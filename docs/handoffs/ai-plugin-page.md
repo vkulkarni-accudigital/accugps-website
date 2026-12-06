@@ -44,7 +44,12 @@ Dec 6 revision (owner feedback "too much green"): restyled to match production p
 Owner decisions: slug `/ai-plugin`; requests go to Wix only (CMS + Contacts) plus a Wix automation email alert (recipient still to name; Zoho later); commit and push approved. Pending decisions 1 and 4 above are resolved.
 
 - Production file `accugps_ai_plugin.html` (repo root) built from the concept: asset paths adapted, noindex removed, form bridge accepts only https://www.accugps.com / https://accugps.com, and a child height reporter added (`pluginContentHeight` / `pluginRequestHeight`, inner document `overflow: clip` when embedded).
-- Parent adapter draft `docs/ai-plugin-content-height.html` (Wix Custom Code, same pattern as T-234). Set SECTION_ID before installing. Custom Code goes live immediately, so it needs owner approval.
+- Parent adapter draft `docs/ai-plugin-content-height.html` (Wix Custom Code, same pattern as T-234), section `comp-mxccwznq`. NOT installed: Custom Code goes live immediately, so it needs owner approval. It only acts on path /ai-plugin. Without it the section keeps the inherited 10,560px desktop height against ~6,350px of content (a ~4,200px gap).
+- Source commit 1b7bd30 on Pages; Pages URL verified (font, logo, form load).
+- Studio (draft, NOT published): page "AI Plugin" duplicated from MDVR Camera System, page id `eowwl`, slug `/ai-plugin`, title tag and meta description set, no structured data. `#html7` source `.../accugps_ai_plugin.html?v=plugin-v1-1b7bd30`, embed description updated. Not checked: whether Studio added the page to any menu, and the tablet/mobile breakpoint heights inherited from MDVR.
+- CMS `PluginBetaRequests` already existed (field IDs match the code; Everyone/Members have no access; Collaborators and Admin full).
+- Velo (draft, persisted after editor reload): `backend/pluginBeta.web.js` rewritten to built-in modules (`wix-web-module`, `wix-data`, `wix-crm-backend` with suppressAuth), so no npm packages are needed (the site only has @wix/forms and @wix/ecom). Page code `public/pages/eowwl.js` = `docs/velo-plugin-page-script.js` with HTML_ID `#html7`. No errors in the editor, one implicit-any hint.
+- Not done: test submission in Preview (it would create a real CMS item and CRM contact), the email-alert automation (recipient not named yet), Publish.
 
 ## Checks done
 
