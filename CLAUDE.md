@@ -8,6 +8,10 @@ Everything about the project itself is in AGENTS.md above. This file only covers
 
 Read `docs/design-publishing-handoff.md` and the relevant file in `docs/handoffs/` before continuing shared work.
 
+**Embed page height, December 8, 2026 (live, verified desktop + 390px):** one Wix Custom Code entry, "AccuGPS embed height (all pages)" (Head, Essential, All pages, source `docs/universal-embed-height.html`), sizes the Wix section around every GitHub Pages embed to the height the embed reports, so there's no blank gap and nothing is clipped. Child side is `assets/embed-bridge.js`: every embedded page must load it (`<script src="assets/embed-bridge.js" defer></script>` before `</body>`). It measures the bottom of `.accugps-site-footer`, or on pages without it (product pages) the lowest visible body child. Working on all non-industry embed pages; industry pages are out of scope for now (owner, Dec 8). The old per-page entries (T-234, Magnetic, AI Plugin content height) are still installed and now redundant: delete only with owner OK. After a push, GitHub Pages caches for ~10 minutes, so re-check live after that, not before.
+
+**AI plugin page, December 6, 2026:** live at `/ai-plugin`; requests go to the PluginBetaRequests CMS collection + Wix Contacts, with an automation emailing info@accugps.com. Read `docs/handoffs/ai-plugin-page.md`.
+
 **READ FIRST, latest December 3 pricing direction:** `docs/handoffs/checkout-cost-sheet-direction.md`. Owner is switching OBD to AIO billing structure: $60 hardware + $9.99 first month at checkout, then $9.99/month/device; NO included year. Six units = $419.94 initially, $59.94 recurring, before tax/shipping. Preserve AIO as-is; $187 is the owner's code-based promotional hardware price. The trial allocator and separate-hardware validation drafts are obsolete for this direction, do not deploy them. OBDPackageValidation scaffold was named at owner request but not implemented/published, generated config throws, resolve before any Wix publish. New pricing direction not yet implemented. This supersedes all included-year/current-status paragraphs below; full concrete implementation sequence and test criteria in the new handoff.
 
 **Current OBD status, December 3, 2026:** the reader-price blocker is cleared. Both catalog endpoints return $60 and identical lastUpdated `2026-12-02T22:08:32.227Z`. Codex verified a fresh package cart, actual live Buy Now qty 6, and actual Add to Cart qty 6 followed by Cart Checkout. OBD is $360 hardware now, six $9.99/month plans after 365 days ($59.94). Existing three AIO items preserved, only OBD test lines removed, dedicated test carts deleted. No new production changes were necessary today. Prior not-published/no-commit/stuck-index conclusions below are historical; source commits 9d8641e/493e77a already exist and live buttons work. Read the December 3 section of `docs/handoffs/obd-subscription-cart.md`. Native-cart independent edits and returning-customer trial eligibility remain separate unresolved issues; phone/post-payment not tested today. Preserve the $60 guard and stop repeating old price writes unless the mismatch recurs.
@@ -26,11 +30,18 @@ Latest live maintenance, December 2, 2026: Codex fixed the Zoho SalesIQ mobile c
 
 - Wix MCP connector (`mcp__claude_ai_Wix__*`): reads/writes the live Wix Studio site and Wix Stores catalog. Use `SearchWixRESTDocumentation` then `ReadFullDocsArticle`/`SearchWixAPISpec` before any `CallWixSiteAPI` write. Never guess the endpoint or body shape.
 - `WebFetch`: cheapest way to verify a live URL actually resolves (200 vs 404) before trusting a link fix as done.
+- Claude in Chrome: for Wix dashboard work the connector can't do (Custom Code, Automations, Studio editor). Notes:
+  - Custom Code's page picker only lists published pages. For an unpublished page, use All pages with a path guard in the script, then narrow it after publishing.
+  - Set the Custom Code textarea through the native value setter plus an `input` event. Typing long code into it is unreliable.
+  - Wix only loads an HTML embed when it's on screen, so hidden or offscreen probe frames report "no embed". Measure pages in a visible tab.
+  - Mobile checks: Chrome won't resize a maximized window. Load the accugps.com page in a 390px-wide same-origin iframe instead; Wix serves its real mobile breakpoint and the embed is readable.
 
 ## Permissions and safety
 
 - Confirm with the owner before: deleting or moving any `accugps_*.html` file, changing live Wix Store data beyond additive fixes, or publishing new policy pages (the owner publishes Wix-side pages themselves).
 - Another process (Warden, or the owner running Claude Code directly) commits to this repo between sessions. Check `git log` and `git status` at the start of work. Don't assume this conversation's last known state still holds.
+- Uncommitted edits you didn't make (as of Dec 8: content changes in `accugps_obd_tracker.html` and `accugps_trackers.html`) belong to someone else. Commit only your own lines: build the staged blob from `HEAD` plus your change (`git hash-object -w` + `git update-index --cacheinfo`) and leave their edits unstaged.
+- Ask before publishing anything in the Wix Studio editor. Dashboard Custom Code and GitHub Pages pushes go live without a publish, so verify them on the live site straight after.
 
 ## Verifying work
 

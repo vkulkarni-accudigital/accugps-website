@@ -2,7 +2,7 @@
 
 Self-contained HTML pages for the AccuGPS fleet-GPS-tracking website (Wix Studio, Syracuse NY), built and maintained by AccuDigital. "Done" means a page is live-embedded on accugps.com via Wix iframe with no dead links, no placeholder copy, and brand-compliant.
 
-Last reviewed: 2026-10-25
+Last reviewed: 2026-12-08
 
 ## Context
 
@@ -29,7 +29,7 @@ No credentials are stored in this repo. Wix access goes through the Wix MCP conn
 accugps_*.html          one page per file, self-contained (inline CSS/JS). Stays at repo root:
                          live Wix pages iframe these by exact GitHub Pages URL.
 accugps_industry_*.html 5 industry landing pages (construction, medical, transportation,
-                         property, delivery). No shared footer yet, see Open questions.
+                         property, delivery). Have the shared footer (verified 2026-12-08).
 index.html, _redirects  GitHub Pages entry point
 images/ videos/ docs/   static assets, referenced as ./images/... etc. from the HTML files
 reference/              brand extract, mental model notes (background, not live content)
@@ -103,7 +103,7 @@ concepts/                    unconfirmed exploratory builds, not live, not wired
 
 ## Proposed (awaiting confirmation)
 
-- 2026-10-22: Leave `accugps_industry_*.html` and `accugps_obd_tracker.html` without a footer until the owner confirms whether they go live as-is or get the standard footer (confirm with owner)
+- 2026-10-22: Leave `accugps_industry_*.html` and `accugps_obd_tracker.html` without a footer until the owner confirms whether they go live as-is or get the standard footer (confirm with owner) -- **superseded: all six now carry the shared footer (checked 2026-12-08)**
 
 ## Key decisions
 
