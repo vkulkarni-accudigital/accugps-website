@@ -103,7 +103,7 @@ concepts/                    unconfirmed exploratory builds, not live, not wired
 
 ## Proposed (awaiting confirmation)
 
-- 2026-10-22: Leave `accugps_industry_*.html` and `accugps_obd_tracker.html` without a footer until the owner confirms whether they go live as-is or get the standard footer (confirm with owner) -- **superseded: all six now carry the shared footer (checked 2026-12-08)**
+- 2026-10-22: Leave `accugps_industry_*.html` and `accugps_obd_tracker.html` without a footer until the owner confirms whether they go live as-is or get the standard footer (confirm with owner) -- **superseded: all six now carry the shared footer (checked 2026-12-08)**
 
 ## Key decisions
 
