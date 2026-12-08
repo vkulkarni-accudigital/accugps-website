@@ -100,4 +100,5 @@ if('IntersectionObserver' in window){const observer=new IntersectionObserver(ent
 document.querySelectorAll('a[href^="https://www.accugps.com"],a[href^="https://i.accugps.com"]').forEach(link=>link.addEventListener('click',event=>{if(event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){try{window.top.location.href=link.href;event.preventDefault()}catch(error){/* target=_top is the navigation fallback */}}}));
 })();
 </script>
+<script src="assets/embed-bridge.js" defer></script>
 </body></html>

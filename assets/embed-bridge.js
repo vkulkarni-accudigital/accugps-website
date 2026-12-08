@@ -10,10 +10,16 @@
   const allowed = new Set(['https://www.accugps.com', 'https://accugps.com']);
   const send = msg => allowed.forEach(o => { try { window.parent.postMessage(msg, o); } catch (_) {} });
 
+  // Bottom of the shared footer; on pages without it (product pages), the lowest
+  // bottom edge among the body's visible children. Never the viewport height, so
+  // the section can shrink as well as grow.
   const measure = () => {
-    const last = document.querySelector('.accugps-site-footer') || document.body.lastElementChild;
-    if (!last) return 0;
-    return Math.ceil(last.getBoundingClientRect().bottom + window.scrollY) + 1;
+    const footer = document.querySelector('.accugps-site-footer');
+    const els = footer ? [footer] : [...document.body.children].filter(el =>
+      !['SCRIPT', 'STYLE', 'LINK', 'TEMPLATE'].includes(el.tagName) &&
+      getComputedStyle(el).display !== 'none' && getComputedStyle(el).position !== 'fixed');
+    const bottom = els.reduce((max, el) => Math.max(max, el.getBoundingClientRect().bottom), 0);
+    return bottom > 0 ? Math.ceil(bottom + window.scrollY) + 1 : 0;
   };
   let lastSent = 0;
   const report = force => {
