@@ -28,6 +28,17 @@
     findFrame();
     if (!frame || event.origin !== origin || event.source !== frame.contentWindow) return;
     const data = event.data;
+    // In-page links (hero buttons, subnav): the embed sends the target's offset; scroll the page.
+    if (data?.action === 'pluginScrollTo') {
+      if (!Number.isFinite(data.top) || data.top < 0 || data.top > 20000) return;
+      const header = document.getElementById('SITE_HEADER');
+      const pinned = header && ['fixed', 'sticky'].includes(getComputedStyle(header).position);
+      const offset = (pinned ? header.getBoundingClientRect().height : 0) + 12;
+      const top = frame.getBoundingClientRect().top + window.scrollY + data.top - offset;
+      const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({top: Math.max(0, top), behavior: smooth ? 'smooth' : 'auto'});
+      return;
+    }
     if (data?.action !== 'pluginContentHeight' || !Number.isFinite(data.height) ||
         data.height < 1000 || data.height > 20000) return;
     const section = document.getElementById(sectionId);
