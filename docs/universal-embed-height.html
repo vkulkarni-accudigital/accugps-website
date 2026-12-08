@@ -1,0 +1,74 @@
+<script>
+// AccuGPS embed height (all pages). Wix Custom Code, Head, Essential, Load code once, All pages.
+// Sizes the Wix section around any AccuGPS GitHub Pages embed to the content height the
+// embed reports, removing the blank gap after the footer. Also serves the AI plugin page's
+// in-page links. Replaces the per-page entries (T-234, Magnetic, AI Plugin) once verified.
+// Acts only on messages from our own embeds. No visitor data or network access.
+(() => {
+  const ORIGIN = 'https://vkulkarni-accudigital.github.io';
+  const PREFIX = '/accugps-website/';
+  // New shared name plus the names the three already-sized pages send.
+  const HEIGHT = new Set(['accugpsEmbedHeight', 'pluginContentHeight', 't234ContentHeight', 'magneticContentHeight']);
+  const REQUEST = ['accugpsEmbedRequestHeight', 'pluginRequestHeight', 't234RequestHeight', 'magneticRequestHeight'];
+  const seen = new WeakSet();
+
+  const ours = frame => {
+    try {
+      const url = new URL(frame.src, location.href);
+      return url.origin === ORIGIN && url.pathname.startsWith(PREFIX);
+    } catch (_) { return false; }
+  };
+  const request = frame => REQUEST.forEach(action => {
+    try { frame.contentWindow?.postMessage({action}, ORIGIN); } catch (_) {}
+  });
+  const frames = () => [...document.querySelectorAll('iframe')].filter(ours);
+  const scan = () => frames().forEach(frame => {
+    if (seen.has(frame)) return;
+    seen.add(frame);
+    frame.addEventListener('load', () => request(frame));
+    request(frame);
+  });
+
+  window.addEventListener('message', event => {
+    if (event.origin !== ORIGIN) return;
+    const data = event.data;
+    if (!data || typeof data !== 'object') return;
+    const frame = frames().find(f => f.contentWindow === event.source);
+    const section = frame?.closest('section');
+    if (!section) return;
+
+    if (HEIGHT.has(data.action)) {
+      if (!Number.isFinite(data.height) || data.height < 400 || data.height > 30000) return;
+      const height = Math.ceil(data.height) + 'px';
+      if (section.dataset.accugpsEmbedHeight !== height) {
+        section.dataset.accugpsEmbedHeight = height;
+        for (let el = frame; el && el !== section.parentElement; el = el.parentElement) {
+          el.style.setProperty('height', height, 'important');
+          el.style.setProperty('min-height', '0px', 'important');
+          el.style.setProperty('max-height', 'none', 'important');
+          if (getComputedStyle(el).display === 'grid') {
+            el.style.setProperty('grid-template-rows', 'minmax(0, 1fr)', 'important');
+          }
+        }
+      }
+      frame.contentWindow.postMessage({action: 'accugpsEmbedSized'}, ORIGIN);
+      return;
+    }
+
+    // In-page links on the AI plugin page: the embed sends the target's offset.
+    if (data.action === 'pluginScrollTo' || data.action === 'accugpsEmbedScrollTo') {
+      if (!Number.isFinite(data.top) || data.top < 0 || data.top > 30000) return;
+      const header = document.getElementById('SITE_HEADER');
+      const pinned = header && ['fixed', 'sticky'].includes(getComputedStyle(header).position);
+      const offset = (pinned ? header.getBoundingClientRect().height : 0) + 12;
+      const top = frame.getBoundingClientRect().top + window.scrollY + data.top - offset;
+      const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({top: Math.max(0, top), behavior: smooth ? 'smooth' : 'auto'});
+    }
+  });
+
+  new MutationObserver(scan).observe(document.documentElement, {childList: true, subtree: true});
+  window.addEventListener('resize', () => frames().forEach(request));
+  scan();
+})();
+</script>

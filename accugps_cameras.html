@@ -70,5 +70,6 @@ panels.forEach(panel=>{panel.setAttribute('role','tabpanel');panel.setAttribute(
 tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>select(i));tab.addEventListener('keydown',e=>{let n=i;if(e.key==='ArrowRight')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft')n=(i+tabs.length-1)%tabs.length;else if(e.key==='Home')n=0;else if(e.key==='End')n=tabs.length-1;else return;e.preventDefault();select(n,true)})});select(0);
 })();
 </script>
+<script src="assets/embed-bridge.js" defer></script>
 </body></html>
 

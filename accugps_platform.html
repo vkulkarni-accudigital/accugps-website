@@ -93,5 +93,6 @@ document.getElementById('api-tabs').hidden=false;
 apiTabs.forEach((tab,i)=>{tab.addEventListener('click',()=>selectApi(i));tab.addEventListener('keydown',e=>{let n=i;if(e.key==='ArrowRight')n=(i+1)%apiTabs.length;else if(e.key==='ArrowLeft')n=(i+apiTabs.length-1)%apiTabs.length;else if(e.key==='Home')n=0;else if(e.key==='End')n=apiTabs.length-1;else return;e.preventDefault();selectApi(n,true)})});
 selectApi(0);
 })();
-</script></body></html>
+</script><script src="assets/embed-bridge.js" defer></script>
+</body></html>
 

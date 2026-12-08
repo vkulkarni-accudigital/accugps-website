@@ -206,7 +206,8 @@ initChoiceTabs(document.getElementById('industries'),{verticalDesktop:true});
 
 // Content stays visible if an animation CDN cannot load.
 if(window.gsap&&window.ScrollTrigger&&!reduced.matches){gsap.registerPlugin(ScrollTrigger);gsap.from('.hero-copy',{y:12,opacity:0,duration:.7,ease:'power2.out'});gsap.from('.map-stage',{y:12,opacity:0,duration:.7,delay:.15,ease:'power2.out'});gsap.utils.toArray('.section-heading,.industry-intro,.care-grid,.faq-layout,.needs-grid article,.process-grid article').forEach(el=>gsap.from(el,{y:12,opacity:0,duration:.6,scrollTrigger:{trigger:el,start:'top 92%',once:true}}))}
-</script></body></html>
+</script><script src="assets/embed-bridge.js" defer></script>
+</body></html>
 
 
 
