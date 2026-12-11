@@ -23,5 +23,60 @@
     "file": "T234-05-use-case.png",
     "source": "https://static.wixstatic.com/media/26736a_0f3be636225647e1a79ce14c06a2f255~mv2.png/v1/fit/w_1000,h_1000,q_90/file.png",
     "catalogTitle": "T234-05-use-case.png"
+  },
+  {
+    "file": "accugps-t234-01-hero.png",
+    "source": "videos/AccuGPS-T234-Product-Images.zip :: accugps-t234-01-hero.png",
+    "kind": "Illustrative product rendering",
+    "bytes": 1800326,
+    "sha256": "d201b81377cef5847d16b92e0637ea0ef7033285ecb06ff0789fa84d8b6da16e",
+    "note": "Added 2026-12-10, replaces T234-07-front.jpg as the gallery hero. AI-generated (built-in image_gen), not a photograph; see generation-prompts.json."
+  },
+  {
+    "file": "accugps-t234-02-top.png",
+    "source": "videos/AccuGPS-T234-Product-Images.zip :: accugps-t234-02-top.png",
+    "kind": "Illustrative product rendering",
+    "bytes": 1655240,
+    "sha256": "2e2c9b901b1328ca674cc309f592b068364e9bb85e49fce3eb210994704e4b43",
+    "note": "Added 2026-12-10. AI-generated, not a photograph."
+  },
+  {
+    "file": "accugps-t234-03-mounting-detail.png",
+    "source": "videos/AccuGPS-T234-Product-Images.zip :: accugps-t234-03-mounting-detail.png",
+    "kind": "Illustrative product rendering",
+    "bytes": 2137210,
+    "sha256": "03d13fb6a7a941ee614c3127bfcc7cccb95a308f9683f0af1869ef2b702de053",
+    "note": "Added 2026-12-10. AI-generated, not a photograph."
+  },
+  {
+    "file": "accugps-t234-04-installed.png",
+    "source": "videos/AccuGPS-T234-Product-Images.zip :: accugps-t234-04-installed.png",
+    "kind": "Illustrative product rendering",
+    "bytes": 2118216,
+    "sha256": "7eda5dfb874e04db5c261901a62caaafab6269ded0345c2b540df893e3ce60ad",
+    "note": "Added 2026-12-10. AI-generated. Illustrative mounting example on a generic cargo-asset frame, not a supplied accessory or vehicle-specific instruction."
+  },
+  {
+    "file": "accugps-t234-05-handheld.png",
+    "source": "videos/AccuGPS-T234-Product-Images.zip :: accugps-t234-05-handheld.png",
+    "kind": "Illustrative product rendering",
+    "bytes": 2010185,
+    "sha256": "4d6ae083f07b90fd40cf09cd23daf7f11def51faa4d191e9778dbf324ba975be",
+    "note": "Added 2026-12-10. AI-generated. Illustrates approximate size; see spec table for listed dimensions."
+  },
+  {
+    "file": "accugps-t234-install-v1.mp4",
+    "source": "videos/AccuGPS-T234-Installation-Animation-v1.zip :: accugps-t234-install-v1.mp4",
+    "kind": "Illustrative installation and platform animation",
+    "bytes": 2554382,
+    "sha256": "2432863202f47c76701adaf6ca87fd7f69e2c5ea3c7945c95adc2323678746cc",
+    "note": "Added 2026-12-10, new to this page (no prior setup video existed). 16s, silent, 1600x1000. Native Blender artwork, not engineering CAD."
+  },
+  {
+    "file": "accugps-t234-install-v1-poster.png",
+    "source": "videos/AccuGPS-T234-Installation-Animation-v1.zip :: accugps-t234-install-v1-poster.png",
+    "kind": "Animation poster",
+    "bytes": 464246,
+    "sha256": "e040e22bac61fbbea0311184dae36955f57acd7214dcca81ace00c15278cfa47"
   }
 ]
