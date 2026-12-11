@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AccuGPS MDVR Camera System — Datasheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#122023;--forest:#2e443c;--deep:#162c23;--sage:#a9bb96;--mist:#cfdddf;--lime:#e6ff83;--gold:#ffc300;--orange:#f7941d;--paper:#fff;--soft:#f6f7f3;--muted:#526059;--line:#dce1d9;--font:'Figtree',sans-serif;--radius:10px}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--paper);font-size:13px;line-height:1.5}
+.page{width:7.9in;margin:0 auto;padding:.45in .5in .6in}
+header.sheet-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid var(--forest);padding-bottom:16px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:800;letter-spacing:-1px;color:var(--ink)}
+.brand span{color:#ae570c}
+.brand img{width:26px;height:30px;object-fit:contain}
+.doc-meta{text-align:right;font-size:11px;color:var(--muted)}
+.doc-meta strong{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--forest);margin-bottom:3px}
+h1{font-size:25px;letter-spacing:-.03em;margin:0 0 4px;font-weight:800}
+h2.tablehead{font-size:14px;letter-spacing:-.01em;margin:0 0 10px;font-weight:800;color:var(--forest)}
+.sku-line{font-size:11px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;margin-bottom:10px}
+.lede{font-size:13px;color:var(--muted);max-width:68ch;margin:0 0 16px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 18px}
+.chip{font-size:10px;font-weight:700;background:#e8f8d7;border:1px solid var(--line);border-radius:4px;padding:5px 9px}
+.pricebar{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;margin-bottom:22px;font-size:12px;color:var(--muted)}
+.pricebar strong{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:11.5px;margin-bottom:16px}
+caption{text-align:left;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#fff;background:var(--forest);padding:8px 12px}
+th,td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:#e8f8d7;font-size:10px;text-transform:uppercase;letter-spacing:.04em}
+tbody th{width:22%;font-weight:700}
+td:nth-child(2){width:26%;font-weight:600}
+td:last-child{color:var(--muted)}
+.footnote{font-size:10px;color:var(--muted);margin:4px 0 14px}
+footer.sheet-foot{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid var(--line);padding-top:14px;font-size:10.5px;color:var(--muted)}
+footer.sheet-foot a{color:var(--ink);font-weight:700;text-decoration:none}
+@media print{
+  body{font-size:12px}
+  .page{width:auto;padding:0}
+  @page{size:Letter;margin:.55in}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="sheet-head">
+  <div class="brand"><img src="../../images/AccuGPSLogo.svg" alt=""><span>Accu<span>GPS</span></span></div>
+  <div class="doc-meta"><strong>Product Datasheet</strong>Generated December 2026<br>Not a manufacturer datasheet</div>
+</header>
+
+<h1>MDVR Camera System</h1>
+<div class="sku-line">AccuGPS / Modular system — separate recorder + camera heads</div>
+<p class="lede">Bring separate camera positions into one configured recorder setup. A wired ED02R recorder connects up to 4 camera heads, with video access through the AccuGPS platform.</p>
+<div class="chips"><span class="chip">Separate camera positions</span><span class="chip">Wired recorder setup</span><span class="chip">Platform video access</span></div>
+
+<div class="pricebar">Camera heads: <strong>Dual AI $100</strong> · <strong>In-Cabin HD $50</strong> · <strong>Auxiliary $50</strong>, each per head. The MDVR recorder, cables, mounts, installation, and service are quoted separately for your fleet.</div>
+
+<h2 class="tablehead">ED02R recorder — technical facts</h2>
+<table>
+<caption>ED02R recorder, with a practical explanation</caption>
+<thead><tr><th scope="col">Specification</th><th scope="col">Product detail</th><th scope="col">What it means</th></tr></thead>
+<tbody>
+<tr><th scope="row">Recorder reference</th><td>ED02R, North American manual V1.1</td><td>Specifications describe this documented recorder revision. Confirm the supplied unit.</td></tr>
+<tr><th scope="row">Video inputs</th><td>4 AHD channels, 720p or 1080p</td><td>1280×720 or 1920×1080 with compatible cameras. Frame rate requires confirmation.</td></tr>
+<tr><th scope="row">Camera input roles</th><td>AV1 DMS, AV2 ADAS, AV3 and AV4 AHD</td><td>Match cameras to their assigned inputs. Confirm the current Dual AI head connection.</td></tr>
+<tr><th scope="row">Video compression</th><td>H.264</td><td>Compresses recorded video. Storage duration still depends on recording settings.</td></tr>
+<tr><th scope="row">Audio compression</th><td>G.711A</td><td>Audio recording depends on connected hardware and configuration.</td></tr>
+<tr><th scope="row">Local storage</th><td>2 SD slots, up to 256GB per card</td><td>Confirm supplied cards and recording retention.</td></tr>
+<tr><th scope="row">Cellular network</th><td>LTE FDD bands 2 / 4 / 5 / 12 / 13 / 14 / 66 / 71</td><td>Documented North American radio bands. Carrier activation and coverage require confirmation.</td></tr>
+<tr><th scope="row">Positioning</th><td>GNSS, external antenna</td><td>Positioning and 4G use separate antennas.</td></tr>
+<tr><th scope="row">Input power</th><td>9–36V DC</td><td>Requires vehicle wiring with constant power, ground, and ignition sensing.</td></tr>
+<tr><th scope="row">Power-loss backup</th><td>Approximately 15 seconds</td><td>Brief recorder backup, not extended battery-powered surveillance.</td></tr>
+<tr><th scope="row">Dimensions / weight</th><td>161 × 124 × 41mm; approximately 600g</td><td>Recorder housing only. Allow clearance for cables and service access.</td></tr>
+<tr><th scope="row">Operating temperature</th><td>-25°C to +80°C</td><td>Recorder specification. Does not establish individual camera weather resistance.</td></tr>
+<tr><th scope="row">Expansion</th><td>RS232, microphone, TTS, and power/IO connections</td><td>External sensors and intercom require compatible accessories and configuration.</td></tr>
+</tbody>
+</table>
+
+<h2 class="tablehead">Camera heads</h2>
+<table>
+<caption>Compatible camera heads, wired to the ED02R recorder</caption>
+<thead><tr><th scope="col">Camera head</th><th scope="col">SKU / Price</th><th scope="col">Detail</th></tr></thead>
+<tbody>
+<tr><th scope="row">HD Dual AI Camera Head</th><td>CHD-02-001 · $100/head</td><td>Dual HD lenses for road and driver perspectives, with supported AI driver-monitoring features in the configured system.</td></tr>
+<tr><th scope="row">In-Cabin HD Camera Head</th><td>CHD-01-001 · $50/head</td><td>Interior camera position. Current listing specifies HD video and audio capture.</td></tr>
+<tr><th scope="row">Auxiliary Camera Head</th><td>CHD-01-002 · $50/head</td><td>Additional viewing angle. Confirm mounting and environmental rating for the chosen position.</td></tr>
+</tbody>
+</table>
+<p class="footnote">Hardware reference: ED02R North American User Manual V1.1 and ED02R Installation Tutorial V1.3. Camera-head prices exclude the MDVR recorder, cables, mounts, installation, and service, which are quoted separately. Confirm the supplied recorder revision and compatible heads before ordering. Individual head listings: /product-page/accugps-hd-dual-ai-camera, /product-page/accugps-in-cabin-hd-cameras, /product-page/accugps-auxiliary-cameras.</p>
+
+<footer class="sheet-foot">
+  <div>AccuGPS LLC · 5727 E. Seneca Turnpike, Jamesville, NY 13078<br>(888) 519-9128 · info@accugps.com</div>
+  <div><a href="https://www.accugps.com/mdvr-camera-system">www.accugps.com/mdvr-camera-system</a></div>
+</footer>
+</div>
+</body>
+</html>

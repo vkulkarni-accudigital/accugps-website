@@ -1,0 +1,54 @@
+{
+  "updated": "2026-12-10",
+  "sourcePolicy": "Each PDF is generated from a print-optimized HTML source in docs/datasheet-sources/ via headless Chrome --print-to-pdf, never hand-edited. Content is reformatted from specs already written and published on the product's live PDP page (see generatedFrom), not newly authored copy.",
+  "files": [
+    {
+      "file": "assets/datasheets/accugps-t234-tracker-datasheet.pdf",
+      "source": "docs/datasheet-sources/accugps-t234-tracker-datasheet-print.html",
+      "generatedFrom": "accugps_t234_tracker.html (live spec table, #specifications)",
+      "kind": "Product datasheet (print-to-PDF)",
+      "bytes": 370750,
+      "sha256": "4de11f9f62354a7b0b82c500f61eaad6dfc8ce4ea00ab4d631ceec15ac7a6538"
+    },
+    {
+      "file": "assets/datasheets/accugps-obd-tracker-datasheet.pdf",
+      "source": "docs/datasheet-sources/accugps-obd-tracker-datasheet-print.html",
+      "generatedFrom": "accugps_obd_tracker.html (live spec rows, #specifications)",
+      "kind": "Product datasheet (print-to-PDF)",
+      "bytes": 332261,
+      "sha256": "ca58721d766bbc071ddecf42134383845dc5f46fbd53da3bf78a5252174cd4c7"
+    },
+    {
+      "file": "assets/datasheets/accugps-4g-lte-tracker-datasheet.pdf",
+      "source": "docs/datasheet-sources/accugps-4g-lte-tracker-datasheet-print.html",
+      "generatedFrom": "accugps_4g_lte_tracker.html (live spec table, #specifications)",
+      "kind": "Product datasheet (print-to-PDF)",
+      "bytes": 344264,
+      "sha256": "9b82570957a8076c601f8aa94b1bbf0d2873e71b01c4ca06275254f7c5ef4953"
+    },
+    {
+      "file": "assets/datasheets/accugps-magnetic-tracker-datasheet.pdf",
+      "source": "docs/datasheet-sources/accugps-magnetic-tracker-datasheet-print.html",
+      "generatedFrom": "accugps_magnetic_tracker.html (live spec table, #specifications)",
+      "kind": "Product datasheet (print-to-PDF)",
+      "bytes": 344352,
+      "sha256": "a20efe8480fb1416a93097ee7a0c71ba8b90038b0760f177ed0ed0c1286bab42"
+    },
+    {
+      "file": "assets/datasheets/accugps-aio-camera-datasheet.pdf",
+      "source": "docs/datasheet-sources/accugps-aio-camera-datasheet-print.html",
+      "generatedFrom": "accugps_aio_camera.html (live spec rows, #specifications)",
+      "kind": "Product datasheet (print-to-PDF)",
+      "bytes": 345781,
+      "sha256": "128b7891ecf09417c12b083c2af44f3e8cecbcee6c20b0192265d2bbd7c42f1e"
+    },
+    {
+      "file": "assets/datasheets/accugps-mdvr-system-datasheet.pdf",
+      "source": "docs/datasheet-sources/accugps-mdvr-system-datasheet-print.html",
+      "generatedFrom": "accugps_mdvr.html (ED02R recorder spec table + 3 camera-head spec tables)",
+      "kind": "Product datasheet (print-to-PDF)",
+      "bytes": 417245,
+      "sha256": "481f5d2a513882e879cae704cacccdd2cb8355dcf8d22ee3152a2fd86cf61228"
+    }
+  ]
+}
