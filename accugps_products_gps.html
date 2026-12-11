@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GPS Trackers | AccuGPS</title>
+<meta name="description" content="Shop AccuGPS GPS trackers. T-234 4G asset tracker, OBD II smart tracker, 4G LTE tracker, and the magnetic asset tracker, each with real-time location and fleet management.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#122023;--forest:#2e443c;--deep:#162c23;--sage:#a9bb96;--mist:#cfdddf;--lime:#e6ff83;--gold:#ffc300;--orange:#f7941d;--paper:#fafbf7;--line:#d8ded4;--muted:#526058;--radius:16px;--font:'Figtree',sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--paper);font-family:var(--font);line-height:1.6;-webkit-font-smoothing:antialiased}button{font:inherit;cursor:pointer}a{color:inherit}img{max-width:100%;display:block}button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #a34c00;outline-offset:5px}
+.wrap{width:min(1440px,calc(100% - 7vw));margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:26px;padding:14px 22px;min-height:50px;border-radius:7px;text-decoration:none;font-size:13px;font-weight:600;border:1px solid transparent;transition:background .18s,border-color .18s,box-shadow .18s}.btn:hover{box-shadow:0 4px 0 #12202315}.btn-dark{background:var(--forest);color:#fff}.btn-dark:hover{background:var(--deep)}.btn-line{border-color:#9caa94;background:transparent;color:var(--ink)}.btn-line:hover{background:#fff}.btn-lime{background:var(--lime);color:var(--ink)}.btn-lime:hover{background:#f1ffbd}.btn span{font-size:18px;line-height:1}
+.crumb{padding:26px 0 8px;display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted)}.crumb a{text-decoration:none}.crumb a:hover{text-decoration:underline}
+.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.14em;font-weight:700;display:block;color:var(--forest)}
+.shop-hero{padding:18px 0 46px;background:#fff}.shop-hero h1{font-size:clamp(34px,4vw,50px);font-weight:800;line-height:1.08;letter-spacing:-.035em;margin:15px 0 16px}.shop-hero p{font-size:15px;line-height:1.8;max-width:62ch;color:var(--muted);margin:0}.shop-hero-foot{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:22px;font-size:12px}
+.section{padding:0 0 70px}
+.products-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.product{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.product-image{height:200px;position:relative;display:flex;justify-content:center;align-items:center;padding:28px;background:#f0f0f0}
+.product-image img{width:100%;height:100%;object-fit:contain}
+.product-badge{position:absolute;left:15px;top:15px;z-index:1;background:var(--ink);color:#fff;font-size:9px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;padding:6px 10px;border-radius:5px}
+.product-type{position:absolute;left:15px;top:15px;font-size:9px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:#415343}
+.product:has(.product-badge) .product-type{top:42px}
+.product-body{padding:22px 20px 20px;display:flex;flex-direction:column;flex:1}
+.product-body h3{font-size:19px;line-height:1.2;letter-spacing:-.02em;margin:0}
+.product-body>p{font-size:12.5px;color:var(--muted);line-height:1.7;margin:10px 0 16px}
+.product-price{margin:0 0 18px;padding-top:14px;border-top:1px solid var(--line)}
+.product-price strong{display:block;font-size:20px;letter-spacing:-.02em}
+.product-price span{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+.product .btn{margin-top:auto;font-size:12px;width:100%;padding:11px 14px;min-height:44px;gap:16px}
+.closing{padding:50px 0;background:var(--ink);color:#fff;border-radius:16px;margin:0 0 10px}
+.closing-inner{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;padding:0 clamp(24px,4vw,56px)}
+.closing .eyebrow{color:var(--gold);margin-bottom:12px}
+.closing h2{font-size:clamp(25px,2.6vw,33px);font-weight:800;letter-spacing:-.03em;margin:0}
+.closing p{font-size:13px;color:#d8e1d7;line-height:1.8;max-width:50ch;margin:14px 0 0}
+.closing-actions{display:flex;flex-direction:column;align-items:start;gap:14px}
+.closing-actions>a:last-child{font-size:13px;text-underline-offset:5px}
+.skip{position:fixed;left:10px;top:-100px;background:var(--lime);color:var(--ink);padding:12px;z-index:10}.skip:focus{top:10px}
+[hidden]{display:none!important}
+@media(max-width:1100px){.products-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.wrap{width:calc(100% - 48px)}.shop-hero h1{font-size:38px}.closing-inner{gap:25px}}
+@media(max-width:768px){.wrap{width:calc(100% - 36px)}.crumb{padding:20px 0 0;font-size:10px}.shop-hero{padding:14px 0 34px}.shop-hero h1{font-size:34px}.shop-hero p{font-size:14px}.products-grid{grid-template-columns:1fr}.closing-inner{grid-template-columns:1fr;gap:22px}.closing-actions .btn{width:100%;max-width:360px}}
+</style>
+<style id="accugps-shared-footer-styles">
+/* Homepage footer, scoped so every self-contained page renders it consistently. */
+footer.accugps-site-footer{display:block;width:100%;max-width:none;margin:0;padding:60px 0 25px;background:#CFDDDF;color:#122023;font-family:'Figtree',sans-serif;font-size:14px;font-weight:400;line-height:1.5;letter-spacing:normal;text-align:left;border:0;border-radius:0}
+.accugps-site-footer *{box-sizing:border-box}
+.accugps-site-footer .agf-wrap{width:100%;max-width:1536px;margin:0 auto;padding:0 clamp(24px,5vw,80px)}
+.accugps-site-footer .agf-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.2fr;gap:45px;margin:0;padding:0}
+.accugps-site-footer a{color:inherit;text-decoration:none;font-family:inherit;font-weight:400}
+.accugps-site-footer .agf-brand{display:flex;align-items:center;gap:8px;width:fit-content;padding:0;margin:0;border:0;font-size:28px;font-weight:800;line-height:1.5;letter-spacing:-1.5px}
+.accugps-site-footer .agf-brand img{display:block;width:32px;height:36px;max-width:none;margin:0;object-fit:contain}
+.accugps-site-footer .agf-brand span span{font-weight:500}
+.accugps-site-footer .agf-brand-block p{font-size:13px;font-weight:400;line-height:1.5;color:#52605d;max-width:240px;margin:22px 0;padding:0}
+.accugps-site-footer .agf-login{display:inline-flex;align-items:center;gap:30px;padding:12px 0;margin:0;border:0;border-bottom:1px solid #62716d;font-size:14px;font-weight:700;line-height:1.5;background:transparent;color:#122023}
+.accugps-site-footer .agf-col strong{font-size:11px;font-weight:700;line-height:1.5;text-transform:uppercase;letter-spacing:.1em;display:block;margin:0 0 22px;padding:0;color:#2E443C}
+.accugps-site-footer .agf-col a,.accugps-site-footer .agf-col address{display:block;font-family:inherit;font-style:normal;font-size:12px;font-weight:400;line-height:1.7;letter-spacing:normal;color:#52605d;margin:0 0 12px;padding:0;border:0;overflow-wrap:anywhere}
+.accugps-site-footer a:hover{text-decoration:underline;text-underline-offset:3px}
+.accugps-site-footer a:focus-visible{outline:3px solid #a34c00;outline-offset:5px;border-radius:2px}
+.accugps-site-footer .agf-bottom{border-top:1px solid #12202325;display:flex;justify-content:space-between;gap:20px;font-size:10px;font-weight:400;line-height:1.5;letter-spacing:normal;color:#52605d;margin:50px 0 0;padding:25px 0 0}
+@media(max-width:900px){.accugps-site-footer .agf-grid{gap:30px;grid-template-columns:1.4fr 1fr 1fr}.accugps-site-footer .agf-col:last-child{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px 30px;align-items:baseline}.accugps-site-footer .agf-col:last-child strong{width:100%;margin-bottom:0}}
+@media(max-width:768px){.accugps-site-footer .agf-grid{grid-template-columns:1fr 1fr;gap:30px}.accugps-site-footer .agf-brand-block{grid-column:1/-1}.accugps-site-footer .agf-brand-block p{max-width:310px}.accugps-site-footer .agf-col:last-child{display:block}.accugps-site-footer .agf-col:last-child strong{margin-bottom:20px}.accugps-site-footer .agf-bottom{flex-direction:column;margin-top:30px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to GPS trackers</a>
+<main id="main">
+<div style="background:#fff"><nav class="wrap crumb" aria-label="Breadcrumb"><a href="https://www.accugps.com/" target="_top">Home</a><span aria-hidden="true">/</span><span aria-current="page">GPS trackers</span></nav></div>
+<section class="shop-hero"><div class="wrap"><span class="eyebrow">Shop GPS trackers</span><h1>Pick the tracker that fits what you drive or haul.</h1><p>Four connections, one platform. Compare the device below, or read the full breakdown of installation, power, and service on our GPS tracking solutions guide.</p><div class="shop-hero-foot"><a class="text-link" style="font-weight:700;text-underline-offset:5px" href="https://www.accugps.com/fleetmanagementpage" target="_top">Compare trackers in detail ↗</a></div></div></section>
+<section class="section"><div class="wrap">
+<div class="products-grid">
+
+<article class="product"><div class="product-image t234"><span class="product-badge">New arrival</span><img src="assets/t234-pdp/accugps-t234-01-hero.png" alt="Illustrative AccuGPS T-234 4G asset tracker rendering" width="1000" height="1000" loading="lazy"></div><div class="product-body"><h3>T-234<br>4G Asset Tracker</h3><p>Battery-powered 4G tracking for trailers and equipment, built for a long charge between visits.</p><div class="product-price"><strong>$69.99 today</strong><span>then $9.99/month per device</span></div><a class="btn btn-dark" href="https://www.accugps.com/accugps-t-234-4g-asset-tracker" target="_top">Shop T-234 <span aria-hidden="true">↗</span></a></div></article>
+
+<article class="product"><div class="product-image obd"><span class="product-badge">Best seller</span><img src="assets/tracking-solutions/obd-hero.png" alt="Illustrative AccuGPS OBD II tracker rendering showing its connector" width="1300" height="1300" loading="lazy"></div><div class="product-body"><h3>OBD II<br>Smart Tracker</h3><p>Plug-in tracking for compatible cars, vans, and light-duty vehicles. No wiring, no installer.</p><div class="product-price"><strong>$69.99 today</strong><span>then $9.99/month per device</span></div><a class="btn btn-dark" href="https://www.accugps.com/accugpsobdproductpage" target="_top">Shop OBD II <span aria-hidden="true">↗</span></a></div></article>
+
+<article class="product"><div class="product-image lte"><span class="product-type">Vehicle tracking</span><img src="assets/tracking-solutions/lte-hero.png" alt="Illustrative AccuGPS 4G LTE tracker rendering" width="1254" height="1254" loading="lazy"></div><div class="product-body"><h3>4G LTE<br>GPS Tracker</h3><p>Hardwired tracking for company vehicles, installed once by a qualified installer.</p><div class="product-price"><strong>$69.99 today</strong><span>then $9.99/month per device</span></div><a class="btn btn-dark" href="https://www.accugps.com/accugps-4g-lte-tracker" target="_top">Shop 4G LTE <span aria-hidden="true">↗</span></a></div></article>
+
+<article class="product"><div class="product-image magnetic"><span class="product-type">Asset tracking</span><img src="assets/tracking-solutions/magnetic-hero.png" alt="Illustrative magnetic asset tracker rendering" width="1254" height="1254" loading="lazy"></div><div class="product-body"><h3>Magnetic<br>Asset Tracker</h3><p>Magnetically mounted, battery-powered tracking for trailers, equipment, and other assets.</p><div class="product-price"><strong>$69.99 today</strong><span>then $9.99/month per device</span></div><a class="btn btn-dark" href="https://www.accugps.com/accugps-magnetic-asset-tracker" target="_top">Shop magnetic <span aria-hidden="true">↗</span></a></div></article>
+
+</div>
+</div></section>
+<section class="section"><div class="wrap"><div class="closing"><div class="closing-inner"><div><span class="eyebrow">You care, so we care.</span><h2>Not sure which connection fits?</h2><p>Tell us what you track and how it's powered. We'll help you confirm the right device before you order.</p></div><div class="closing-actions"><a class="btn btn-lime" href="https://www.accugps.com/customer-care" target="_top">Ask us to help you choose <span aria-hidden="true">↗</span></a><a href="tel:+18885199128">Call (888) 519-9128</a></div></div></div></div></section>
+</main>
+<footer class="accugps-site-footer" aria-label="AccuGPS site footer"><div class="agf-wrap"><div class="agf-grid"><div class="agf-brand-block"><a class="agf-brand" href="https://www.accugps.com/" target="_top"><img src="images/AccuGPSLogo.svg" alt=""><span>Accu<span>GPS</span></span></a><p>Precision and control,<br>wherever you go.</p><a class="agf-login" href="https://i.accugps.com/map-view" target="_top">Customer login <span aria-hidden="true">↗</span></a></div><div class="agf-col"><strong>Explore</strong><a href="https://www.accugps.com/category/gps-trackers" target="_top">GPS trackers</a><a href="https://www.accugps.com/category/dash-cameras" target="_top">Fleet cameras</a><a href="https://www.accugps.com/category/mdvr" target="_top">Multi-camera systems</a><a href="https://www.accugps.com/integratedsolutionspage" target="_top">Platform &amp; software</a><a href="https://www.accugps.com/get-the-app" target="_top">Get the app</a></div><div class="agf-col"><strong>AccuGPS</strong><a href="https://www.accugps.com/about-us" target="_top">Our story</a><a href="https://www.accugps.com/industries" target="_top">Industries</a><a href="https://www.accugps.com/accugps-blog" target="_top">Blog</a><a href="https://www.accugps.com/customer-care" target="_top">Contact &amp; support</a></div><div class="agf-col"><strong>Get in touch</strong><a href="tel:+18885199128">(888) 519-9128</a><a href="mailto:info@accugps.com">info@accugps.com</a><address>5727 E. Seneca Turnpike<br>Jamesville, NY 13078</address></div></div><div class="agf-bottom"><span>© 2026 AccuGPS LLC. All rights reserved.</span><a href="https://www.accugps.com/privacy-policy" target="_top">Privacy policy ↗</a><span>Central New York / Nationwide</span></div></div></footer>
+<script>
+document.querySelectorAll('a[href^="https://www.accugps.com"],a[href^="https://i.accugps.com"]').forEach(link=>link.addEventListener('click',event=>{if(event.button===0&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){try{window.top.location.href=link.href;event.preventDefault()}catch(error){/* target=_top is the navigation fallback */}}}));
+</script>
+<script src="assets/embed-bridge.js" defer></script>
+</body></html>
