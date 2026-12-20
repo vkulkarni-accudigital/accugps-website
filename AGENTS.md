@@ -43,6 +43,7 @@ docs/velo-aio-page-script.js   same Velo cart bridge, for accugps_aio_camera.htm
 accugps_aio_camera.html        All-In-One Camera product page, same template/pattern as the OBD page
 video-src/                   source for site videos (HTML/GSAP scene + render.py -> videos/*.mp4)
   platform-overview/         homepage hero loop: illustrated from real platform screens + real dashcam frames
+  ai-plugin-hero/            accugps_ai_plugin.html hero loop: example chat, typed prompt, streamed answers, chart
 concepts/                    unconfirmed exploratory builds, not live, not wired to Wix nav
   accugps_homepage_v2_concept.html   from-scratch homepage concept, real screenshots/video driven
   accugps_obd_pdp_concept.html       MA Track-style product page for the OBD II Tracker, real product content/images

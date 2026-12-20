@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AccuGPS AI plugin: hero motion loop source</title>
+<!--
+  Source for videos/accugps-ai-plugin-hero.mp4 (accugps_ai_plugin.html hero).
+  Example conversation with invented vehicles. render.py drives window.__seek(t).
+  Open directly in a browser to preview in real time.
+-->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
+  @font-face{font-family:AccuDisplay;src:url('../../assets/api-page/WixMadeforDisplay.ttf') format('truetype')}
+  :root{--ink:#122023;--forest:#2e443c;--deep:#162c23;--mist:#cfdddf;--sage:#a9bb96;--lime:#e6ff83;
+    --orange:#f7941d;--gold:#ffc300;--warm:#f9edcc;--paper:#fafbf7;--line:#d8ded4;--muted:#526058}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1200px;height:900px;overflow:hidden;background:var(--ink)}
+  #stage{position:relative;width:1200px;height:900px;overflow:hidden;font-family:AccuDisplay,sans-serif;color:var(--ink);
+    background:radial-gradient(900px 600px at 50% 40%,#1d3237 0%,var(--ink) 70%)}
+  .grid{position:absolute;inset:-40px;background-image:radial-gradient(rgba(230,255,131,.13) 1.4px,transparent 1.6px);background-size:34px 34px}
+  .glow{position:absolute;width:760px;height:760px;left:220px;top:70px;border-radius:50%;
+    background:radial-gradient(circle,rgba(247,148,29,.22),rgba(247,148,29,0) 65%);filter:blur(10px)}
+
+  /* ---------- intro: AccuGPS + AI connect ---------- */
+  #intro{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:0}
+  .node{width:150px;height:150px;border-radius:34px;background:#fff;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 20px 60px rgba(0,0,0,.4)}
+  .node img{width:104px;height:104px}
+  .node.ai{background:var(--forest);border:2px solid rgba(230,255,131,.5)}
+  .link{position:relative;width:260px;height:6px;margin:0 26px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
+  .link i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--orange),var(--lime));border-radius:3px}
+  .pulse{position:absolute;top:50%;left:0;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--lime);
+    box-shadow:0 0 24px 8px rgba(230,255,131,.6);opacity:0}
+  .intro-cap{position:absolute;left:0;right:0;top:640px;text-align:center;color:#fff;font-size:30px;font-weight:700;letter-spacing:-.5px}
+  .intro-cap b{color:var(--lime);font-weight:700}
+
+  /* ---------- console (mirrors the page's example console) ---------- */
+  #persp{position:absolute;inset:0;perspective:1600px}
+  #console{position:absolute;left:80px;top:62px;width:1040px;height:776px;background:#fff;border-radius:20px;overflow:hidden;
+    box-shadow:0 40px 100px rgba(0,0,0,.55),0 0 0 1px rgba(230,255,131,.18);transform-origin:50% 60%}
+  .c-top{height:66px;background:var(--mist);display:flex;align-items:center;justify-content:space-between;padding:0 30px;font-size:22px;font-weight:700}
+  .c-top .who{display:flex;align-items:center;gap:12px}
+  .c-top .who img{width:32px;height:32px;background:#fff;border-radius:8px;padding:3px}
+  .c-top .tag{color:#874514;font-size:20px}
+  #viewport{position:absolute;left:0;right:0;top:66px;height:600px;overflow:hidden}
+  #thread{position:absolute;left:0;right:0;top:0;padding:0 40px}
+  .q{position:absolute;right:40px;max-width:640px;padding:18px 24px;border-radius:16px 16px 4px 16px;background:var(--paper);
+    border:1px solid var(--line);font-size:27px;line-height:1.35;opacity:0}
+  .chips{position:absolute;left:40px;display:flex;align-items:center;gap:10px;font-size:19px;color:var(--muted);opacity:0}
+  .chips .lbl{margin-right:6px}
+  .chip{display:flex;align-items:center;gap:8px;font:600 18px/1 Consolas,monospace;padding:10px 13px;border-radius:6px;background:var(--mist);color:var(--ink)}
+  .chip .st{width:16px;height:16px;border-radius:50%;border:2.5px solid rgba(18,32,35,.25);border-top-color:var(--forest);position:relative}
+  .chip.done .st{border:none;background:var(--forest)}
+  .chip.done .st::after{content:"";position:absolute;left:5px;top:2.5px;width:4px;height:8px;border:solid var(--lime);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+  .ans{position:absolute;left:40px;right:40px;opacity:0}
+  .ans .h{font-size:33px;font-weight:800;letter-spacing:-.4px;min-height:36px}
+  .ans .caret{display:inline-block;width:3px;height:26px;background:var(--orange);margin-left:3px;vertical-align:-4px}
+  .card{margin-top:16px;background:var(--warm);border-radius:14px;padding:22px 26px;position:relative}
+  .card .ct{font-size:17px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#874514}
+
+  /* bar chart */
+  .bars{position:relative;margin-top:16px}
+  .bar-row{display:flex;align-items:center;height:52px}
+  .bar-row .nm{width:120px;font-size:22px;font-weight:700}
+  .bar-row .trk{position:relative;flex:1;height:30px}
+  .bar-row .b{position:absolute;left:0;top:0;height:30px;width:0;border-radius:4px 8px 8px 4px;background:var(--sage)}
+  .bar-row.hot .b{background:linear-gradient(90deg,#f7a640,var(--orange));box-shadow:0 6px 18px rgba(247,148,29,.35)}
+  .bar-row .v{position:absolute;z-index:2;top:-1px;padding:2px 6px;border-radius:4px;background:var(--warm);font-size:22px;font-weight:800;white-space:nowrap;opacity:0}
+  .bar-row .v small{font-weight:600;color:var(--muted);font-size:15px;margin-left:3px}
+  .bar-row .flag{display:inline-block;margin-left:10px;font-size:16px;font-weight:700;background:#fff;color:#b5420e;border-radius:4px;padding:2px 8px;vertical-align:2px}
+  #thresh{position:absolute;top:-8px;bottom:-8px;width:0;border-left:2.5px dashed #b5420e;opacity:0}
+  #thresh span{position:absolute;top:-26px;left:-34px;font-size:16px;font-weight:800;color:#b5420e;white-space:nowrap}
+
+  /* alert tiles */
+  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+  .tile{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px;opacity:0;transform:translateY(18px)}
+  .tile .n{font-size:56px;font-weight:800;line-height:1;letter-spacing:-2px}
+  .tile .l{font-size:21px;color:var(--muted);margin-top:8px;font-weight:600}
+  .tile .ic{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;float:right}
+  .spark{display:block;margin-top:12px}
+  .ans .foot{margin-top:18px;font-size:24px;line-height:1.4;color:var(--ink)}
+  .ans .foot b{background:linear-gradient(transparent 60%,rgba(230,255,131,.9) 60%)}
+
+  /* composer */
+  .composer{position:absolute;left:30px;right:30px;bottom:26px;height:82px;border:1.5px solid var(--line);border-radius:16px;background:#fff;
+    display:flex;align-items:center;padding:0 16px 0 26px;box-shadow:0 6px 20px rgba(18,32,35,.06)}
+  .composer.focus{border-color:var(--orange);box-shadow:0 0 0 4px rgba(247,148,29,.16)}
+  #typed{flex:1;font-size:27px;white-space:nowrap;overflow:hidden}
+  #typed .ph{color:#9aa59f}
+  #typed .caret{display:inline-block;width:2.5px;height:27px;background:var(--ink);vertical-align:-5px;margin-left:2px}
+  .send{width:54px;height:54px;border-radius:14px;background:#e9ece6;display:flex;align-items:center;justify-content:center;transition:none}
+  .send.ready{background:var(--orange)}
+
+  /* end card */
+  #endcard{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;text-align:center}
+  #endcard .l1,#endcard .l2{font-size:84px;font-weight:800;letter-spacing:-3.5px;line-height:1.02;color:#fff}
+  #endcard .l2{color:var(--lime)}
+  #endcard .sub{margin-top:28px;font-size:24px;color:rgba(255,255,255,.72);display:flex;align-items:center;gap:14px}
+  #endcard .sub img{width:40px;height:40px;background:#fff;border-radius:10px;padding:4px}
+  #endcard .beta{background:var(--gold);color:var(--ink);font-size:16px;font-weight:800;letter-spacing:.1em;padding:5px 10px;border-radius:4px}
+  #flashwipe{position:absolute;inset:0;background:var(--lime);opacity:0;mix-blend-mode:screen}
+  #fade{position:absolute;inset:0;background:var(--ink)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="grid" id="grid"></div>
+  <div class="glow" id="glow"></div>
+
+  <div id="intro">
+    <div class="node" id="n1"><img src="../../images/AccuGPSLogo.svg" alt=""></div>
+    <div class="link"><i id="linkfill"></i><span class="pulse" id="pulse"></span></div>
+    <div class="node ai" id="n2">
+      <svg width="78" height="78" viewBox="0 0 24 24" fill="none"><path d="M12 2.5l2.2 5.6 5.8 2-5.8 2L12 17.7l-2.2-5.6-5.8-2 5.8-2z" fill="#E6FF83"/><path d="M18.5 15l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z" fill="#E6FF83" opacity=".75"/></svg>
+    </div>
+    <div class="intro-cap" id="icap">AccuGPS <b>+</b> your AI assistant</div>
+  </div>
+
+  <div id="persp">
+    <div id="console">
+      <div class="c-top"><span class="who"><img src="../../images/AccuGPSLogo.svg" alt="">Your AI assistant + AccuGPS</span><span class="tag">Example</span></div>
+      <div id="viewport"><div id="thread">
+        <!-- turn 1 -->
+        <div class="q" id="q1" style="top:30px">Which vans drove over 200 miles yesterday?</div>
+        <div class="chips" id="ch1" style="top:126px"><span class="lbl">Reading</span>
+          <span class="chip" id="c1a"><span class="st"></span>vehicles</span>
+          <span class="chip" id="c1b"><span class="st"></span>trips</span>
+          <span class="chip" id="c1c"><span class="st"></span>alerts</span></div>
+        <div class="ans" id="a1" style="top:184px">
+          <div class="h" id="a1h"></div>
+          <div class="card" id="card1"><div class="ct">Miles driven yesterday</div>
+            <div class="bars" id="bars">
+              <div id="thresh"><span>200 mi</span></div>
+              <div class="bar-row hot" data-v="236"><span class="nm">Van 4</span><div class="trk"><i class="b"></i><span class="v"><span class="num">0</span><small>mi</small><span class="flag">2 speeding alerts</span></span></div></div>
+              <div class="bar-row hot" data-v="212"><span class="nm">Van 7</span><div class="trk"><i class="b"></i><span class="v"><span class="num">0</span><small>mi</small></span></div></div>
+              <div class="bar-row" data-v="178"><span class="nm">Truck 2</span><div class="trk"><i class="b"></i><span class="v"><span class="num">0</span><small>mi</small></span></div></div>
+              <div class="bar-row" data-v="141"><span class="nm">Van 1</span><div class="trk"><i class="b"></i><span class="v"><span class="num">0</span><small>mi</small></span></div></div>
+              <div class="bar-row" data-v="96"><span class="nm">Pickup 3</span><div class="trk"><i class="b"></i><span class="v"><span class="num">0</span><small>mi</small></span></div></div>
+            </div>
+          </div>
+        </div>
+        <!-- turn 2 -->
+        <div class="q" id="q2" style="top:640px">Summarize yesterday's alerts.</div>
+        <div class="chips" id="ch2" style="top:736px"><span class="lbl">Reading</span>
+          <span class="chip" id="c2a"><span class="st"></span>alerts</span>
+          <span class="chip" id="c2b"><span class="st"></span>vehicles</span></div>
+        <div class="ans" id="a2" style="top:794px">
+          <div class="h" id="a2h"></div>
+          <div class="tiles">
+            <div class="tile"><span class="ic" style="background:#fde8d2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b5420e" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 13l4-3"/></svg></span><div class="n" data-n="3">0</div><div class="l">Speeding</div>
+              <svg class="spark" width="250" height="40"><path class="sp" d="M2 34 L40 30 L80 32 L120 18 L160 24 L200 8 L246 14" fill="none" stroke="#f7941d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="tile"><span class="ic" style="background:#e3ebe0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2e443c" stroke-width="2.4" stroke-linecap="round"><path d="M4 12h12M12 6l6 6-6 6"/></svg></span><div class="n" data-n="1">0</div><div class="l">Harsh braking</div>
+              <svg class="spark" width="250" height="40"><path class="sp" d="M2 32 L40 32 L80 30 L120 32 L160 14 L200 30 L246 32" fill="none" stroke="#2e443c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="tile"><span class="ic" style="background:#e3ebe0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2e443c" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><div class="n" data-n="4">0</div><div class="l">Long idle</div>
+              <svg class="spark" width="250" height="40"><path class="sp" d="M2 28 L40 20 L80 26 L120 12 L160 22 L200 16 L246 10" fill="none" stroke="#2e443c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          </div>
+          <div class="foot" id="a2f"></div>
+        </div>
+      </div></div>
+      <div class="composer" id="composer">
+        <div id="typed"></div>
+        <div class="send" id="send"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="endcard">
+    <div class="l1" id="e1">Plain English in.</div>
+    <div class="l2" id="e2">Fleet answers out.</div>
+    <div class="sub" id="es"><img src="../../images/AccuGPSLogo.svg" alt="">AccuGPS AI plugin <span class="beta">BETA</span></div>
+  </div>
+  <div id="flashwipe"></div>
+  <div id="fade"></div>
+</div>
+
+<script>
+const DUR = 17;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+/* ---- deterministic text (typing + streaming) ---- */
+const Q1 = "Which vans drove over 200 miles yesterday?";
+const Q2 = "Summarize yesterday's alerts.";
+const A1 = "2 vans went over 200 miles.";
+const A2 = "8 alerts across 5 vehicles.";
+const F2 = 'Van 4 had the most: <b>2 speeding alerts on I-81</b>.';
+const PH = "Ask about your fleet...";
+const clampN = (x,a,b)=>Math.max(a,Math.min(b,x));
+const slice = (s,t0,cps,t)=> s.slice(0, clampN(Math.floor((t-t0)*cps),0,s.length));
+const blink = t => (Math.floor(t*2.2)%2===0);
+const T = { q1s:3.05, q1send:4.85, a1s:6.0, q2s:10.0, q2send:11.05, a2s:11.9, a2f:12.8 };
+
+function setText(t){
+  // composer
+  let html, ready=false, focus=false;
+  if(t < T.q1s){ html = `<span class="ph">${PH}</span>`; }
+  else if(t < T.q1send){ const s=slice(Q1,T.q1s,26,t); html = s + '<span class="caret"></span>'; ready = s.length>0; focus=true; }
+  else if(t < T.q2s){ html = `<span class="ph">${PH}</span>`; }
+  else if(t < T.q2send){ const s=slice(Q2,T.q2s,34,t); html = s + '<span class="caret"></span>'; ready = s.length>0; focus=true; }
+  else { html = `<span class="ph">${PH}</span>`; }
+  $('#typed').innerHTML = html;
+  $('#send').classList.toggle('ready', ready);
+  $('#composer').classList.toggle('focus', focus);
+  // streamed answers (fast)
+  const s1 = slice(A1,T.a1s,60,t), s2 = slice(A2,T.a2s,60,t);
+  $('#a1h').innerHTML = s1 + (t>=T.a1s && s1.length<A1.length ? '<span class="caret"></span>' : '');
+  $('#a2h').innerHTML = s2 + (t>=T.a2s && s2.length<A2.length ? '<span class="caret"></span>' : '');
+  $('#a2f').innerHTML = t >= T.a2f ? F2 : '';
+  // tool chips: spinner -> check
+  [['#c1a',5.15],['#c1b',5.4],['#c1c',5.62],['#c2a',11.45],['#c2b',11.65]].forEach(([s,at])=>$(s).classList.toggle('done', t>=at));
+  // spinner rotation
+  $$('.chip:not(.done) .st').forEach(e=> e.style.transform = `rotate(${(t*720)%360}deg)`);
+  $$('.chip.done .st').forEach(e=> e.style.transform = '');
+}
+
+/* ---- timeline ---- */
+const tl = gsap.timeline({paused:true});
+tl.set({}, {}, DUR);
+tl.fromTo('#fade',{opacity:1},{opacity:0,duration:.4},0);
+tl.to('#fade',{opacity:1,duration:.4},DUR-.4);
+// ambient drift
+tl.fromTo('#grid',{x:0,y:0},{x:-34,y:-34,duration:DUR,ease:'none'},0);
+tl.fromTo('#glow',{scale:.9},{scale:1.1,duration:DUR/2,yoyo:true,repeat:1,ease:'sine.inOut'},0);
+
+// intro: connect
+tl.fromTo('#n1',{x:-120,opacity:0,scale:.7},{x:0,opacity:1,scale:1,duration:.55,ease:'back.out(1.7)'},.15);
+tl.fromTo('#n2',{x:120,opacity:0,scale:.7},{x:0,opacity:1,scale:1,duration:.55,ease:'back.out(1.7)'},.3);
+tl.fromTo('#linkfill',{width:'0%'},{width:'100%',duration:.6,ease:'power2.inOut'},.75);
+tl.fromTo('#pulse',{left:'0%',opacity:1},{left:'100%',duration:.6,ease:'power2.inOut'},.75);
+tl.to('#pulse',{opacity:0,duration:.15},1.35);
+tl.fromTo('#n2',{boxShadow:'0 0 0 0 rgba(230,255,131,.7)'},{boxShadow:'0 0 0 40px rgba(230,255,131,0)',duration:.6,ease:'power2.out'},1.3);
+tl.fromTo('#icap',{opacity:0,y:20},{opacity:1,y:0,duration:.4,ease:'power2.out'},.95);
+tl.to('#intro',{scale:.55,opacity:0,duration:.45,ease:'power3.in'},2.05);
+
+// console flies in
+tl.fromTo('#console',{opacity:0,rotateX:24,y:180,scale:.86},{opacity:1,rotateX:0,y:0,scale:1,duration:.85,ease:'expo.out'},2.3);
+
+// turn 1
+tl.fromTo('#q1',{opacity:0,y:24,scale:.96},{opacity:1,y:0,scale:1,duration:.32,ease:'back.out(2)'},T.q1send);
+tl.fromTo('#ch1',{opacity:0,y:10},{opacity:1,y:0,duration:.25},4.95);
+tl.fromTo('#a1',{opacity:0},{opacity:1,duration:.15},T.a1s-.05);
+tl.fromTo('#card1',{opacity:0,y:30,scale:.97},{opacity:1,y:0,scale:1,duration:.4,ease:'power3.out'},6.4);
+// bars: track width 840-26*2-110 = 678 px ; scale max 260
+const TRACK = 668, MAX = 330;
+$('#thresh').style.left = (120 + TRACK*200/MAX) + 'px';
+tl.fromTo('#thresh',{opacity:0,scaleY:0},{opacity:1,scaleY:1,duration:.3,transformOrigin:'50% 0%'},6.7);
+$$('.bar-row').forEach((row,i)=>{
+  const v = +row.dataset.v, w = TRACK*v/MAX, b=row.querySelector('.b'), lab=row.querySelector('.v'), num=row.querySelector('.num');
+  lab.style.left = (w+12)+'px';
+  const o={v:0}, at=6.75+i*.12;
+  tl.fromTo(b,{width:0},{width:w,duration:.7,ease:'expo.out'},at);
+  tl.fromTo(lab,{opacity:0,x:-10},{opacity:1,x:0,duration:.3},at+.2);
+  tl.fromTo(o,{v:0},{v,duration:.7,ease:'expo.out',onUpdate:()=>num.textContent=Math.round(o.v)},at);
+});
+tl.fromTo('.bar-row.hot .b',{filter:'brightness(1)'},{filter:'brightness(1.18)',duration:.25,yoyo:true,repeat:3},7.9);
+// camera punch-in on the chart
+tl.to('#console',{scale:1.07,y:-26,duration:1.4,ease:'power2.inOut'},7.6);
+tl.to('#console',{scale:1,y:0,duration:.6,ease:'power2.inOut'},9.35);
+
+// scroll thread for turn 2
+tl.to('#thread',{y:-600,duration:.7,ease:'power3.inOut'},10.95);
+tl.fromTo('#q2',{opacity:0,y:24,scale:.96},{opacity:1,y:0,scale:1,duration:.32,ease:'back.out(2)'},T.q2send);
+tl.fromTo('#ch2',{opacity:0,y:10},{opacity:1,y:0,duration:.25},11.3);
+tl.fromTo('#a2',{opacity:0},{opacity:1,duration:.15},T.a2s-.05);
+$$('.tile').forEach((el,i)=>{
+  const at=12.2+i*.12, n=el.querySelector('.n'), o={v:0}, tgt=+n.dataset.n, sp=el.querySelector('.sp'), L=sp.getTotalLength();
+  sp.style.strokeDasharray=L; sp.style.strokeDashoffset=L;
+  tl.to(el,{opacity:1,y:0,duration:.4,ease:'back.out(1.6)'},at);
+  tl.fromTo(o,{v:0},{v:tgt,duration:.5,ease:'power2.out',onUpdate:()=>n.textContent=Math.round(o.v)},at+.05);
+  tl.to(sp,{strokeDashoffset:0,duration:.7,ease:'power2.out'},at+.15);
+});
+
+// end card
+tl.to('#flashwipe',{opacity:.18,duration:.12,yoyo:true,repeat:1},14.15);
+tl.to('#console',{scale:.8,opacity:0,y:40,rotateX:-10,duration:.55,ease:'power3.in'},14.1);
+tl.set('#endcard',{opacity:1},14.5);
+tl.fromTo('#e1',{opacity:0,y:40,filter:'blur(8px)'},{opacity:1,y:0,filter:'blur(0px)',duration:.5,ease:'power3.out'},14.55);
+tl.fromTo('#e2',{opacity:0,y:40,filter:'blur(8px)'},{opacity:1,y:0,filter:'blur(0px)',duration:.5,ease:'power3.out'},14.8);
+tl.fromTo('#es',{opacity:0,y:14},{opacity:1,y:0,duration:.4},15.2);
+
+window.__seek = t => { tl.time(t,false); setText(t); };
+window.__dur = DUR;
+window.__ready = Promise.all([document.fonts.ready, ...$$('img').map(i=>i.decode().catch(()=>{}))]).then(()=>{ window.__seek(0); return true; });
+if(!location.search.includes('render')){
+  window.__ready.then(()=>{ const t0=performance.now(); (function loop(){ window.__seek(((performance.now()-t0)/1000)%DUR); requestAnimationFrame(loop); })(); });
+}
+</script>
+</body>
+</html>
