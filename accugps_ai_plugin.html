@@ -72,6 +72,10 @@ footer.accugps-site-footer{display:block;width:100%;max-width:none;margin:0;padd
 .cl-card ul{margin:14px 0 0;padding-left:20px;color:#586c7a;font-size:15px}
 .cl-card li{margin:6px 0}
 .cl-action{margin-top:16px;background:#eaf6ee;border:1px solid #cbe8d3;border-radius:8px;padding:12px 14px;font-size:14px;color:#1f6b3a}
+.cl-toggle{display:inline-flex;align-items:center;gap:4px;margin-top:10px;background:none;border:0;padding:0;font:inherit;font-size:13px;font-weight:700;color:#ec8d42;cursor:pointer}
+.cl-toggle:hover{color:#d4762c}
+.cl-toggle .cl-chevron{transition:transform .15s}
+.cl-toggle[aria-expanded=true] .cl-chevron{transform:rotate(180deg)}
 .cl-history{display:inline-flex;align-items:center;gap:6px;margin-top:28px;padding:13px 22px;border-radius:5px;background:#ec8d42;border:1px solid transparent;text-decoration:none;font-size:15px;font-weight:800;color:#102c3d;transition:background .18s}
 .cl-history:hover{background:#d4762c}
 .cl-fallback{color:#586c7a;font-size:15px;grid-column:1/-1}
@@ -146,7 +150,16 @@ releases.forEach(rel=>{const card=document.createElement('article');card.classNa
 const badge=document.createElement('span');badge.className='cl-badge';badge.textContent=[rel.category,fmtDate(rel.date)].filter(Boolean).join(' · ');
 const h3=document.createElement('h3');const v=document.createElement('span');v.className='cl-version';v.textContent=rel.version?rel.version+' ':'';h3.append(v,document.createTextNode(rel.title||''));
 card.append(badge,h3);
-if(Array.isArray(rel.items)&&rel.items.length){const ul=document.createElement('ul');rel.items.forEach(it=>{const li=document.createElement('li');li.textContent=it;ul.append(li)});card.append(ul)}
+if(Array.isArray(rel.items)&&rel.items.length){const VISIBLE=2;const ul=document.createElement('ul');
+rel.items.forEach((it,idx)=>{const li=document.createElement('li');li.textContent=it;if(idx>=VISIBLE)li.hidden=true;ul.append(li)});
+card.append(ul);
+const extra=rel.items.length-VISIBLE;
+if(extra>0){const toggle=document.createElement('button');toggle.type='button';toggle.className='cl-toggle';toggle.setAttribute('aria-expanded','false');
+const label=document.createElement('span');label.className='cl-toggle-label';label.textContent=`Show ${extra} more`;
+const chevron=document.createElement('span');chevron.className='cl-chevron';chevron.setAttribute('aria-hidden','true');chevron.textContent='↓';
+toggle.append(label,chevron);
+toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')==='true';ul.querySelectorAll('li').forEach((li,idx)=>{if(idx>=VISIBLE)li.hidden=open});toggle.setAttribute('aria-expanded',String(!open));label.textContent=open?`Show ${extra} more`:'Show less'});
+card.append(toggle)}}
 if(rel.action_needed){const note=document.createElement('p');note.className='cl-action';note.textContent=rel.action_needed;card.append(note)}
 grid.append(card)})}).catch(fallback)})();
 // Join form. Sends to the Wix page (Velo) via postMessage, only after the parent answers the capability check.
