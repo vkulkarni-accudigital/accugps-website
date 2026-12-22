@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>AccuGPS platform overview v2: hero loop source</title>
+<!--
+  Source for videos/accugps-platform-overview-hero-v2.mp4 (homepage hero loop, v2).
+  Illustrated from real AccuGPS platform screens; live video tiles use real dashcam
+  frames from ../platform-overview/frames. A camera zooms into each beat so the UI
+  stays readable when the video is shown at ~700px wide. No captions by design.
+  Rendered frame by frame by render.py; window.__seek(t) drives the timeline.
+  Open directly in a browser to preview (plays in real time).
+-->
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
+  :root{--orange:#F7941D;--red:#E8423F;--alert:#BE1E2D;--dark:#122023;--forest:#2E443C;--lime:#E6FF83;
+    --text:#1f2523;--muted:#66706b;--line:#e4e7e2;--green:#2DB84B}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1280px;height:800px;overflow:hidden;background:var(--dark)}
+  #stage{position:relative;width:1280px;height:800px;overflow:hidden;background:#EDF0EA;font-family:Figtree,"Segoe UI",sans-serif;color:var(--text)}
+
+  /* world: everything that lives on the map and zooms with the camera */
+  #world{position:absolute;left:0;top:0;width:1280px;height:800px;transform-origin:0 0;will-change:transform}
+  #world > svg{position:absolute;left:0;top:0}
+  .lbl{font:700 15px Figtree,sans-serif;fill:#83908a;letter-spacing:.4px}
+
+  .veh{position:absolute;left:0;top:0;width:0;height:0}
+  .pin{position:absolute;left:-19px;top:-50px;width:38px;height:38px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);
+    background:var(--orange);border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+  .pin.gray{background:#8d9690}
+  .pin svg{position:absolute;left:6px;top:6px;transform:rotate(45deg)}
+  .vl{position:absolute;top:-4px;left:50%;transform:translateX(-50%);white-space:nowrap;background:rgba(31,37,35,.86);color:#fff;
+    font-size:14px;font-weight:600;padding:2px 9px;border-radius:5px}
+  .pulse{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;background:rgba(247,148,29,.28);opacity:0}
+
+  .card{position:absolute;left:-118px;top:-262px;width:440px;height:196px;background:#fff;border-radius:14px;
+    box-shadow:0 14px 40px rgba(0,0,0,.22);transform-origin:118px 100%;opacity:0}
+  .card::after{content:"";position:absolute;left:106px;bottom:-11px;border:12px solid transparent;border-bottom:0;border-top-color:#fff}
+  .card .av{position:absolute;left:20px;top:20px;width:48px;height:48px;border-radius:50%;background:#fef1e1;display:flex;align-items:center;justify-content:center}
+  .card .nm{position:absolute;left:82px;top:20px;font-size:21px;font-weight:800}
+  .card .st{position:absolute;left:82px;top:50px;font-size:15px;font-weight:700;color:var(--green)}
+  .card .st i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-right:6px;vertical-align:1px}
+  .card .rows{position:absolute;left:20px;top:86px;right:20px;display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;font-size:14px;color:var(--muted)}
+  .card .rows b{display:block;color:var(--text);font-size:15px;font-weight:700}
+  .chip{position:absolute;top:146px;height:34px;line-height:32px;padding:0 15px;border:1.5px solid #d4d8d3;border-radius:17px;font-size:14px;font-weight:600;color:#333;background:#fff;white-space:nowrap}
+  .chip.on{border-color:var(--orange);background:var(--orange);color:#fff}
+
+  .stoptag{position:absolute;background:#fff;border-radius:8px;padding:6px 12px;font-size:16px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.18);white-space:nowrap;opacity:0}
+  .stoptag em{font-style:normal;color:var(--muted);font-weight:500}
+
+  /* screen-space UI (does not zoom) */
+  .appbar{position:absolute;left:0;top:0;width:1280px;height:70px;background:#fff;z-index:20;box-shadow:0 1px 0 #e3e3e3,0 4px 14px rgba(0,0,0,.06);display:flex;align-items:center}
+  .logo{display:flex;align-items:center;gap:8px;margin-left:24px}
+  .logo-a{width:40px;height:40px;border-radius:50%;background:var(--orange);color:#fff;font:800 29px/38px Figtree,sans-serif;text-align:center}
+  .logo-t{font:italic 700 30px/1 Figtree,sans-serif;letter-spacing:-.5px}
+  .logo-t .a{color:var(--orange)} .logo-t .g{color:#C8202F}
+  .nav{display:flex;gap:46px;margin-left:80px;font-size:21px;font-weight:600;color:#4a524e}
+  .nav span{position:relative;padding:22px 0}
+  .nav span.on{color:var(--orange)}
+  .nav span.on::after{content:"";position:absolute;left:0;right:0;bottom:12px;height:4px;border-radius:2px;background:var(--orange)}
+  .badge{position:absolute;top:8px;right:-28px;background:var(--red);color:#fff;font-size:14px;font-weight:800;padding:1px 8px;border-radius:10px;line-height:19px;font-style:normal}
+  .live-dot{margin-left:auto;margin-right:28px;display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700;color:#4a524e}
+  .live-dot i{width:11px;height:11px;border-radius:50%;background:var(--green);box-shadow:0 0 0 5px rgba(45,184,75,.18)}
+
+  #panel{position:absolute;right:0;top:70px;width:560px;height:730px;background:#fff;z-index:12;border-left:5px solid var(--orange);
+    box-shadow:-12px 0 36px rgba(0,0,0,.18);transform:translateX(105%);padding:18px 22px}
+  #panel .hd{display:flex;justify-content:space-between;align-items:center;font-size:22px;font-weight:800;margin-bottom:16px}
+  #panel .hd span{font-size:16px;font-weight:600;color:var(--muted)}
+  .tile{position:relative;width:513px;height:289px;background:#111;border-radius:8px;overflow:hidden;margin-bottom:16px}
+  .tile canvas{width:513px;height:289px;display:block}
+  .tile .tag{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.62);color:#fff;font-size:16px;font-weight:700;padding:4px 10px;border-radius:5px}
+  .tile .lv{position:absolute;right:12px;top:12px;background:var(--alert);color:#fff;font-size:15px;font-weight:800;padding:5px 10px;border-radius:5px;letter-spacing:.6px}
+  .tile .flash{position:absolute;inset:0;border:6px solid var(--alert);border-radius:8px;opacity:0}
+
+  .toast{position:absolute;left:36px;width:560px;background:#fff;border-radius:16px;box-shadow:0 18px 44px rgba(0,0,0,.26);z-index:15;overflow:hidden;display:flex;opacity:0}
+  .toast .bar{width:9px;background:var(--alert)}
+  .toast .bd{padding:20px 22px;display:flex;gap:18px;align-items:center;flex:1}
+  .toast .ic{width:56px;height:56px;border-radius:50%;background:#fbe9ea;display:flex;align-items:center;justify-content:center;flex:none}
+  .toast .k{font-size:15px;font-weight:800;letter-spacing:.9px;color:var(--alert);text-transform:uppercase}
+  .toast .t{font-size:28px;font-weight:800;margin-top:2px;letter-spacing:-.3px}
+  .toast .m{font-size:17px;color:var(--muted);margin-top:3px;font-weight:500}
+  .toast.amber .bar{background:var(--orange)} .toast.amber .ic{background:#fef1e1} .toast.amber .k{color:#c26b06}
+
+  #replay{position:absolute;left:50%;bottom:34px;width:900px;margin-left:-450px;height:96px;background:#fff;border-radius:18px;z-index:14;
+    box-shadow:0 14px 38px rgba(0,0,0,.22);display:flex;align-items:center;padding:0 28px;gap:24px;opacity:0}
+  .play{width:56px;height:56px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;flex:none}
+  .trk{position:relative;flex:1;height:8px;background:#eceeea;border-radius:4px}
+  .trk .fill{position:absolute;left:0;top:0;height:8px;width:0;background:var(--orange);border-radius:4px}
+  .trk .knob{position:absolute;top:-9px;left:0;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:#fff;border:5px solid var(--orange)}
+  .trk .tl{position:absolute;top:18px;font-size:15px;font-weight:600;color:var(--muted)}
+  .spd{border:1.5px solid #ddd;border-radius:8px;padding:5px 12px;font-size:18px;font-weight:800}
+  .rmeta{font-size:16px;color:var(--muted);white-space:nowrap;text-align:right;line-height:22px;font-weight:600}
+  .rmeta b{font-size:21px;color:var(--text);font-weight:800}
+
+
+  /* reports (traced from real Reports menu + Summary report) */
+  #dim{position:absolute;inset:0;background:rgba(18,32,35,.34);z-index:11;opacity:0}
+  #menu{position:absolute;top:66px;width:300px;background:#fff;border-radius:12px;box-shadow:0 14px 36px rgba(0,0,0,.22);z-index:22;padding:8px 0;opacity:0;transform-origin:20px 0}
+  #menu div{padding:9px 22px;font-size:19px;font-weight:600;color:#3d4541}
+  #menu div.hl{background:#fef1e1;color:#c26b06}
+  #report{position:absolute;left:90px;top:104px;width:1100px;height:640px;background:#fff;border-radius:18px;z-index:13;box-shadow:0 20px 56px rgba(0,0,0,.28);opacity:0;padding:24px 30px}
+  .rh{display:flex;align-items:center;gap:14px}
+  .rh .cr{font-size:24px;font-weight:800}.rh .cr span{color:var(--muted);font-weight:600}
+  .pill{border:1.5px solid #d9ddd8;border-radius:10px;padding:6px 14px;font-size:17px;font-weight:600;color:#3d4541}
+  .rh .sp{flex:1}
+  .btn{border:1.5px solid #d9ddd8;border-radius:10px;padding:6px 16px;font-size:17px;font-weight:700;color:#3d4541;background:#fff}
+  .btn.xl{border-color:var(--orange);color:#c26b06}
+  .btn.xl.on{background:var(--orange);color:#fff}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+  .kpi{border:1.5px solid var(--line);border-radius:14px;padding:16px 20px}
+  .kpi .l{font-size:16px;font-weight:600;color:var(--muted)}
+  .kpi .v{font-size:44px;font-weight:800;letter-spacing:-1px;margin-top:2px}
+  .kpi .v small{font-size:17px;font-weight:700;color:var(--green);margin-left:6px;letter-spacing:0}
+  .rbody{display:grid;grid-template-columns:1.25fr 1fr;gap:26px;margin-top:22px}
+  .rbody h4{font-size:18px;font-weight:800;margin-bottom:12px}
+  .bars{display:flex;align-items:flex-end;gap:9px;height:330px;border-bottom:2px solid var(--line);padding:0 4px}
+  .bars i{flex:1;background:var(--orange);border-radius:5px 5px 0 0;transform-origin:bottom;opacity:.9}
+  .bars i.we{background:#f9c27f}
+  .blab{display:flex;justify-content:space-between;font-size:14px;font-weight:600;color:var(--muted);margin-top:8px}
+  table{width:100%;border-collapse:collapse;font-size:18px}
+  th{text-align:left;font-size:15px;color:var(--muted);font-weight:700;padding:0 0 10px;border-bottom:1.5px solid var(--line)}
+  td{padding:20px 0;border-bottom:1px solid var(--line);font-weight:600}
+  td b{font-weight:800}
+  .sc{display:inline-block;min-width:44px;text-align:center;background:#e7f6ea;color:#1d8a38;border-radius:8px;padding:2px 8px;font-weight:800}
+  #dl{position:absolute;right:30px;bottom:24px;background:var(--dark);color:#fff;border-radius:12px;padding:12px 18px;font-size:18px;font-weight:700;display:flex;gap:12px;align-items:center;opacity:0}
+  #dl i{width:26px;height:26px;border-radius:50%;background:var(--lime);display:flex;align-items:center;justify-content:center;font-style:normal;color:var(--dark);font-size:16px;font-weight:900}
+  #cursor{position:absolute;left:0;top:0;z-index:40;width:0;height:0}
+  #cursor svg{position:absolute;left:-4px;top:-3px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+  #cursor .ring{position:absolute;left:-24px;top:-24px;width:48px;height:48px;border-radius:50%;border:4px solid var(--orange);opacity:0}
+
+  #fade{position:absolute;inset:0;background:var(--dark);z-index:50;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="world">
+    <svg id="map" width="1280" height="800" viewBox="0 0 1280 800"></svg>
+    <svg id="route-svg" width="1280" height="800" viewBox="0 0 1280 800">
+      <path id="route-sh" d="M1040 150 V410 H820 V520 H420 V650 H220" fill="none" stroke="rgba(247,148,29,.25)" stroke-width="20" stroke-linejoin="round" stroke-linecap="round"/>
+      <path id="route" d="M1040 150 V410 H820 V520 H420 V650 H220" fill="none" stroke="#F7941D" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle id="r-start" cx="1040" cy="150" r="13" fill="#2DB84B" stroke="#fff" stroke-width="4" opacity="0"/>
+      <circle id="r-s1" cx="820" cy="470" r="11" fill="#fff" stroke="#F7941D" stroke-width="5" opacity="0"/>
+      <circle id="r-s2" cx="420" cy="590" r="11" fill="#fff" stroke="#F7941D" stroke-width="5" opacity="0"/>
+      <circle id="r-glow" r="24" fill="rgba(247,148,29,.3)" opacity="0"/>
+      <circle id="r-dot" r="12" fill="#F7941D" stroke="#fff" stroke-width="4" opacity="0"/>
+    </svg>
+    <div class="stoptag" id="st1" style="left:840px;top:452px">Stop <em>· 12 min</em></div>
+    <div class="stoptag" id="st2" style="left:440px;top:572px">Stop <em>· 25 min</em></div>
+    <div id="vehicles"></div>
+  </div>
+
+  <div class="appbar">
+    <div class="logo"><div class="logo-a">a</div><div class="logo-t"><span class="a">accu</span><span class="g">gps</span></div></div>
+    <div class="nav"><span id="n-fleet" class="on">Fleet</span><span id="n-cam">Camera</span><span id="n-trip">Trip Replay</span><span id="n-al">Alerts<em class="badge" id="badge">2</em></span><span id="n-rep">Reports</span></div>
+    <div class="live-dot"><i></i>12 vehicles live</div>
+  </div>
+
+  <div id="panel">
+    <div class="hd">Van 12 · Live video <span>✕</span></div>
+    <div class="tile"><canvas id="cv-road" width="480" height="270"></canvas><span class="lv">● LIVE</span><span class="tag">Road</span><div class="flash" id="flash"></div></div>
+    <div class="tile"><canvas id="cv-cabin" width="480" height="270"></canvas><span class="lv">● LIVE</span><span class="tag">Cabin</span></div>
+  </div>
+
+  <div class="toast" id="toast1" style="top:470px">
+    <div class="bar"></div><div class="bd">
+      <div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#BE1E2D" stroke-width="2.4" stroke-linecap="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></svg></div>
+      <div><div class="k">AI camera alert</div><div class="t">Forward Collision Warning</div><div class="m">Van 12 · Erie Blvd E · just now</div></div>
+    </div>
+  </div>
+  <div class="toast amber" id="toast2" style="top:612px">
+    <div class="bar"></div><div class="bd">
+      <div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#c26b06" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 13l4-3"/></svg></div>
+      <div><div class="k">GPS alert</div><div class="t">Speeding over 65 mph</div><div class="m">Truck 04 · I-690 E · just now</div></div>
+    </div>
+  </div>
+
+  <div id="replay">
+    <div class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M7 4v16l13-8z"/></svg></div>
+    <div class="trk"><div class="fill" id="rb-fill"></div><div class="knob" id="rb-knob"></div><span class="tl" style="left:0">8:02 am</span><span class="tl" style="right:0">10:42 am</span></div>
+    <span class="spd">4x</span>
+    <div class="rmeta"><b>Van 12</b><br>Today's trips</div>
+  </div>
+
+  <div id="dim"></div>
+  <div id="menu"><div id="m-sum">Summary</div><div>Travel</div><div>Mileage</div><div>Driving time</div><div>Fuel</div><div>Work hours</div><div>Maintenance</div><div>IFTA state miles</div><div>Geofence visits</div></div>
+  <div id="report">
+    <div class="rh"><div class="cr"><span>Reports /</span> Summary</div><span class="pill">All vehicles</span><span class="pill">This month</span><div class="sp"></div><span class="btn">Print</span><span class="btn">CSV</span><span class="btn xl" id="b-xl">Excel</span></div>
+    <div class="kpis">
+      <div class="kpi"><div class="l">Distance (mi)</div><div class="v"><span id="k1">0</span><small>↑6%</small></div></div>
+      <div class="kpi"><div class="l">Driving time (hrs)</div><div class="v"><span id="k2">0</span><small>↑4%</small></div></div>
+      <div class="kpi"><div class="l">Stops</div><div class="v"><span id="k3">0</span></div></div>
+      <div class="kpi"><div class="l">Drive score</div><div class="v"><span id="k4">0</span><small>↑2</small></div></div>
+    </div>
+    <div class="rbody">
+      <div><h4>Daily distance</h4><div class="bars" id="bars"><i style="height:62%"></i><i style="height:74%"></i><i style="height:58%"></i><i style="height:80%"></i><i style="height:71%"></i><i class="we" style="height:30%"></i><i class="we" style="height:22%"></i><i style="height:66%"></i><i style="height:78%"></i><i style="height:69%"></i><i style="height:84%"></i><i style="height:75%"></i><i class="we" style="height:34%"></i><i class="we" style="height:26%"></i></div><div class="blab"><span>Dec 1</span><span>Dec 7</span><span>Dec 14</span></div></div>
+      <div><h4>By vehicle</h4><table><tr><th>Vehicle</th><th>Miles</th><th>Hours</th><th>Score</th></tr>
+        <tr><td><b>Van 12</b></td><td>412</td><td>46</td><td><span class="sc">98</span></td></tr>
+        <tr><td><b>Shuttle 3</b></td><td>386</td><td>41</td><td><span class="sc">97</span></td></tr>
+        <tr><td><b>Service 7</b></td><td>355</td><td>39</td><td><span class="sc">95</span></td></tr>
+        <tr><td><b>Truck 04</b></td><td>498</td><td>52</td><td><span class="sc">93</span></td></tr></table></div>
+    </div>
+    <div id="dl"><i>✓</i>Summary report.xlsx downloaded</div>
+  </div>
+
+  <div id="cursor"><div class="ring" id="ring"></div>
+    <svg width="34" height="40" viewBox="0 0 26 30"><path d="M3 2 L3 24 L9 18.5 L13 27 L17 25.3 L13 17 L21 17 Z" fill="#fff" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/></svg>
+  </div>
+  <div id="fade"></div>
+</div>
+
+<script>
+const DUR = 20;
+const $ = s => document.querySelector(s);
+const NS = 'http://www.w3.org/2000/svg';
+
+/* ---------- map (deterministic, seeded) ---------- */
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const H_MAJOR=[300,520], H_MINOR=[150,410,650], V_MAJOR=[420,820], V_MINOR=[220,620,1040,1240];
+const HS=[...H_MAJOR,...H_MINOR].sort((a,b)=>a-b), VS=[...V_MAJOR,...V_MINOR].sort((a,b)=>a-b);
+function buildMap(){
+  let s = '<rect width="1280" height="800" fill="#EDF0EA"/>';
+  const ys=[0,...HS,800], xs=[0,...VS,1280];
+  const parks = new Set(['3,2','4,2','5,4']);              // block col,row that are parks
+  let b = '<g fill="#E0E4DC" stroke="#D3D8CF" stroke-width="1">';
+  for(let r=0;r<ys.length-1;r++) for(let c=0;c<xs.length-1;c++){
+    const x0=xs[c]+14,x1=xs[c+1]-14,y0=ys[r]+14,y1=ys[r+1]-14; if(x1-x0<30||y1-y0<30) continue;
+    if(parks.has(c+','+r)){ s+=`<rect x="${x0-4}" y="${y0-4}" width="${x1-x0+8}" height="${y1-y0+8}" rx="12" fill="#CDE5C1"/>`;
+      for(let k=0;k<7;k++){ s+=`<circle cx="${x0+12+rnd()*(x1-x0-24)}" cy="${y0+12+rnd()*(y1-y0-24)}" r="${6+rnd()*7}" fill="#BCDDB0"/>`; } continue; }
+    // pack buildings in rows
+    let y=y0; while(y<y1-14){ const h=Math.min(y1-y, 18+rnd()*30); let x=x0;
+      while(x<x1-12){ const w=Math.min(x1-x, 16+rnd()*44); if(rnd()>.12) b+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(w-5).toFixed(1)}" height="${(h-5).toFixed(1)}" rx="2"/>`; x+=w; }
+      y+=h; }
+  }
+  s += b + '</g>';
+  // water: creek + lake corner
+  s += '<path d="M0 700 C 90 690 150 720 200 800 L0 800 Z" fill="#B5D8EA"/>';
+  s += '<path d="M0 0 H330 C 300 34 230 62 150 66 S 30 74 0 86 Z" fill="#B5D8EA"/>';
+  s += '<path d="M640 800 C 660 760 700 740 720 700 S 760 640 800 610" stroke="#B5D8EA" stroke-width="16" fill="none" stroke-linecap="round"/>';
+  // roads: casing then fill
+  const road=(w,c)=>{ let o=`<g stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round">`; return o; };
+  let minor='', major='';
+  H_MINOR.forEach(y=>minor+=`<path d="M-10 ${y} H1290"/>`); V_MINOR.forEach(x=>minor+=`<path d="M${x} -10 V810"/>`);
+  H_MAJOR.forEach(y=>major+=`<path d="M-10 ${y} H1290"/>`); V_MAJOR.forEach(x=>major+=`<path d="M${x} -10 V810"/>`);
+  s += road(16,'#D5DAD1')+minor+'</g>'+road(24,'#D5DAD1')+major+'</g>';
+  s += road(11,'#fff')+minor+'</g>'+road(18,'#fff')+major+'</g>';
+  s += '<path d="M-20 100 C 300 44, 520 124, 760 96 S 1100 44, 1300 92" stroke="#E2B458" stroke-width="26" fill="none"/>';
+  s += '<path id="hwy" d="M-20 100 C 300 44, 520 124, 760 96 S 1100 44, 1300 92" stroke="#FFD98A" stroke-width="19" fill="none"/>';
+  s += '<text class="lbl" x="1080" y="292">ERIE BLVD E</text><text class="lbl" x="40" y="512">W GENESEE ST</text><text class="lbl" x="1090" y="512">E GENESEE ST</text>';
+  s += '<text class="lbl" x="412" y="790" transform="rotate(-90 412 790)" dx="30">S SALINA ST</text><text class="lbl" x="812" y="790" transform="rotate(-90 812 790)" dx="30">S CROUSE AVE</text>';
+  s += '<text class="lbl" x="930" y="62" style="fill:#a8812f">I-690</text><text class="lbl" x="660" y="400" style="fill:#5d8a55">THORNDEN PARK</text>';
+  s += '<path id="p-crouse" d="M820 -60 V860" fill="none"/><path id="p-gen" d="M1340 520 H-60" fill="none"/><path id="p-620" d="M1240 860 V-60" fill="none"/><path id="p-650" d="M-60 650 H1340" fill="none"/>';
+  $('#map').innerHTML = s;
+}
+buildMap();
+
+/* ---------- vehicles ---------- */
+const truckIcon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>';
+function veh(id, label, gray){ const d=document.createElement('div'); d.className='veh'; d.id=id;
+  d.innerHTML=`<div class="pulse"></div><div class="pin${gray?' gray':''}">${truckIcon}</div><div class="vl">${label}</div>`; $('#vehicles').appendChild(d); return d; }
+const V = { truck:veh('v-truck','Truck 04'), svc:veh('v-svc','Service 7'), bus:veh('v-bus','Shuttle 3'), box:veh('v-box','Box 9'), pick:veh('v-pick','Pickup 2',true), van:veh('v-van','Van 12') };
+V.pick.style.transform='translate(1040px,650px)';
+V.van.insertAdjacentHTML('beforeend', `<div class="card" id="card">
+  <div class="av"><svg width="26" height="26" viewBox="0 0 24 24" fill="#F7941D"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></div>
+  <div class="nm">Van 12</div><div class="st"><i></i>Moving · 34 mph</div>
+  <div class="rows"><div>Driver<b>Service team</b></div><div>Location<b>Erie Blvd E</b></div></div>
+  <span class="chip" style="left:20px">Trip replay</span><span class="chip" style="left:136px">Share position</span><span class="chip" id="chip-live" style="left:283px">Live video</span>
+</div>`);
+
+/* ---------- camera ---------- */
+const cam = {x:640, y:420, s:1};
+const world = $('#world');
+const applyCam = () => world.style.transform = `translate(${640-cam.x*cam.s}px,${435-cam.y*cam.s}px) scale(${cam.s})`;
+const w2s = (wx,wy) => [640+(wx-cam.x)*cam.s, 435+(wy-cam.y)*cam.s];
+
+/* Van 12 along Erie Blvd (y=300): eases in from x=120, stops at 600 by 3.0s, creeps to 640 by 9.5s */
+function vanX(t){ if(t<=0) return 120; if(t<3){const k=t/3; return 120+480*(1-Math.pow(1-k,2.2));} if(t<9.5) return 600+40*((t-3)/6.5); return 640; }
+
+/* ---------- dashcam frames (real footage) ---------- */
+const N=90, road=[], cabin=[];
+function load(dir,arr){ const ps=[]; for(let i=1;i<=N;i++){ const im=new Image(); im.src=`../platform-overview/frames/${dir}/${String(i).padStart(3,'0')}.jpg`; arr.push(im); ps.push(im.decode().catch(()=>{})); } return ps; }
+const cr=$('#cv-road').getContext('2d'), cc=$('#cv-cabin').getContext('2d');
+function drawFrames(t){ const i=Math.floor(Math.max(0,t-5.6)*15)%N; if(road[i]&&road[i].complete) cr.drawImage(road[i],0,0,480,270); if(cabin[i]&&cabin[i].complete) cc.drawImage(cabin[i],0,0,480,270); }
+
+/* ---------- timeline ---------- */
+const tl = gsap.timeline({paused:true}); tl.set({},{},DUR);
+function along(el,sel,p0,p1){ const p=$(sel),L=p.getTotalLength(),o={p:p0};
+  const set=()=>{const pt=p.getPointAtLength(L*o.p); el.style.transform=`translate(${pt.x}px,${pt.y}px)`;}; set();
+  tl.to(o,{p:p1,duration:DUR,ease:'none',onUpdate:set},0); }
+along(V.truck,'#hwy',0,1); along(V.svc,'#p-crouse',.05,.9); along(V.bus,'#p-gen',.1,.85); along(V.box,'#p-620',.15,.8);
+const vp={t:0}; tl.to(vp,{t:DUR,duration:DUR,ease:'none',onUpdate:()=>V.van.style.transform=`translate(${vanX(vp.t)}px,300px)`},0);
+
+tl.fromTo('#fade',{opacity:1},{opacity:0,duration:.5,ease:'power1.out'},0);
+tl.to('#fade',{opacity:1,duration:.45,ease:'power1.in'},DUR-.45);
+
+// camera keyframes
+tl.to(cam,{x:600,y:360,s:1.22,duration:3.0,ease:'sine.inOut',onUpdate:applyCam},.2);
+tl.to(cam,{x:700,y:250,s:1.72,duration:1.0,ease:'power2.inOut',onUpdate:applyCam},3.35);
+tl.to(cam,{x:900,y:330,s:1.38,duration:.8,ease:'power2.inOut',onUpdate:applyCam},5.6);
+tl.to(cam,{x:640,y:415,s:1.0,duration:1.0,ease:'power2.inOut',onUpdate:applyCam},9.5);
+tl.to(cam,{x:640,y:420,s:1.0,duration:1.4,ease:'sine.inOut',onUpdate:applyCam},13.1);
+
+// vehicle pulses on the wide shot
+tl.fromTo('#vehicles .pulse',{opacity:.9,scale:.4},{opacity:0,scale:1.5,duration:1.1,stagger:.18,ease:'power1.out'},.7);
+
+// cursor: tracks world targets through the moving camera
+const cur=$('#cursor'), C={x:1180,y:760}; const setCur=()=>cur.style.transform=`translate(${C.x}px,${C.y}px)`; setCur();
+function moveTo(target, at, dur){ const st={k:0}; let from=null;
+  tl.to(st,{k:1,duration:dur,ease:'power2.inOut',onStart:()=>{from=[C.x,C.y];},onUpdate:()=>{
+    if(!from) from=[C.x,C.y]; const [tx,ty]=target(); C.x=from[0]+(tx-from[0])*st.k; C.y=from[1]+(ty-from[1])*st.k; setCur(); }},at); }
+function click(at){ tl.fromTo('#ring',{opacity:.95,scale:.4},{opacity:0,scale:1.5,duration:.45,ease:'power1.out'},at);
+  tl.to('#cursor svg',{scale:.85,duration:.08,yoyo:true,repeat:1,transformOrigin:'4px 3px'},at); }
+moveTo(()=>w2s(vanX(3.2),300-30),1.9,1.3); click(3.3);
+tl.fromTo('#v-van .pulse',{opacity:1,scale:.5},{opacity:0,scale:1.6,duration:.6},3.3);
+tl.fromTo('#card',{opacity:0,scale:.8},{opacity:1,scale:1,duration:.4,ease:'back.out(1.6)'},3.45);
+moveTo(()=>w2s(vanX(5)-118+283+55,300-262+146+17),4.45,.8); click(5.35);
+tl.to('#panel',{x:0,duration:.6,ease:'power3.out'},5.6);
+tl.to('#card',{opacity:0,scale:.92,duration:.3},5.7);
+moveTo(()=>[560,250],5.8,1.0);
+// alerts
+tl.fromTo('#toast1',{opacity:0,x:-50},{opacity:1,x:0,duration:.45,ease:'back.out(1.4)'},7.3);
+tl.fromTo('#badge',{scale:1.7},{scale:1,duration:.4,ease:'back.out(3)',immediateRender:false},7.3);
+tl.to('#flash',{opacity:1,duration:.15,repeat:3,yoyo:true},7.35);
+tl.fromTo('#toast2',{opacity:0,x:-50},{opacity:1,x:0,duration:.45,ease:'back.out(1.4)'},8.25);
+tl.fromTo('#badge',{scale:1.7},{scale:1,duration:.4,ease:'back.out(3)',immediateRender:false},8.25);
+// to trip replay
+tl.to(['#toast1','#toast2'],{opacity:0,x:-40,duration:.35,stagger:.06},9.4);
+tl.to('#panel',{x:'105%',duration:.5,ease:'power3.in'},9.4);
+tl.to('#cursor',{opacity:0,duration:.3},9.4);
+tl.to(['#v-truck','#v-svc','#v-bus','#v-box','#v-pick','#v-van'],{opacity:.25,duration:.4},9.6);
+const route=$('#route'), RL=route.getTotalLength(), rsh=$('#route-sh');
+[route,rsh].forEach(p=>{p.style.strokeDasharray=RL; p.style.strokeDashoffset=RL;});
+tl.to('#r-start',{opacity:1,duration:.3},9.9);
+tl.fromTo('#replay',{opacity:0,y:30},{opacity:1,y:0,duration:.45,ease:'power3.out'},9.9);
+tl.to(['#r-dot','#r-glow'],{opacity:1,duration:.2},10.0);
+const R={p:0}; const setR=()=>{ const d=RL*(1-R.p); route.style.strokeDashoffset=d; rsh.style.strokeDashoffset=d;
+  const pt=route.getPointAtLength(RL*R.p); ['#r-dot','#r-glow'].forEach(s=>{$(s).setAttribute('cx',pt.x);$(s).setAttribute('cy',pt.y);});
+  $('#rb-fill').style.width=(R.p*100)+'%'; $('#rb-knob').style.left=(R.p*100)+'%'; }; setR();
+const RD=2.9; tl.to(R,{p:1,duration:RD,ease:'none',onUpdate:setR},10.05);
+tl.to(['#r-s1','#st1'],{opacity:1,duration:.3},10.05+RD*(540/RL));
+tl.to(['#r-s2','#st2'],{opacity:1,duration:.3},10.05+RD*(1060/RL));
+// back to the live map
+tl.to(['#replay','#st1','#st2','#r-s1','#r-s2','#r-start','#r-dot','#r-glow','#route','#route-sh'],{opacity:0,duration:.4},13.1);
+tl.to(['#v-truck','#v-svc','#v-bus','#v-box','#v-pick','#v-van'],{opacity:1,duration:.4},13.2);
+
+// reports
+const navPt = sel => { const r=$(sel).getBoundingClientRect(); return [r.left+r.width/2, r.top+r.height/2+6]; };
+tl.set('#menu',{left:()=>$('#n-rep').getBoundingClientRect().left-24},0);
+tl.fromTo('#cursor',{opacity:0},{opacity:1,duration:.3,immediateRender:false},12.9);
+tl.set(C,{x:760,y:520,onComplete:setCur},12.9);
+moveTo(()=>navPt('#n-rep'),13.1,.8); click(13.95);
+tl.fromTo('#menu',{opacity:0,scale:.92,y:-8},{opacity:1,scale:1,y:0,duration:.3,ease:'power2.out'},14.0);
+tl.from('#menu div',{opacity:0,x:-10,duration:.2,stagger:.03},14.05);
+moveTo(()=>navPt('#m-sum'),14.35,.5); tl.call(()=>{},null,14.8);
+tl.set('#m-sum',{className:'hl'},14.75); click(14.9);
+tl.to('#menu',{opacity:0,duration:.2},15.0);
+tl.to('#dim',{opacity:1,duration:.4},15.0);
+tl.fromTo('#report',{opacity:0,y:40},{opacity:1,y:0,duration:.5,ease:'power3.out'},15.05);
+const K={a:0,b:0,c:0,d:0};
+tl.to(K,{a:1940,b:212,c:318,d:96,duration:1.3,ease:'power2.out',onUpdate:()=>{
+  $('#k1').textContent=Math.round(K.a).toLocaleString('en-US'); $('#k2').textContent=Math.round(K.b); $('#k3').textContent=Math.round(K.c); $('#k4').textContent=Math.round(K.d);}},15.35);
+tl.from('#bars i',{scaleY:0,duration:.45,stagger:.06,ease:'power2.out'},15.45);
+tl.from('#report tr',{opacity:0,y:10,duration:.3,stagger:.1},15.9);
+moveTo(()=>navPt('#b-xl'),16.9,.75); click(17.7);
+tl.set('#b-xl',{className:'btn xl on'},17.7);
+tl.fromTo('#dl',{opacity:0,y:14},{opacity:1,y:0,duration:.35,ease:'back.out(1.6)'},17.85);
+tl.to(['#report','#dim','#cursor'],{opacity:0,duration:.45},18.7);
+
+function setState(t){
+  const nav = t<5.6?'n-fleet': t<7.3?'n-cam': t<9.6?'n-al': t<13.2?'n-trip': t<13.95?'n-fleet': t<18.7?'n-rep':'n-fleet';
+  document.querySelectorAll('.nav span').forEach(e=>e.classList.toggle('on',e.id===nav));
+  $('#badge').textContent = t<7.3?'2': t<8.25?'3':'4';
+  $('#chip-live').classList.toggle('on', t>=5.35);
+}
+window.__seek = t => { tl.time(t,false); applyCam(); setState(t); drawFrames(t); };
+window.__dur = DUR;
+window.__ready = Promise.all([...load('road',road),...load('cabin',cabin),document.fonts.ready]).then(()=>{ window.__seek(0); return true; });
+if(!location.search.includes('render')){
+  window.__ready.then(()=>{ const t0=performance.now(); (function loop(){ window.__seek(((performance.now()-t0)/1000)%DUR); requestAnimationFrame(loop); })(); });
+}
+</script>
+</body>
+</html>
