@@ -31,6 +31,8 @@ accugps_*.html          one page per file, self-contained (inline CSS/JS). Stays
 accugps_industry_*.html 5 industry landing pages (construction, medical, transportation,
                          property, delivery). Have the shared footer (verified 2026-12-08).
 index.html, _redirects  GitHub Pages entry point
+../accugps_archive/      local-only source material (delivered zips, extracted packs, raw platform
+                         recordings), moved out 2026-12-22. Manifest paths starting videos/ point here.
 images/ videos/ docs/   static assets, referenced as ./images/... etc. from the HTML files
 reference/              brand extract, mental model notes (background, not live content)
 docs/decisions.md       dated decision log
