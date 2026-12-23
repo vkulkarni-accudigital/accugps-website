@@ -64,6 +64,7 @@ concepts/                    unconfirmed exploratory builds, not live, not wired
 - No buzzword copy: "passionate about," "world-class," "disruptive," "best-in-class," "game-changing," "our team of experts," "please feel free to contact us."
 - Active voice, max 25 words per sentence, Grade 8-10 reading level.
 - Mobile breakpoints: 900px and 768px minimum.
+- Heading accent (2026-12-22): the last line of a two-line h1/h2 gets a brand color matched to the section background: `span.bca` rust #D67D2F (white/cream), `.bca-deep` #C2671E (off-white, light sage), `.bca-ink` #874514 (yellow), `.bca-lime` #E6FF83 (dark), `.bca-mark` lime highlighter (mist/sage). Copy the CSS block from any live page.
 - Real specifics only: phone (888) 519-9128, address 5727 E. Seneca Turnpike, Jamesville, NY 13078, email info@accugps.com, platform login i.accugps.com/map-view.
 - Brand voice, product facts, and color palette: the `anthropic-skills:accugps-brand` skill is the source of truth, not this file.
 
