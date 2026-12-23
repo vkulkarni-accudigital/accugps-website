@@ -869,6 +869,10 @@ footer.accugps-site-footer{display:block;width:100%;max-width:none;margin:0;padd
 .accugps-site-footer .agf-bottom{border-top:1px solid #12202325;display:flex;justify-content:space-between;gap:20px;font-size:10px;font-weight:400;line-height:1.5;letter-spacing:normal;color:#52605d;margin:50px 0 0;padding:25px 0 0}
 @media(max-width:900px){.accugps-site-footer .agf-grid{gap:30px;grid-template-columns:1.4fr 1fr 1fr}.accugps-site-footer .agf-col:last-child{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px 30px;align-items:baseline}.accugps-site-footer .agf-col:last-child strong{width:100%;margin-bottom:0}}
 @media(max-width:768px){.accugps-site-footer .agf-grid{grid-template-columns:1fr 1fr;gap:30px}.accugps-site-footer .agf-brand-block{grid-column:1/-1}.accugps-site-footer .agf-brand-block p{max-width:310px}.accugps-site-footer .agf-col:last-child{display:block}.accugps-site-footer .agf-col:last-child strong{margin-bottom:20px}.accugps-site-footer .agf-bottom{flex-direction:column;margin-top:30px}}
+
+/* Brand accent headlines (site-wide, Dec 2026): last line of two-line headings in a brand color matched to its background. */
+:is(h1,h2) span.bca{color:#D67D2F}:is(h1,h2) span.bca-deep{color:#C2671E}:is(h1,h2) span.bca-ink{color:#874514}:is(h1,h2) span.bca-lime{color:#E6FF83}
+:is(h1,h2) span.bca-mark{color:inherit;background:linear-gradient(transparent 58%,#E6FF83 58%,#E6FF83 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding-inline:.06em}
 </style>
 </head>
 
@@ -1193,7 +1197,7 @@ footer.accugps-site-footer{display:block;width:100%;max-width:none;margin:0;padd
     <div class="problems-inner">
       <div class="problems-header">
         <span class="eyebrow dark">Common Situations</span>
-        <h2 class="section-title">Problems property service fleets<br>deal with every week.</h2>
+        <h2 class="section-title">Problems property service fleets<br><span class="bca">deal with every week.</span></h2>
       </div>
       <div class="problems-grid">
         <div class="problem-card">
@@ -1226,7 +1230,7 @@ footer.accugps-site-footer{display:block;width:100%;max-width:none;margin:0;padd
     <div class="why-inner">
       <div style="text-align:center; margin-bottom:8px;">
         <span class="eyebrow dark" style="text-align:center; display:block;">Why AccuGPS</span>
-        <h2 class="section-title" style="text-align:center;">Built for working fleets.<br>Not enterprise software.</h2>
+        <h2 class="section-title" style="text-align:center;">Built for working fleets.<br><span class="bca-deep">Not enterprise software.</span></h2>
       </div>
       <div class="why-grid">
         <div class="why-card">
@@ -1261,7 +1265,7 @@ footer.accugps-site-footer{display:block;width:100%;max-width:none;margin:0;padd
   <section class="section-faq">
     <div class="faq-inner">
       <span class="eyebrow dark" style="display:block; text-align:center;">Common Questions</span>
-      <h2 class="section-title" style="text-align:center; margin-bottom:48px;">Property service fleet<br>tracking questions.</h2>
+      <h2 class="section-title" style="text-align:center; margin-bottom:48px;">Property service fleet<br><span class="bca">tracking questions.</span></h2>
 
       <div class="faq-item">
         <div class="faq-q">Can I see which technician is closest to a new job request?</div>
@@ -1321,7 +1325,7 @@ footer.accugps-site-footer{display:block;width:100%;max-width:none;margin:0;padd
   <section class="section-cta-banner">
     <div class="cta-banner-inner">
       <span class="eyebrow accent" style="display:block; text-align:center;">Get Started</span>
-      <h2 class="cta-banner-title">Protect your fleet.<br>Start at $129.</h2>
+      <h2 class="cta-banner-title">Protect your fleet.<br><span class="bca-lime">Start at $129.</span></h2>
       <p class="cta-banner-sub">Hardware, activation, and year one service included. No contracts. Cancel any time.</p>
       <div class="cta-banner-buttons">
         <button class="btn-primary" onclick="window.top.location.href='https://www.accugps.com/category/gps-trackers'">

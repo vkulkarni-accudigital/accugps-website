@@ -49,6 +49,10 @@ footer.accugps-site-footer{display:block;width:100%;max-width:none;margin:0;padd
 .accugps-site-footer .agf-bottom{border-top:1px solid #12202325;display:flex;justify-content:space-between;gap:20px;font-size:10px;font-weight:400;line-height:1.5;letter-spacing:normal;color:#52605d;margin:50px 0 0;padding:25px 0 0}
 @media(max-width:900px){.accugps-site-footer .agf-grid{gap:30px;grid-template-columns:1.4fr 1fr 1fr}.accugps-site-footer .agf-col:last-child{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px 30px;align-items:baseline}.accugps-site-footer .agf-col:last-child strong{width:100%;margin-bottom:0}}
 @media(max-width:768px){.accugps-site-footer .agf-grid{grid-template-columns:1fr 1fr;gap:30px}.accugps-site-footer .agf-brand-block{grid-column:1/-1}.accugps-site-footer .agf-brand-block p{max-width:310px}.accugps-site-footer .agf-col:last-child{display:block}.accugps-site-footer .agf-col:last-child strong{margin-bottom:20px}.accugps-site-footer .agf-bottom{flex-direction:column;margin-top:30px}}
+
+/* Brand accent headlines (site-wide, Dec 2026): last line of two-line headings in a brand color matched to its background. */
+:is(h1,h2) span.bca{color:#D67D2F}:is(h1,h2) span.bca-deep{color:#C2671E}:is(h1,h2) span.bca-ink{color:#874514}:is(h1,h2) span.bca-lime{color:#E6FF83}
+:is(h1,h2) span.bca-mark{color:inherit;background:linear-gradient(transparent 58%,#E6FF83 58%,#E6FF83 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding-inline:.06em}
 </style>
 </head>
 <body>
@@ -89,7 +93,7 @@ footer.accugps-site-footer{display:block;width:100%;max-width:none;margin:0;padd
   <section class="section dark">
     <div class="wrap">
       <div class="eyebrow">From Your Phone</div>
-      <h2 class="title" style="margin-top:18px">Everything you need,<br>without opening a laptop.</h2>
+      <h2 class="title" style="margin-top:18px">Everything you need,<br><span class="bca-lime">without opening a laptop.</span></h2>
       <p class="sub">The app connects to the same account and data as the web platform, so nothing is out of sync between your desk and your truck.</p>
       <div class="blocks">
         <div class="block"><div class="k">Live Location</div><div class="v">See every vehicle</div><p>Check where your fleet is right now, without calling anyone.</p></div>
