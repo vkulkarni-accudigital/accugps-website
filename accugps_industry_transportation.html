@@ -1,232 +1,123 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GPS Tracking and Fleet Cameras for Transportation and Logistics | AccuGPS</title>
+<meta name="description" content="GPS tracking and fleet dash cameras for transportation and logistics fleets in Central New York and nationwide. IFTA mileage logging, fuel reporting, and accident exoneration. Call (888) 519-9128.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#122023;--forest:#2e443c;--deep:#162c23;--mist:#cfdddf;--sage:#a9bb96;--lime:#e6ff83;--orange:#f7941d;--rust:#d67d2f;--gold:#ffc300;--cream:#ffe8a3;--paper:#fafbf7;--line:#d8ded4;--muted:#526058;--font:'Figtree',sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;color:var(--ink);background:var(--paper);font-family:var(--font);line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}a{color:inherit}button{font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #a34c00;outline-offset:4px}
+.skip{position:fixed;left:10px;top:-100px;background:var(--lime);color:var(--ink);padding:12px;z-index:10;font-weight:700;text-decoration:none}.skip:focus{top:10px}
+.wrap{width:min(1180px,calc(100% - 7vw));margin:auto}
+.eyebrow{display:block;font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#874514;margin-bottom:16px}
+h1,h2{font-weight:800;letter-spacing:-.03em;line-height:1.08;margin:0}
+h1{font-size:clamp(38px,4.6vw,56px)}h2{font-size:clamp(27px,3.2vw,40px)}
+h3{font-size:19px;letter-spacing:-.01em;margin:0}
+p{margin:0;color:var(--muted)}
+:is(h1,h2) span.bca{color:var(--rust)}:is(h1,h2) span.bca-deep{color:#C2671E}:is(h1,h2) span.bca-ink{color:#874514}:is(h1,h2) span.bca-lime{color:var(--lime)}
+:is(h1,h2) span.bca-mark{color:inherit;background:linear-gradient(transparent 58%,var(--lime) 58%,var(--lime) 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding-inline:.06em}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:7px;text-decoration:none;font-size:14px;font-weight:700;border:1px solid transparent;transition:background .18s,border-color .18s}
+.btn-dark{background:var(--forest);color:#fff}.btn-dark:hover{background:var(--deep)}
+.btn-orange{background:var(--orange);color:var(--ink)}.btn-orange:hover{background:var(--gold)}
+.btn-line{border-color:#9caa94;color:var(--ink);background:transparent}.btn-line:hover{background:#fff}
+.crumb{padding:0 0 10px;display:flex;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.crumb a{text-decoration:none}.crumb a:hover{color:var(--forest)}
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="GPS tracking and fleet dash cameras for transportation and logistics companies in Central New York and nationwide. Route efficiency, HOS compliance, FMCSA documentation, accident exoneration. $129 all-in. No contracts. Call (888) 519-9128.">
-  <title>GPS Tracking and Fleet Cameras for Transportation and Logistics | AccuGPS</title>
+.hero{padding:120px 0 60px;background:var(--paper)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:start}
+.scenario{font-size:15px;font-style:italic;color:var(--muted);max-width:480px;margin-bottom:20px}
+.hero h1{margin-bottom:20px}
+.lede{font-size:17px;line-height:1.65;color:var(--muted);max-width:500px;margin-bottom:30px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:34px;margin-top:40px;padding-top:26px;border-top:1px solid var(--line);flex-wrap:wrap}
+.hero-stat strong{display:block;font-size:22px;font-weight:800;color:var(--forest)}
+.hero-stat span{display:block;font-size:12px;color:var(--muted);margin-top:3px;max-width:150px}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&display=swap" rel="stylesheet">
+.jump{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.jump a{display:grid;grid-template-columns:44px 1fr auto;gap:16px;align-items:center;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:10px;text-decoration:none;transition:border-color .18s,transform .18s}
+.jump a:hover{border-color:var(--rust);transform:translateX(3px)}
+.jump .ico{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}.jump .ico svg{width:20px;height:20px}
+.jump strong{display:block;font-size:16px;line-height:1.3}.jump span.sub{display:block;font-size:13px;color:var(--muted);line-height:1.4;margin-top:2px}
+.jump .arr{color:var(--rust);font-weight:800}
+.i-track{background:var(--cream)}.i-cam{background:var(--mist)}
 
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-734P54F0RR"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-734P54F0RR');
-  </script>
+.group{padding:84px 0}.group.white{background:#fff}.group.mist{background:var(--mist)}
+.group.mist .eyebrow{color:var(--forest)}
+.group-head{max-width:620px;margin-bottom:36px}
+.group-head p{font-size:16px;line-height:1.65;margin-top:14px;max-width:480px}
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px 36px;margin:36px 0 40px}
+.feature{display:flex;gap:14px;align-items:flex-start}
+.feature .dot{flex:none;width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--forest)}
+.feature .dot svg{width:17px;height:17px}
+.feature strong{display:block;font-size:15px;font-weight:700;color:var(--ink);margin-bottom:3px}
+.feature p{font-size:13.5px;line-height:1.6}
+.f-cream .dot{background:var(--cream)}.f-mist .dot{background:#e4ecea}.f-lime .dot{background:#e8f8d7}.f-gold .dot{background:#fff3cf}
 
-  <style>
-    :root {
-      --dark: #122023;
-      --forest: #2E443C;
-      --deep: #162C23;
-      --accent: #E6FF83;
-      --teal-light: #CFDDDF;
-      --sage: #A9BB96;
-      --green-light: #E8F8D7;
-      --white: #FFFFFF;
-      --off-white: #F7F7F5;
-      --body-text: #3C3C3C;
-      --muted: #666666;
-      --muted-dark: rgba(255,255,255,0.55);
-      --font-body: 'Figtree', sans-serif;
-    }
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;transition:border-color .18s,transform .18s}
+.card:hover{border-color:var(--rust);transform:translateY(-2px)}
+.group.mist .card{background:#fff;border-color:#b9cacd}
+.card-media{background:#f3f5f0;height:160px;display:flex;align-items:center;justify-content:center;padding:14px}
+.card-media img{max-height:100%;max-width:100%;object-fit:contain}
+.card-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:16px}.card .sub{font-size:12px;color:var(--muted);margin-top:2px}
+.card-body p{font-size:13px;line-height:1.55}
+.card-foot{border-top:1px solid var(--line);padding-top:12px;margin-top:auto;font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;color:var(--ink)}
+.card:hover .card-foot{color:#a34c00}
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body { font-family: var(--font-body); background: var(--white); color: var(--body-text); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+.footage-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px}
+.footage-cell{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.footage-cell img{width:100%;height:230px;object-fit:cover;display:block}
+.footage-label{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,rgba(0,0,0,.65));padding:30px 14px 12px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#fff}
+.platform-note{margin-top:16px;font-size:13px;line-height:1.6;color:var(--muted)}
+.platform-note a{color:var(--forest);font-weight:700;text-decoration:none}
 
-    .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sage); display: block; margin-bottom: 14px; }
-    .eyebrow.dark { color: var(--forest); }
-    .eyebrow.accent { color: var(--accent); }
+.problems-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.problem-card{background:#f2f4ee;border:1px solid var(--line);border-radius:14px;padding:30px 28px}
+.problem-label{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.problem-card h3{font-size:19px;line-height:1.3;margin-bottom:14px}
+.problem-rule{width:30px;height:2px;background:var(--rust);border-radius:2px;margin-bottom:14px}
+.problem-card p{font-size:14px;line-height:1.65}
 
-    .section-title { font-size: clamp(32px, 5vw, 52px); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; color: var(--dark); }
-    .section-title.light { color: var(--white); }
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.why-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px}
+.why-icon{width:44px;height:44px;border-radius:10px;color:var(--forest);display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.why-icon svg{width:21px;height:21px}
+.why-card h3{margin-bottom:8px}.why-card p{font-size:14px;line-height:1.65}
+.why1 .why-icon{background:var(--mist)}.why2 .why-icon{background:var(--cream)}.why3 .why-icon{background:#e8f8d7}
 
-    .section-sub { font-size: 17px; line-height: 1.65; color: var(--muted); max-width: 560px; }
-    .section-sub.light { color: var(--muted-dark); }
+.faq-wrap{max-width:780px;margin:0 auto}
+details{border-bottom:1px solid var(--line);padding:22px 0}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font-size:16px;font-weight:700}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font-size:24px;font-weight:400;color:var(--forest);line-height:1}
+details[open] summary::after{content:'\2212'}
+details p{font-size:14px;line-height:1.65;margin-top:12px;max-width:62ch}
 
-    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: var(--dark); font-family: var(--font-body); font-size: 15px; font-weight: 700; padding: 14px 28px; border: none; border-radius: 8px; cursor: pointer; text-decoration: none; transition: background 0.2s, transform 0.15s; }
-    .btn-primary:hover { background: #d4f060; transform: translateY(-1px); }
+.geo-eyebrow{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:30px}
+.geo-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.geo-grid h2{font-size:18px;font-weight:700;letter-spacing:-.01em;margin-bottom:10px;line-height:1.35}
+.geo-grid p{font-size:14px;line-height:1.7}
 
-    .btn-ghost { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--white); font-family: var(--font-body); font-size: 15px; font-weight: 600; padding: 14px 28px; border: 1.5px solid rgba(255,255,255,0.3); border-radius: 8px; cursor: pointer; text-decoration: none; transition: border-color 0.2s, background 0.2s; }
-    .btn-ghost:hover { border-color: rgba(255,255,255,0.55); background: rgba(255,255,255,0.06); }
+.closing{background:var(--ink);color:#fff;padding:90px 0;text-align:center;position:relative;overflow:hidden}
+.closing::before{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:700px;height:380px;background:radial-gradient(ellipse,rgba(46,68,60,.5) 0%,transparent 70%);pointer-events:none}
+.closing-inner{position:relative;max-width:620px;margin:0 auto}
+.closing .eyebrow{color:var(--lime);text-align:center}
+.closing h2{color:#fff;margin-bottom:16px}
+.closing p.lead{font-size:16px;color:rgba(255,255,255,.68);margin-bottom:32px}
+.closing-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn-line-dark{border-color:rgba(255,255,255,.35);color:#fff;background:transparent}.btn-line-dark:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.6)}
+.closing-contact{margin-top:24px;font-size:14px;color:rgba(255,255,255,.6)}
+.closing-contact a{color:var(--lime);text-decoration:none;font-weight:600}
 
-    /* HERO */
-    .page-hero { background: var(--dark); padding: 88px 80px 96px; position: relative; overflow: hidden; }
-    .page-hero::before { content: ''; position: absolute; top: -120px; right: -80px; width: 600px; height: 600px; background: radial-gradient(circle, rgba(46,68,60,0.5) 0%, transparent 70%); pointer-events: none; }
-    .hero-inner { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; position: relative; z-index: 1; }
-    .hero-breadcrumb { display: flex; align-items: center; gap: 8px; margin-bottom: 24px; font-size: 13px; color: var(--muted-dark); }
-    .hero-breadcrumb a { color: var(--muted-dark); text-decoration: none; }
-    .hero-breadcrumb a:hover { color: var(--accent); }
-    .hero-breadcrumb-sep { opacity: 0.4; }
-    .hero-industry-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(230,255,131,0.1); border: 1px solid rgba(230,255,131,0.2); border-radius: 100px; padding: 6px 14px; margin-bottom: 24px; }
-    .hero-industry-badge span { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
-    .hero-headline { font-size: clamp(38px, 5.5vw, 64px); font-weight: 900; line-height: 1.05; letter-spacing: -0.03em; color: var(--white); margin-bottom: 24px; }
-    .hero-headline .accent { color: var(--accent); }
-    .hero-sub { font-size: 18px; line-height: 1.6; color: var(--muted-dark); margin-bottom: 36px; max-width: 520px; }
-    .hero-cta-row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
-    .hero-stat-row { display: flex; gap: 32px; margin-top: 48px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.08); }
-    .hero-stat-num { font-size: 28px; font-weight: 800; color: var(--accent); line-height: 1; }
-    .hero-stat-label { font-size: 12px; color: var(--muted-dark); margin-top: 4px; }
-
-    .hero-suite-cards { display: flex; flex-direction: column; gap: 16px; }
-    .hero-suite-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px 28px; cursor: pointer; transition: border-color 0.2s, background 0.2s, transform 0.15s; text-align: left; }
-    .hero-suite-card:hover { border-color: rgba(230,255,131,0.3); background: rgba(230,255,131,0.05); transform: translateX(4px); }
-    .suite-card-label { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage); margin-bottom: 8px; }
-    .suite-card-title { font-size: 20px; font-weight: 800; color: var(--white); margin-bottom: 6px; }
-    .suite-card-desc { font-size: 14px; color: var(--muted-dark); line-height: 1.5; }
-    .suite-card-cta { display: flex; align-items: center; gap: 6px; margin-top: 14px; font-size: 13px; font-weight: 700; color: var(--accent); }
-
-    /* GPS SECTION */
-    .section-gps { background: var(--dark); padding: 100px 80px; }
-    .section-inner { max-width: 1120px; margin: 0 auto; }
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
-    .two-col.reversed .col-visual { order: -1; }
-
-    .gps-use-cases { display: flex; flex-direction: column; gap: 28px; margin-top: 40px; }
-    .use-case { display: flex; gap: 18px; align-items: flex-start; }
-    .use-case-icon { width: 44px; height: 44px; border-radius: 10px; background: rgba(230,255,131,0.1); border: 1px solid rgba(230,255,131,0.15); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--accent); }
-    .use-case-icon svg { width: 20px; height: 20px; }
-    .use-case-title { font-size: 16px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
-    .use-case-body { font-size: 14px; line-height: 1.6; color: var(--muted-dark); }
-
-    .gps-price-block { margin-top: 40px; padding: 24px 28px; background: rgba(230,255,131,0.06); border: 1px solid rgba(230,255,131,0.15); border-radius: 14px; display: flex; align-items: center; gap: 24px; }
-    .gps-price-num { font-size: 48px; font-weight: 900; color: var(--accent); letter-spacing: -0.03em; line-height: 1; }
-    .gps-price-detail { font-size: 13px; color: var(--muted-dark); line-height: 1.5; }
-    .gps-price-detail strong { color: rgba(255,255,255,0.7); }
-
-    .platform-mockup { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; overflow: hidden; }
-    .platform-browser-bar { background: rgba(255,255,255,0.06); padding: 12px 18px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid rgba(255,255,255,0.06); }
-    .browser-dot { width: 10px; height: 10px; border-radius: 50%; }
-    .browser-dot:nth-child(1) { background: #FF5F57; }
-    .browser-dot:nth-child(2) { background: #FFBD2E; }
-    .browser-dot:nth-child(3) { background: #28CA41; }
-    .browser-url { flex: 1; background: rgba(255,255,255,0.06); border-radius: 6px; padding: 4px 12px; font-size: 11px; color: rgba(255,255,255,0.35); margin-left: 8px; }
-    .platform-map-area { background: linear-gradient(135deg, #1a2e2a 0%, #122023 100%); height: 220px; position: relative; overflow: hidden; }
-    .platform-map-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(230,255,131,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(230,255,131,0.04) 1px, transparent 1px); background-size: 32px 32px; }
-    .platform-vehicle-dot { position: absolute; width: 12px; height: 12px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 0 6px rgba(230,255,131,0.15); }
-    .platform-vehicle-dot:nth-child(2) { top: 28%; left: 18%; }
-    .platform-vehicle-dot:nth-child(3) { top: 52%; left: 48%; animation: pulse 2s infinite; }
-    .platform-vehicle-dot:nth-child(4) { top: 22%; left: 74%; }
-    .platform-vehicle-dot:nth-child(5) { top: 70%; left: 62%; }
-    @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 6px rgba(230,255,131,0.15); } 50% { box-shadow: 0 0 0 14px rgba(230,255,131,0.05); } }
-    .platform-label { position: absolute; top: 16px; left: 16px; background: rgba(230,255,131,0.15); border: 1px solid rgba(230,255,131,0.25); border-radius: 6px; padding: 4px 10px; font-size: 11px; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; }
-    .platform-feature-strip { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(255,255,255,0.06); }
-    .platform-feature { padding: 16px 18px; border-right: 1px solid rgba(255,255,255,0.06); display: flex; flex-direction: column; gap: 4px; }
-    .platform-feature:last-child { border-right: none; }
-    .pf-img { width: 100%; height: 56px; object-fit: cover; border-radius: 6px; margin-bottom: 6px; opacity: 0.85; }
-    .pf-label { font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.55); }
-
-    /* CAMERA SECTION */
-    .section-cameras { background: var(--forest); padding: 100px 80px; }
-    .camera-use-cases { display: flex; flex-direction: column; gap: 28px; margin-top: 40px; }
-    .cam-use-case { display: flex; gap: 18px; align-items: flex-start; }
-    .cam-icon { width: 44px; height: 44px; border-radius: 10px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--accent); }
-    .cam-icon svg { width: 20px; height: 20px; }
-    .cam-use-title { font-size: 16px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
-    .cam-use-body { font-size: 14px; line-height: 1.6; color: rgba(255,255,255,0.6); }
-
-    .footage-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 32px; }
-    .footage-cell { border-radius: 12px; overflow: hidden; position: relative; background: rgba(0,0,0,0.3); }
-    .footage-cell img { width: 100%; height: 140px; object-fit: cover; display: block; opacity: 0.9; }
-    .footage-label { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.7)); padding: 20px 12px 10px; font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.85); letter-spacing: 0.06em; text-transform: uppercase; }
-
-    .video-placeholder { margin-top: 32px; border-radius: 14px; overflow: hidden; position: relative; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.1); aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-    .video-placeholder:hover .video-play { transform: scale(1.08); }
-    .video-bg-label { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 12px; }
-    .video-play { width: 64px; height: 64px; background: rgba(230,255,131,0.2); border: 2px solid var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: transform 0.2s; }
-    .video-play svg { width: 24px; height: 24px; color: var(--accent); margin-left: 4px; }
-    .video-caption { font-size: 13px; color: rgba(255,255,255,0.5); }
-
-    .camera-product-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
-    .camera-product-chip { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 18px 20px; display: flex; align-items: center; gap: 14px; }
-    .camera-product-chip img { width: 64px; height: 56px; object-fit: contain; }
-    .chip-info-title { font-size: 14px; font-weight: 700; color: var(--white); margin-bottom: 3px; }
-    .chip-info-rec { font-size: 12px; color: var(--accent); font-weight: 600; }
-    .cam-cta-row { display: flex; gap: 14px; margin-top: 36px; flex-wrap: wrap; }
-
-    .hero-scenario { font-size: 15px; font-style: italic; line-height: 1.6; color: rgba(255,255,255,0.45); margin-bottom: 20px; max-width: 480px; }
-
-    /* PROBLEMS WE SOLVE */
-    .section-problems { background: var(--white); padding: 96px 80px; }
-    .problems-inner { max-width: 1120px; margin: 0 auto; }
-    .problems-header { text-align: center; margin-bottom: 56px; }
-    .problems-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-    .problem-card { background: var(--off-white); border-radius: 16px; padding: 36px 32px; border: 1px solid rgba(0,0,0,0.05); position: relative; overflow: hidden; }
-    .problem-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--accent); opacity: 0; transition: opacity 0.2s; }
-    .problem-card:hover::before { opacity: 1; }
-    .problem-label { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
-    .problem-title { font-size: 20px; font-weight: 800; color: var(--dark); line-height: 1.25; margin-bottom: 14px; letter-spacing: -0.01em; }
-    .problem-divider { width: 32px; height: 2px; background: var(--accent); margin-bottom: 14px; border-radius: 2px; }
-    .problem-solution { font-size: 14px; line-height: 1.65; color: var(--muted); }
-
-    /* WHY ACCUGPS */
-    .section-why { background: var(--off-white); padding: 80px 80px; }
-    .why-inner { max-width: 1120px; margin: 0 auto; }
-    .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 48px; }
-    .why-card { background: var(--white); border-radius: 14px; padding: 32px 28px; border: 1px solid rgba(0,0,0,0.06); }
-    .why-icon { width: 48px; height: 48px; border-radius: 12px; background: var(--green-light); display: flex; align-items: center; justify-content: center; margin-bottom: 18px; color: var(--forest); }
-    .why-icon svg { width: 22px; height: 22px; }
-    .why-title { font-size: 17px; font-weight: 800; color: var(--dark); margin-bottom: 8px; }
-    .why-body { font-size: 14px; line-height: 1.65; color: var(--muted); }
-
-    /* FAQ */
-    .section-faq { background: var(--white); padding: 96px 80px; }
-    .faq-inner { max-width: 800px; margin: 0 auto; }
-    .faq-item { border-bottom: 1px solid rgba(0,0,0,0.08); padding: 24px 0; }
-    .faq-item:first-of-type { padding-top: 0; }
-    .faq-q { font-size: 17px; font-weight: 700; color: var(--dark); margin-bottom: 10px; }
-    .faq-a { font-size: 15px; line-height: 1.65; color: var(--muted); }
-
-    /* GEO */
-    .section-geo { background: var(--off-white); padding: 80px 80px; }
-    .section-geo-inner { max-width: 1120px; margin: 0 auto; }
-    .geo-intro { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 32px; }
-    .geo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
-    .geo-block h2 { font-size: 18px; font-weight: 700; color: var(--dark); margin-bottom: 10px; line-height: 1.35; }
-    .geo-block p { font-size: 14px; color: var(--muted); line-height: 1.7; }
-
-    /* CTA BANNER */
-    .section-cta-banner { background: var(--dark); padding: 96px 80px; text-align: center; position: relative; overflow: hidden; }
-    .section-cta-banner::before { content: ''; position: absolute; top: -100px; left: 50%; transform: translateX(-50%); width: 700px; height: 400px; background: radial-gradient(ellipse, rgba(46,68,60,0.5) 0%, transparent 70%); pointer-events: none; }
-    .cta-banner-inner { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
-    .cta-banner-title { font-size: clamp(32px, 4vw, 48px); font-weight: 900; color: var(--white); line-height: 1.1; margin-bottom: 16px; }
-    .cta-banner-sub { font-size: 17px; color: var(--muted-dark); margin-bottom: 36px; line-height: 1.6; }
-    .cta-banner-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-    .cta-contact-line { margin-top: 24px; font-size: 14px; color: var(--muted-dark); }
-    .cta-contact-line a { color: var(--accent); text-decoration: none; font-weight: 600; }
-
-    /* RESPONSIVE */
-    @media (max-width: 900px) {
-      .page-hero { padding: 56px 32px 64px; }
-      .hero-inner { grid-template-columns: 1fr; gap: 48px; }
-      .section-gps, .section-cameras, .section-why, .section-faq, .section-geo, .section-cta-banner { padding: 72px 32px; }
-      .two-col { grid-template-columns: 1fr; gap: 48px; }
-      .two-col.reversed .col-visual { order: 0; }
-      .why-grid { grid-template-columns: 1fr; }
-      .geo-grid { grid-template-columns: 1fr; }
-      .platform-feature-strip { grid-template-columns: 1fr; }
-      .platform-feature { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.06); }
-      .platform-feature:last-child { border-bottom: none; }
-    }
-    @media (max-width: 768px) {
-      .page-hero, .section-gps, .section-cameras, .section-why, .section-faq, .section-geo, .section-cta-banner { padding: 56px 20px; }
-      .hero-stat-row { flex-wrap: wrap; gap: 20px; }
-      .camera-product-strip { grid-template-columns: 1fr; }
-      .footage-grid { grid-template-columns: 1fr; }
-      .gps-price-block { flex-direction: column; gap: 12px; }
-    }
-  </style>
+@media(max-width:900px){.wrap{width:calc(100% - 48px)}.hero-grid,.feature-grid{grid-template-columns:1fr;gap:28px}.cards,.cards.two,.problems-grid,.why-grid{grid-template-columns:1fr}.geo-grid{grid-template-columns:1fr}.group{padding:60px 0}.hero{padding:70px 0 44px}}
+@media(max-width:768px){.wrap{width:calc(100% - 36px)}.footage-grid{grid-template-columns:1fr}.footage-cell img{height:200px}.closing{padding:64px 0}}
+</style>
 <style id="accugps-shared-footer-styles">
-/* Homepage footer, scoped so every self-contained page renders it consistently. */
 footer.accugps-site-footer{display:block;width:100%;max-width:none;margin:0;padding:60px 0 25px;background:#CFDDDF;color:#122023;font-family:'Figtree',sans-serif;font-size:14px;font-weight:400;line-height:1.5;letter-spacing:normal;text-align:left;border:0;border-radius:0}
 .accugps-site-footer *{box-sizing:border-box}
 .accugps-site-footer .agf-wrap{width:100%;max-width:1536px;margin:0 auto;padding:0 clamp(24px,5vw,80px)}
@@ -244,494 +135,128 @@ footer.accugps-site-footer{display:block;width:100%;max-width:none;margin:0;padd
 .accugps-site-footer .agf-bottom{border-top:1px solid #12202325;display:flex;justify-content:space-between;gap:20px;font-size:10px;font-weight:400;line-height:1.5;letter-spacing:normal;color:#52605d;margin:50px 0 0;padding:25px 0 0}
 @media(max-width:900px){.accugps-site-footer .agf-grid{gap:30px;grid-template-columns:1.4fr 1fr 1fr}.accugps-site-footer .agf-col:last-child{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px 30px;align-items:baseline}.accugps-site-footer .agf-col:last-child strong{width:100%;margin-bottom:0}}
 @media(max-width:768px){.accugps-site-footer .agf-grid{grid-template-columns:1fr 1fr;gap:30px}.accugps-site-footer .agf-brand-block{grid-column:1/-1}.accugps-site-footer .agf-brand-block p{max-width:310px}.accugps-site-footer .agf-col:last-child{display:block}.accugps-site-footer .agf-col:last-child strong{margin-bottom:20px}.accugps-site-footer .agf-bottom{flex-direction:column;margin-top:30px}}
-
-/* Brand accent headlines (site-wide, Dec 2026): last line of two-line headings in a brand color matched to its background. */
-:is(h1,h2) span.bca{color:#D67D2F}:is(h1,h2) span.bca-deep{color:#C2671E}:is(h1,h2) span.bca-ink{color:#874514}:is(h1,h2) span.bca-lime{color:#E6FF83}
-:is(h1,h2) span.bca-mark{color:inherit;background:linear-gradient(transparent 58%,#E6FF83 58%,#E6FF83 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding-inline:.06em}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
-</head>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
 
-<body>
+<section class="hero" id="top"><div class="wrap">
+<div class="crumb"><a href="#" onclick="window.top.location.href='https://www.accugps.com/';return false;">AccuGPS</a><span>/</span><a href="#" onclick="window.top.location.href='https://www.accugps.com/industries';return false;">Industries</a><span>/</span><span>Transportation and Logistics</span></div>
+<div class="hero-grid">
+<div>
+<span class="eyebrow">Transportation and logistics</span>
+<p class="scenario">A truck left the warehouse two hours ago. Your client wants an ETA update. You haven't heard from the driver.</p>
+<h1>Every load tracked.<br>Every driver<br><span class="bca">protected.</span></h1>
+<p class="lede">Transportation and logistics fleets use AccuGPS to optimize routes, cut fuel costs, document every mile for compliance, and exonerate drivers when accidents happen.</p>
+<div class="hero-actions">
+<a class="btn btn-dark" href="#tracking">GPS Tracking <span aria-hidden="true">&#8594;</span></a>
+<a class="btn btn-line" href="#cameras">Fleet Cameras <span aria-hidden="true">&#8594;</span></a>
+</div>
+<div class="hero-stats">
+<div class="hero-stat"><strong>2 min</strong><span>OBD II install. No tools, no wiring.</span></div>
+<div class="hero-stat"><strong>IFTA</strong><span>Automatic mileage logs per state.</span></div>
+<div class="hero-stat"><strong>4G LTE</strong><span>Live camera streaming coast to coast.</span></div>
+</div>
+</div>
+<ul class="jump" aria-label="Jump to a section">
+<li><a href="#tracking"><span class="ico i-track" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#122023" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span><span><strong>GPS Fleet Tracking</strong><span class="sub">Route visibility and fuel accountability</span></span><span class="arr" aria-hidden="true">&#8595;</span></a></li>
+<li><a href="#cameras"><span class="ico i-cam" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#122023" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l4.553-2.069A1 1 0 0 1 21 8.845v6.31a1 1 0 0 1-1.447.914L15 14M3 8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8z"/></svg></span><span><strong>Fleet Dash Cameras</strong><span class="sub">Accident exoneration and FMCSA documentation</span></span><span class="arr" aria-hidden="true">&#8595;</span></a></li>
+</ul>
+</div>
+</div></section>
 
-  <!-- HERO -->
-  <section class="page-hero" id="top">
-    <div class="hero-inner">
+<main id="main">
 
-      <div class="hero-left">
-        <div class="hero-breadcrumb">
-          <a href="#" onclick="window.top.location.href='https://www.accugps.com/'; return false;">AccuGPS</a>
-          <span class="hero-breadcrumb-sep">/</span>
-          <span>Industries</span>
-          <span class="hero-breadcrumb-sep">/</span>
-          <span style="color:rgba(255,255,255,0.75);">Transportation and Logistics</span>
-        </div>
+<section class="group white" id="tracking" aria-labelledby="tracking-h"><div class="wrap">
+<div class="group-head"><span class="eyebrow">GPS Fleet Tracking</span><h2 id="tracking-h">Cut fuel. Hit windows.<br>Know where every<br><span class="bca">truck is right now.</span></h2><p>Transportation and logistics companies use AccuGPS to reduce idle time, optimize multi-stop routes, automate IFTA reporting, and hold drivers accountable without micromanaging.</p></div>
+<div class="feature-grid">
+<div class="feature f-cream"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div><strong>Real-time location and delivery window visibility</strong><p>Dispatchers see every truck on one live map and reroute stops at risk of missing a window before it happens.</p></div></div>
+<div class="feature f-mist"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div><strong>Fuel reporting and idle time reduction</strong><p>Fuel usage and idle time are tracked per vehicle and per driver, showing exactly where that time goes.</p></div></div>
+<div class="feature f-gold"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div><strong>Automatic IFTA mileage logging</strong><p>AccuGPS records mileage by state automatically on every trip. At quarter end, IFTA reports are ready without spreadsheets.</p></div></div>
+<div class="feature f-lime"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div><div><strong>Driver behavior and safety scoring</strong><p>Drive Score grades every driver on speed, hard braking, and rapid acceleration before habits become violations.</p></div></div>
+</div>
+<div class="cards">
+<a class="card" href="https://www.accugps.com/accugpsobdproductpage" target="_top"><div class="card-media"><img src="assets/tracking-solutions/obd-hero.png" alt="" loading="lazy"></div><div class="card-body"><h3>OBD II Smart Tracker</h3><div class="sub">Compatible vehicles</div><p>Plug-in tracking with no tools and no wiring.</p><div class="card-foot">Explore OBD II <span aria-hidden="true">&#8594;</span></div></div></a>
+<a class="card" href="https://www.accugps.com/accugps-4g-lte-tracker" target="_top"><div class="card-media"><img src="assets/tracking-solutions/lte-hero.png" alt="" loading="lazy"></div><div class="card-body"><h3>4G LTE GPS Tracker</h3><div class="sub">Tractors &amp; older vehicles</div><p>Hardwired tracking, professionally installed.</p><div class="card-foot">Explore 4G LTE <span aria-hidden="true">&#8594;</span></div></div></a>
+<a class="card" href="https://www.accugps.com/accugps-magnetic-asset-tracker" target="_top"><div class="card-media"><img src="assets/tracking-solutions/magnetic-hero.png" alt="" loading="lazy"></div><div class="card-body"><h3>Magnetic Asset Tracker</h3><div class="sub">Trailers</div><p>Battery-powered, attaches to any metal surface.</p><div class="card-foot">Explore asset tracking <span aria-hidden="true">&#8594;</span></div></div></a>
+</div>
+<p class="platform-note">IFTA mileage data, fuel reports, and driver scores are all in one dashboard. No separate tools required. <a href="https://www.accugps.com/integratedsolutionspage" target="_top">See the platform &#8594;</a></p>
+</div></section>
 
-        <div class="hero-industry-badge">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color:var(--accent);"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-          <span>Transportation and Logistics</span>
-        </div>
+<section class="group mist" id="cameras" aria-labelledby="cameras-h"><div class="wrap">
+<div class="group-head"><span class="eyebrow">Fleet Dash Cameras</span><h2 id="cameras-h">One nuclear verdict can<br>end a carrier. Video<br><span class="bca-deep">ends the argument first.</span></h2><p>Transportation companies face serious liability every time a truck is on the road. AccuGPS cameras record forward and driver-facing footage continuously, stream live over 4G LTE, and store everything in the cloud.</p></div>
+<div class="feature-grid">
+<div class="feature f-cream"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><div><strong>Accident exoneration with timestamped footage</strong><p>When a third party claims your truck caused an accident, forward-facing footage shows exactly what happened.</p></div></div>
+<div class="feature f-mist"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><strong>FMCSA compliance documentation</strong><p>Cloud-stored footage supports FMCSA safety audits and CSA compliance reviews.</p></div></div>
+<div class="feature f-gold"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div><strong>Cargo and load protection</strong><p>Auxiliary cameras document load condition from pickup through delivery for cargo damage claims.</p></div></div>
+<div class="feature f-lime"><div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><div><strong>AI coaching for long-haul fatigue</strong><p>The All-In-One camera detects drowsiness, distraction, and phone use in real time on long-haul routes.</p></div></div>
+</div>
+<div class="footage-grid">
+<div class="footage-cell"><img src="assets/camera-solutions/road-poster.jpg" alt="" loading="lazy"><span class="footage-label">Forward View</span></div>
+<div class="footage-cell"><img src="assets/camera-solutions/cabin-poster.jpg" alt="" loading="lazy"><span class="footage-label">Driver Monitoring</span></div>
+</div>
+<div class="cards two">
+<a class="card" href="https://www.accugps.com/accugps-all-in-one-camera" target="_top"><div class="card-media"><img src="assets/camera-solutions/aio-hero.png" alt="" loading="lazy"></div><div class="card-body"><h3>All-In-One Camera</h3><div class="sub">Best for single-cab trucks</div><p>Forward and driver-facing views, AI alerts, and live 4G LTE streaming in one unit.</p><div class="card-foot">Explore the camera <span aria-hidden="true">&#8594;</span></div></div></a>
+<a class="card" href="https://www.accugps.com/category/mdvr" target="_top"><div class="card-media"><img src="assets/camera-solutions/mdvr-system.png" alt="" loading="lazy"></div><div class="card-body"><h3>MDVR System</h3><div class="sub">Best for full truck coverage</div><p>A multi-channel recorder with separate camera heads for full-vehicle visibility, including trailer and cargo views.</p><div class="card-foot">Explore MDVR <span aria-hidden="true">&#8594;</span></div></div></a>
+</div>
+</div></section>
 
-        <p class="hero-scenario">A truck left the warehouse two hours ago. Your client wants an ETA update. You haven't heard from the driver.</p>
+<section class="group white"><div class="wrap">
+<div class="group-head" style="margin:0 auto 36px;text-align:center;max-width:620px;"><span class="eyebrow" style="text-align:center;">Common Situations</span><h2>Problems transportation fleets<br><span class="bca">deal with every week.</span></h2></div>
+<div class="problems-grid">
+<article class="problem-card"><div class="problem-label">Client Communication</div><h3>A client calls for an ETA and you have no answer ready.</h3><div class="problem-rule"></div><p>The live map shows every truck's location in real time. Answer ETA questions in 10 seconds from any phone or computer.</p></article>
+<article class="problem-card"><div class="problem-label">Route Compliance</div><h3>A driver went off the planned route and you found out from a client.</h3><div class="problem-rule"></div><p>Trip replay shows every stop and every deviation, timestamped. Set geofence alerts for unauthorized stops or detours.</p></article>
+<article class="problem-card"><div class="problem-label">Incident Documentation</div><h3>A driver reports a minor collision. There is no video to back up their account.</h3><div class="problem-rule"></div><p>AccuGPS fleet cameras record continuous forward and in-cab footage. When an incident happens, the video is in the platform immediately.</p></article>
+</div>
+</div></section>
 
-        <h1 class="hero-headline">
-          Every load tracked.<br>Every driver<br>
-          <span class="accent">protected.</span>
-        </h1>
+<section class="group mist"><div class="wrap">
+<div class="group-head" style="margin:0 auto 8px;text-align:center;max-width:620px;"><span class="eyebrow" style="text-align:center;">Why AccuGPS</span><h2>Built for working fleets.<br><span class="bca-deep">Not enterprise software.</span></h2></div>
+<div class="why-grid">
+<div class="why-card why1"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg></div><h3>Local team in Central New York</h3><p>AccuGPS is based at 5727 E. Seneca Turnpike, Jamesville, NY 13078. Call (888) 519-9128 and reach people who know transportation operations, not a call center following a script.</p></div>
+<div class="why-card why2"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div><h3>Hardware and software together</h3><p>Every tracker and camera is built, sold, and supported by AccuGPS. One company to call, not a hardware vendor and a software vendor pointing at each other.</p></div>
+<div class="why-card why3"><div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><h3>No contracts</h3><p>Cancel any time. Add trucks during peak season, remove them in the off season. Current pricing is always shown on the product page.</p></div>
+</div>
+</div></section>
 
-        <p class="hero-sub">
-          Transportation and logistics fleets use AccuGPS to optimize routes, cut fuel costs, document every mile for compliance, and exonerate drivers when accidents happen. GPS tracking and fleet cameras for $129 all-in.
-        </p>
+<section class="group white"><div class="wrap">
+<div class="group-head" style="margin:0 auto 40px;text-align:center;max-width:620px;"><span class="eyebrow" style="text-align:center;">Common Questions</span><h2>Transportation fleet<br><span class="bca">tracking questions.</span></h2></div>
+<div class="faq-wrap">
+<details><summary>Does AccuGPS automatically generate IFTA mileage reports?<span aria-hidden="true"></span></summary><p>Yes. AccuGPS records mileage by state on every trip automatically. At the end of each quarter, IFTA mileage data is available in the platform without any manual entry or spreadsheet work.</p></details>
+<details><summary>How do fleet cameras help with accident liability for trucking companies?</summary><p>Forward-facing footage documents what happened before, during, and after a collision. When a third party files a claim against your driver, video evidence from the AccuGPS platform is available immediately.</p></details>
+<details><summary>Can I track both the tractor and the trailer separately?</summary><p>Yes. The OBD II or 4G LTE hardwired tracker goes on the tractor. The Magnetic Asset Tracker attaches to the trailer with no wiring. Both appear on the same platform map.</p></details>
+<details><summary>Does the MDVR camera system support auxiliary cameras for the trailer?</summary><p>Yes. The AccuGPS MDVR system supports up to 4 cameras. Operators typically run forward-facing, driver-facing, and one or two auxiliary cameras covering the trailer door or cargo area.</p></details>
+<details><summary>Is there an ongoing fee after the first year?</summary><p>Continued tracking service requires a software renewal after the included period. Billing options and current pricing for each device are shown on its product page, and our team can walk you through the options for your fleet.</p></details>
+</div>
+</div></section>
 
-        <div class="hero-cta-row">
-          <button class="btn-primary" onclick="document.getElementById('gps').scrollIntoView({behavior:'smooth'});">
-            GPS Tracking
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </button>
-          <button class="btn-ghost" onclick="document.getElementById('cameras').scrollIntoView({behavior:'smooth'});">
-            Fleet Cameras
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l4.553-2.069A1 1 0 0 1 21 8.845v6.31a1 1 0 0 1-1.447.914L15 14M3 8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8z"/></svg>
-          </button>
-        </div>
+<section class="group mist"><div class="wrap">
+<div class="geo-eyebrow">AccuGPS Transportation and Logistics Fleet Tracking, Jamesville, NY</div>
+<div class="geo-grid">
+<div><h2>Where to find GPS tracking for trucking and logistics fleets in Central New York?</h2><p>AccuGPS is based at 5727 E. Seneca Turnpike, Jamesville, NY 13078 and serves transportation and logistics fleets across New York and nationwide, with real-time location, IFTA mileage logging, and fuel reporting. No contracts. Call (888) 519-9128.</p></div>
+<div><h2>How do fleet cameras protect trucking companies from accident liability?</h2><p>AccuGPS fleet cameras record continuous forward-facing and driver-facing footage with 4G LTE cloud storage. When an accident or false claim occurs, timestamped video is available immediately from the platform.</p></div>
+<div><h2>What GPS features help transportation fleets with IFTA compliance?</h2><p>AccuGPS records mileage by state automatically on every trip. IFTA reports are generated from the platform without manual logs or spreadsheets. The system also tracks fuel usage and idle time per vehicle.</p></div>
+<div><h2>Can AccuGPS track both tractors and trailers on the same platform?</h2><p>Yes. AccuGPS OBD II and hardwired trackers cover the tractor. The Magnetic Asset Tracker attaches to the trailer with no wiring. Both appear on the same dashboard at i.accugps.com/map-view alongside fleet camera feeds.</p></div>
+</div>
+</div></section>
 
-        <div class="hero-stat-row">
-          <div class="hero-stat">
-            <div class="hero-stat-num">$129</div>
-            <div class="hero-stat-label">All-in. Hardware, activation, year 1.</div>
-          </div>
-          <div class="hero-stat">
-            <div class="hero-stat-num">IFTA</div>
-            <div class="hero-stat-label">Automatic mileage logs per state.</div>
-          </div>
-          <div class="hero-stat">
-            <div class="hero-stat-num">4G LTE</div>
-            <div class="hero-stat-label">Live camera streaming coast to coast.</div>
-          </div>
-        </div>
-      </div>
+<section class="closing"><div class="wrap closing-inner">
+<span class="eyebrow">Get Started</span>
+<h2>Protect your fleet.<br><span class="bca-lime">See current pricing today.</span></h2>
+<p class="lead">Real-time GPS tracking and fleet cameras, with no long-term contracts.</p>
+<div class="closing-actions">
+<a class="btn btn-orange" href="https://www.accugps.com/category/gps-trackers" target="_top">Shop GPS Trackers <span aria-hidden="true">&#8594;</span></a>
+<a class="btn btn-line-dark" href="https://www.accugps.com/category/dash-cameras" target="_top">Shop Fleet Cameras <span aria-hidden="true">&#8594;</span></a>
+</div>
+<p class="closing-contact">Questions? Call <a href="tel:8885199128">(888) 519-9128</a> or email <a href="mailto:info@accugps.com">info@accugps.com</a></p>
+</div></section>
 
-      <div class="hero-right">
-        <div class="hero-suite-cards">
-          <div class="hero-suite-card" onclick="document.getElementById('gps').scrollIntoView({behavior:'smooth'});">
-            <div class="suite-card-label">GPS Fleet Tracking</div>
-            <div class="suite-card-title">Route visibility and fuel accountability</div>
-            <div class="suite-card-desc">Real-time location for every truck, automatic IFTA mileage logging, fuel usage reports, and idle time monitoring. Cut costs without adding headcount.</div>
-            <div class="suite-card-cta">
-              See GPS Tracking
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </div>
-          </div>
-          <div class="hero-suite-card" onclick="document.getElementById('cameras').scrollIntoView({behavior:'smooth'});">
-            <div class="suite-card-label">Fleet Dash Cameras</div>
-            <div class="suite-card-title">FMCSA documentation and accident exoneration</div>
-            <div class="suite-card-desc">Forward and driver-facing cameras with live 4G LTE streaming. Exonerate drivers on the spot, protect cargo, and stay ahead of FMCSA compliance requirements.</div>
-            <div class="suite-card-cta">
-              See Fleet Cameras
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </div>
-          </div>
-        </div>
-      </div>
+</main>
 
-    </div>
-  </section>
-
-
-  <!-- GPS SECTION -->
-  <section class="section-gps" id="gps">
-    <div class="section-inner">
-      <div class="two-col">
-
-        <div class="col-info">
-          <span class="eyebrow accent">GPS Fleet Tracking</span>
-          <h2 class="section-title light">Cut fuel. Hit windows.<br>Know where every<br><span style="color:var(--accent);">truck is right now.</span></h2>
-          <p class="section-sub light" style="margin-top:16px;">Transportation and logistics companies use AccuGPS to reduce idle time, optimize multi-stop routes, automate IFTA reporting, and hold drivers accountable without micromanaging.</p>
-
-          <div class="gps-use-cases">
-            <div class="use-case">
-              <div class="use-case-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              </div>
-              <div>
-                <div class="use-case-title">Real-time location and delivery window visibility</div>
-                <div class="use-case-body">Dispatchers see every truck on one live map. Know which stops are on track and which need rerouting before a window is missed. Customers get accurate ETAs based on actual vehicle location.</div>
-              </div>
-            </div>
-            <div class="use-case">
-              <div class="use-case-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-              </div>
-              <div>
-                <div class="use-case-title">Fuel reporting and idle time reduction</div>
-                <div class="use-case-body">Fuel usage and idle time are tracked per vehicle and per driver. Fleets that reduce idle time by even 15 minutes per truck per day see significant savings across a year. AccuGPS shows you exactly where that time goes.</div>
-              </div>
-            </div>
-            <div class="use-case">
-              <div class="use-case-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-              </div>
-              <div>
-                <div class="use-case-title">Automatic IFTA mileage logging</div>
-                <div class="use-case-body">AccuGPS records mileage by state automatically on every trip. At quarter end, IFTA reports are ready without spreadsheets or manual logs. Reduces audit risk and saves hours of administrative work.</div>
-              </div>
-            </div>
-            <div class="use-case">
-              <div class="use-case-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-              </div>
-              <div>
-                <div class="use-case-title">Driver behavior and safety scoring</div>
-                <div class="use-case-body">Drive Score grades every driver on speed, hard braking, and rapid acceleration. Long-haul drivers develop habits over thousands of miles. Automatic coaching flags issues before they become accidents or violations.</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="gps-price-block">
-            <div class="gps-price-num">$129</div>
-            <div class="gps-price-detail">
-              <strong>Hardware, activation, and year one service included.</strong><br>
-              Renews at $12.99/month or $129/year. No contracts. Cancel any time.
-            </div>
-          </div>
-
-          <div style="display:flex; gap:14px; margin-top:24px; flex-wrap:wrap;">
-            <button class="btn-primary" onclick="window.top.location.href='https://www.accugps.com/category/gps-trackers'">
-              Shop GPS Trackers
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </button>
-            <button class="btn-ghost" onclick="window.top.location.href='https://www.accugps.com/integratedsolutionspage'">
-              See the Platform
-            </button>
-          </div>
-        </div>
-
-        <div class="col-visual">
-          <div class="platform-mockup">
-            <div class="platform-browser-bar">
-              <div class="browser-dot"></div>
-              <div class="browser-dot"></div>
-              <div class="browser-dot"></div>
-              <div class="browser-url">i.accugps.com/map-view</div>
-            </div>
-            <div class="platform-map-area">
-              <div class="platform-map-grid"></div>
-              <div class="platform-label">LIVE TRACKING</div>
-              <div class="platform-vehicle-dot"></div>
-              <div class="platform-vehicle-dot"></div>
-              <div class="platform-vehicle-dot"></div>
-              <div class="platform-vehicle-dot"></div>
-            </div>
-            <div class="platform-feature-strip">
-              <div class="platform-feature">
-                <img src="./images/integrated-ifta.png" class="pf-img" alt="IFTA reporting">
-                <div class="pf-label">IFTA Reports</div>
-              </div>
-              <div class="platform-feature">
-                <img src="./images/integrated-driver.png" class="pf-img" alt="Drive score">
-                <div class="pf-label">Drive Score</div>
-              </div>
-              <div class="platform-feature">
-                <img src="./images/integrated-reporting.png" class="pf-img" alt="Fleet reports">
-                <div class="pf-label">Fuel Reports</div>
-              </div>
-            </div>
-          </div>
-
-          <div style="margin-top:16px; padding:16px 20px; background:rgba(230,255,131,0.06); border:1px solid rgba(230,255,131,0.12); border-radius:10px;">
-            <p style="font-size:13px; color:var(--muted-dark); line-height:1.6;">The AccuGPS platform works on iOS, Android, and web. IFTA mileage data, fuel reports, and driver scores are all in one dashboard. No separate tools required.</p>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- CAMERA SECTION -->
-  <section class="section-cameras" id="cameras">
-    <div class="section-inner">
-      <div class="two-col reversed">
-
-        <div class="col-info">
-          <span class="eyebrow accent">Fleet Dash Cameras</span>
-          <h2 class="section-title light">One nuclear verdict can<br>end a carrier. Video<br><span style="color:var(--accent);">ends the argument first.</span></h2>
-          <p class="section-sub light" style="margin-top:16px;">Transportation companies face serious liability every time a truck is on the road. AccuGPS cameras record forward and driver-facing footage continuously, stream live over 4G LTE, and store everything in the cloud.</p>
-
-          <div class="camera-use-cases">
-            <div class="cam-use-case">
-              <div class="cam-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-              </div>
-              <div>
-                <div class="cam-use-title">Accident exoneration with timestamped footage</div>
-                <div class="cam-use-body">When a third party claims your truck caused an accident, forward-facing footage shows exactly what happened. Settlements that drag on for months are resolved in days when video evidence is clear.</div>
-              </div>
-            </div>
-            <div class="cam-use-case">
-              <div class="cam-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              </div>
-              <div>
-                <div class="cam-use-title">FMCSA compliance documentation</div>
-                <div class="cam-use-body">Cloud-stored footage supports FMCSA safety audits and CSA compliance reviews. Driver behavior records from the in-cab camera demonstrate your safety program is active, not just on paper.</div>
-              </div>
-            </div>
-            <div class="cam-use-case">
-              <div class="cam-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-              </div>
-              <div>
-                <div class="cam-use-title">Cargo and load protection</div>
-                <div class="cam-use-body">Auxiliary cameras on the trailer or cargo area document load condition at pickup and delivery. When a cargo damage claim is filed, you have video from the moment the load was secured through the moment it was delivered.</div>
-              </div>
-            </div>
-            <div class="cam-use-case">
-              <div class="cam-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-              </div>
-              <div>
-                <div class="cam-use-title">AI coaching for long-haul fatigue</div>
-                <div class="cam-use-body">The All-In-One camera detects drowsiness, distraction, and phone use in real time. Long-haul routes create fatigue risk. AI alerts keep drivers attentive without needing a co-driver or roadside check.</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="cam-cta-row">
-            <button class="btn-primary" onclick="window.top.location.href='https://www.accugps.com/category/dash-cameras'">
-              Shop Fleet Cameras
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </button>
-            <a href="tel:8885199128" class="btn-ghost">(888) 519-9128</a>
-          </div>
-        </div>
-
-        <div class="col-visual">
-          <div class="footage-grid">
-            <div class="footage-cell">
-              <img src="./images/camera-roadfacing.png" alt="Forward-facing road view">
-              <div class="footage-label">Forward View</div>
-            </div>
-            <div class="footage-cell">
-              <img src="./images/camera-dsm.png" alt="Driver fatigue monitoring">
-              <div class="footage-label">Driver Monitoring</div>
-            </div>
-            <div class="footage-cell">
-              <img src="./images/camera-adas.png" alt="ADAS collision detection">
-              <div class="footage-label">ADAS Alerts</div>
-            </div>
-            <div class="footage-cell">
-              <img src="./images/camera-multicam.png" alt="Multi-camera coverage">
-              <div class="footage-label">Multi-Camera</div>
-            </div>
-          </div>
-
-          <div class="video-placeholder" onclick="window.top.location.href='https://www.accugps.com/category/dash-cameras'">
-            <div class="video-bg-label">
-              <div class="video-play">
-                <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-              </div>
-              <span class="video-caption">See AccuGPS cameras in action</span>
-            </div>
-          </div>
-
-          <div class="camera-product-strip">
-            <div class="camera-product-chip">
-              <img src="./images/All%20in%20One%20Hero.jpg" alt="All-In-One Camera">
-              <div>
-                <div class="chip-info-title">All-In-One Camera</div>
-                <div class="chip-info-rec">Best for single-cab trucks</div>
-              </div>
-            </div>
-            <div class="camera-product-chip">
-              <img src="./images/MDVR.png" alt="MDVR Multi-Camera System">
-              <div>
-                <div class="chip-info-title">MDVR System</div>
-                <div class="chip-info-rec">Best for full truck coverage</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-
-  <!-- PROBLEMS WE SOLVE -->
-  <section class="section-problems">
-    <div class="problems-inner">
-      <div class="problems-header">
-        <span class="eyebrow dark">Common Situations</span>
-        <h2 class="section-title">Problems transportation fleets<br><span class="bca">deal with every week.</span></h2>
-      </div>
-      <div class="problems-grid">
-        <div class="problem-card">
-          <div class="problem-label">Client Communication</div>
-          <div class="problem-title">A client calls for an ETA and you have no answer ready.</div>
-          <div class="problem-divider"></div>
-          <div class="problem-solution">The live map shows every truck's location in real time. Answer ETA questions in 10 seconds from any phone or computer. No more "let me call the driver back."</div>
-        </div>
-        <div class="problem-card">
-          <div class="problem-label">Route Compliance</div>
-          <div class="problem-title">A driver went off the planned route and you found out from a client.</div>
-          <div class="problem-divider"></div>
-          <div class="problem-solution">Trip replay shows every stop and every deviation, timestamped. Review the full route in minutes. Set geofence alerts for unauthorized stops or detours.</div>
-        </div>
-        <div class="problem-card">
-          <div class="problem-label">Incident Documentation</div>
-          <div class="problem-title">A driver reports a minor collision. There is no video to back up their account.</div>
-          <div class="problem-divider"></div>
-          <div class="problem-solution">AccuGPS fleet cameras record continuous forward and in-cab footage. When an incident happens, the video is in the platform immediately. No request, no wait.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- WHY ACCUGPS -->
-  <section class="section-why">
-    <div class="why-inner">
-      <div style="text-align:center; margin-bottom:8px;">
-        <span class="eyebrow dark" style="display:block; text-align:center;">Why AccuGPS</span>
-        <h2 class="section-title" style="text-align:center;">Built for working fleets.<br><span class="bca-deep">Not enterprise software.</span></h2>
-      </div>
-      <div class="why-grid">
-        <div class="why-card">
-          <div class="why-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
-          </div>
-          <div class="why-title">Local team in Syracuse, NY</div>
-          <div class="why-body">AccuGPS is based at 5727 E. Seneca Turnpike, Jamesville, NY 13078. Call (888) 519-9128 and reach people who know transportation operations, not a call center following a script.</div>
-        </div>
-        <div class="why-card">
-          <div class="why-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-          </div>
-          <div class="why-title">$129 all-in pricing</div>
-          <div class="why-body">Hardware, activation, and year one service are included. No per-truck setup fees. Renewal is $12.99/month or $129/year after year one. Scale your fleet without renegotiating contracts.</div>
-        </div>
-        <div class="why-card">
-          <div class="why-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-          </div>
-          <div class="why-title">No contracts</div>
-          <div class="why-body">Cancel any time. Add trucks during peak season, remove them in the off season. No minimum fleet size, no annual commitment beyond the first year built into your purchase price.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- FAQ -->
-  <section class="section-faq">
-    <div class="faq-inner">
-      <span class="eyebrow dark" style="display:block; text-align:center;">Common Questions</span>
-      <h2 class="section-title" style="text-align:center; margin-bottom:48px;">Transportation fleet<br><span class="bca">tracking questions.</span></h2>
-
-      <div class="faq-item">
-        <div class="faq-q">Does AccuGPS automatically generate IFTA mileage reports?</div>
-        <div class="faq-a">Yes. AccuGPS records mileage by state on every trip automatically. At the end of each quarter, IFTA mileage data is available in the platform without any manual entry or spreadsheet work. This reduces audit risk and eliminates the hours typically spent compiling fuel tax records.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">How do fleet cameras help with accident liability for trucking companies?</div>
-        <div class="faq-a">Forward-facing footage documents what happened before, during, and after a collision. When a third party files a claim against your driver, video evidence from the AccuGPS platform is available immediately. Cases that would take months to settle are often resolved quickly once footage is reviewed.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">Can I track both the tractor and the trailer separately?</div>
-        <div class="faq-a">Yes. The OBD II or 4G LTE hardwired tracker goes on the tractor. The Magnetic Asset Tracker attaches to the trailer with no wiring. Both appear on the same platform map. You can see if a trailer has been dropped at a facility or moved without the truck.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">Does the MDVR camera system support auxiliary cameras for the trailer?</div>
-        <div class="faq-a">Yes. The AccuGPS MDVR system supports up to 4 cameras. Operators typically run forward-facing, driver-facing, and one or two auxiliary cameras covering the trailer door or cargo area. All feeds are recorded and accessible from the cloud platform.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">Is there a monthly fee after the first year?</div>
-        <div class="faq-a">Yes. Service renews at $12.99 per device per month, or $129 per device per year. The first year is included in the $129 purchase price. No contracts and no cancellation fees.</div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- GEO CONTENT -->
-  <section class="section-geo">
-    <div class="section-geo-inner">
-      <div class="geo-intro">AccuGPS Transportation and Logistics Fleet Tracking, Jamesville, NY</div>
-      <div class="geo-grid">
-        <div class="geo-block">
-          <h2>Where to find GPS tracking for trucking and logistics fleets in Central New York?</h2>
-          <p>AccuGPS is based at 5727 E. Seneca Turnpike, Jamesville, NY 13078 and serves transportation and logistics fleets across New York and nationwide. GPS trackers start at $129 all-in with real-time location, IFTA mileage logging, and fuel reporting. No contracts. Call (888) 519-9128.</p>
-        </div>
-        <div class="geo-block">
-          <h2>How do fleet cameras protect trucking companies from accident liability?</h2>
-          <p>AccuGPS fleet cameras record continuous forward-facing and driver-facing footage with 4G LTE cloud storage. When an accident or false claim occurs, timestamped video is available immediately from the platform. Carriers using dash cameras report faster claim resolution and reduced legal exposure compared to unrecorded incidents.</p>
-        </div>
-        <div class="geo-block">
-          <h2>What GPS features help transportation fleets with IFTA compliance?</h2>
-          <p>AccuGPS records mileage by state automatically on every trip. IFTA reports are generated from the platform without manual logs or spreadsheets. The system also tracks fuel usage and idle time per vehicle, giving fleet managers data to reduce fuel spend across the fleet.</p>
-        </div>
-        <div class="geo-block">
-          <h2>Can AccuGPS track both tractors and trailers on the same platform?</h2>
-          <p>Yes. AccuGPS OBD II and hardwired trackers cover the tractor. The Magnetic Asset Tracker attaches to the trailer with no wiring. Both appear on the same dashboard at i.accugps.com/map-view alongside fleet camera feeds. One login for the full picture.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- CTA BANNER -->
-  <section class="section-cta-banner">
-    <div class="cta-banner-inner">
-      <span class="eyebrow accent" style="display:block; text-align:center;">Get Started</span>
-      <h2 class="cta-banner-title">Protect your drivers.<br>Cut your costs.<br><span class="bca-lime">Start at $129.</span></h2>
-      <p class="cta-banner-sub">Hardware, activation, and year one service included. No contracts. Cancel any time.</p>
-      <div class="cta-banner-buttons">
-        <button class="btn-primary" onclick="window.top.location.href='https://www.accugps.com/category/gps-trackers'">
-          Shop GPS Trackers
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </button>
-        <button class="btn-primary" onclick="window.top.location.href='https://www.accugps.com/category/dash-cameras'" style="background:var(--forest); color:var(--accent);">
-          Shop Fleet Cameras
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </button>
-      </div>
-      <p class="cta-contact-line">
-        Questions? Call <a href="tel:8885199128">(888) 519-9128</a> or email <a href="mailto:info@accugps.com">info@accugps.com</a>
-      </p>
-    </div>
-  </section>
-
-
-  <script>
-    window.addEventListener('message', function(e) {
-      if (e.data && e.data.type === 'wix-nav-hide') {
-        document.body.style.paddingTop = '0';
-      }
-    });
-
-    gsap.registerPlugin(ScrollTrigger);
-
-    gsap.from('.hero-left > *', { opacity: 0, y: 28, duration: 0.7, stagger: 0.12, ease: 'power2.out' });
-    gsap.from('.hero-suite-card', { opacity: 0, x: 32, duration: 0.7, stagger: 0.15, ease: 'power2.out', delay: 0.3 });
-
-    document.querySelectorAll('.use-case, .cam-use-case, .why-card, .geo-block, .faq-item').forEach(el => {
-      gsap.from(el, {
-        scrollTrigger: { trigger: el, start: 'top 88%' },
-        opacity: 0, y: 24, duration: 0.6, ease: 'power2.out'
-      });
-    });
-
-    gsap.from('.platform-mockup', {
-      scrollTrigger: { trigger: '.platform-mockup', start: 'top 85%' },
-      opacity: 0, y: 32, duration: 0.8, ease: 'power2.out'
-    });
-
-    gsap.from('.footage-cell', {
-      scrollTrigger: { trigger: '.footage-grid', start: 'top 85%' },
-      opacity: 0, scale: 0.96, duration: 0.5, stagger: 0.1, ease: 'power2.out'
-    });
-  </script>
-
-
-<footer class="accugps-site-footer" aria-label="AccuGPS site footer"><div class="agf-wrap"><div class="agf-grid"><div class="agf-brand-block"><a class="agf-brand" href="https://www.accugps.com/" target="_top"><img src="images/AccuGPSLogo.svg" alt=""><span>Accu<span>GPS</span></span></a><p>Precision and control,<br>wherever you go.</p><a class="agf-login" href="https://i.accugps.com/map-view" target="_top">Customer login <span aria-hidden="true">↗</span></a></div><div class="agf-col"><strong>Explore</strong><a href="https://www.accugps.com/category/gps-trackers" target="_top">GPS trackers</a><a href="https://www.accugps.com/category/dash-cameras" target="_top">Fleet cameras</a><a href="https://www.accugps.com/category/mdvr" target="_top">Multi-camera systems</a><a href="https://www.accugps.com/integratedsolutionspage" target="_top">Platform &amp; software</a><a href="https://www.accugps.com/get-the-app" target="_top">Get the app</a></div><div class="agf-col"><strong>AccuGPS</strong><a href="https://www.accugps.com/about-us" target="_top">Our story</a><a href="https://www.accugps.com/industries" target="_top">Industries</a><a href="https://www.accugps.com/partners" target="_top">Partners</a><a href="https://www.accugps.com/accugps-blog" target="_top">Blog</a><a href="https://www.accugps.com/customer-care" target="_top">Contact &amp; support</a></div><div class="agf-col"><strong>Get in touch</strong><a href="tel:+18885199128">(888) 519-9128</a><a href="mailto:info@accugps.com">info@accugps.com</a><address>5727 E. Seneca Turnpike<br>Jamesville, NY 13078</address></div></div><div class="agf-bottom"><span>© 2026 AccuGPS LLC. All rights reserved.</span><a href="https://www.accugps.com/privacy-policy" target="_top">Privacy policy ↗</a><span>Central New York / Nationwide</span></div></div></footer>
+<footer class="accugps-site-footer" aria-label="AccuGPS site footer"><div class="agf-wrap"><div class="agf-grid"><div class="agf-brand-block"><a class="agf-brand" href="https://www.accugps.com/" target="_top"><img src="images/AccuGPSLogo.svg" alt=""><span>Accu<span>GPS</span></span></a><p>Precision and control,<br>wherever you go.</p><a class="agf-login" href="https://i.accugps.com/map-view" target="_top">Customer login <span aria-hidden="true">&#8599;</span></a></div><div class="agf-col"><strong>Explore</strong><a href="https://www.accugps.com/category/gps-trackers" target="_top">GPS trackers</a><a href="https://www.accugps.com/category/dash-cameras" target="_top">Fleet cameras</a><a href="https://www.accugps.com/category/mdvr" target="_top">Multi-camera systems</a><a href="https://www.accugps.com/integratedsolutionspage" target="_top">Platform &amp; software</a><a href="https://www.accugps.com/get-the-app" target="_top">Get the app</a></div><div class="agf-col"><strong>AccuGPS</strong><a href="https://www.accugps.com/about-us" target="_top">Our story</a><a href="https://www.accugps.com/industries" target="_top">Industries</a><a href="https://www.accugps.com/partners" target="_top">Partners</a><a href="https://www.accugps.com/accugps-blog" target="_top">Blog</a><a href="https://www.accugps.com/customer-care" target="_top">Contact &amp; support</a></div><div class="agf-col"><strong>Get in touch</strong><a href="tel:+18885199128">(888) 519-9128</a><a href="mailto:info@accugps.com">info@accugps.com</a><address>5727 E. Seneca Turnpike<br>Jamesville, NY 13078</address></div></div><div class="agf-bottom"><span>&copy; 2026 AccuGPS LLC. All rights reserved.</span><a href="https://www.accugps.com/privacy-policy" target="_top">Privacy policy &#8599;</a><span>Central New York / Nationwide</span></div></div></footer>
 <script src="assets/embed-bridge.js" defer></script>
-</body>
-</html>
+<script>
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;if(window.parent===window)return;e.preventDefault();const top=Math.round(t.getBoundingClientRect().top+window.scrollY);['https://www.accugps.com','https://accugps.com'].forEach(o=>{try{window.parent.postMessage({action:'accugpsEmbedScrollTo',top},o)}catch(_){}});}));
+document.querySelectorAll('a[target="_top"]').forEach(a=>a.addEventListener('click',e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();try{window.top.location.href=a.href}catch(_){window.location.href=a.href}}));
+</script>
+</body></html>
